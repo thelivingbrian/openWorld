@@ -92,7 +92,8 @@ func TestWorldAuthoringVersionsRestoreAndDeployment(t *testing.T) {
 	database := testClient.Database("bloop-authoring-test-" + uuid.NewString())
 	t.Cleanup(func() { _ = database.Drop(context.Background()) })
 	db := &DB{database: database, worlds: database.Collection("worlds"), worldResources: database.Collection("worldResources"), worldReleases: database.Collection("worldReleases"), runtimeInstances: database.Collection("runtimeInstances"), users: database.Collection("users"), playerRecords: database.Collection("players"), events: database.Collection("events"), sessionData: database.Collection("sessions")}
-	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+	// Seeds two complete worlds; generous under the race detector.
+	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
 	defer cancel()
 	worldStore, err := newWorldStore(db)
 	if err != nil {
@@ -129,7 +130,9 @@ func TestWorldAuthoringVersionsRestoreAndDeployment(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	world, _ = worldStore.getWorld(ctx, world.ID)
+	if world, err = worldStore.getWorld(ctx, world.ID); err != nil {
+		t.Fatal(err)
+	}
 	resources, err := worldStore.resources(ctx, world.ID)
 	if err != nil {
 		t.Fatal(err)

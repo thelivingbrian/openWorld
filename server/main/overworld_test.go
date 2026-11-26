@@ -108,9 +108,12 @@ func TestWillowRuntimePreservesAuthoredDoorsAndManifest(t *testing.T) {
 			t.Fatal("transport marker erased authored cottage")
 		}
 	}
+	newWorld := func(stage string) bool {
+		return strings.HasPrefix(stage, "willow-") || strings.HasPrefix(stage, "labor-")
+	}
 	for _, area := range compiled {
 		for _, door := range area.Transports {
-			if strings.HasPrefix(area.Name, "willow-") && !strings.HasPrefix(door.DestStage, "willow-") {
+			if newWorld(area.Name) && !newWorld(door.DestStage) {
 				t.Fatal("new world connects to legacy")
 			}
 		}

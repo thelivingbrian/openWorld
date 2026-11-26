@@ -360,7 +360,28 @@ func (world *World) initialPlayerRecord(userID, username string) PlayerRecord {
 	if entry.Stage == "" {
 		entry = WorldLocation{Stage: "tutorial1:0-0", Y: 3, X: 3}
 	}
-	return PlayerRecord{Username: username, UserID: userID, WorldID: world.config.worldID, Team: team, Health: 100, Money: 80, StageName: entry.Stage, Y: entry.Y, X: entry.X}
+	health, money := int64(100), int64(80)
+	if story := storyOf(world); story != nil {
+		health, money = reprintHealth, story.StartingCredits
+		if start, ok := world.teamStart(team); ok {
+			entry = start
+		}
+	}
+	return PlayerRecord{Username: username, UserID: userID, WorldID: world.config.worldID, Team: team, Health: health, Money: money, StageName: entry.Stage, Y: entry.Y, X: entry.X}
+}
+
+// teamStart is where a new profile of this team first appears: its starting
+// service area in story worlds, otherwise the team spawn.
+func (world *World) teamStart(team string) (WorldLocation, bool) {
+	if service, ok := storyOf(world).teamService(team); ok {
+		return service.Location, true
+	}
+	for _, t := range world.config.manifest.Teams {
+		if t.ID == team {
+			return t.Spawn, true
+		}
+	}
+	return WorldLocation{}, false
 }
 
 func validUsername(username string) bool {

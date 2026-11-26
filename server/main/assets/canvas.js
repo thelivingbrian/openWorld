@@ -883,12 +883,40 @@ function drawSpriteCell(id, y, x, classes) {
 
     const tokens = classes.split(/\s+/);
 
+    let items = 0;
     for (const token of tokens) {
         const fn = SPRITE_DRAWERS[token];
         if (fn) {
             fn(ctx, px, py, cellSize);
+        } else if (token.startsWith('item-')) {
+            drawItemChunk(token.slice(5), items++, ctx, px, py, cellSize);
         }
     }
+}
+
+// Story items share the free top-right quadrant: a faceted, outlined chunk
+// in the item's palette color, offset slightly when two kinds share a tile.
+function drawItemChunk(colorName, index, ctx, px, py, cellSize) {
+    const fill = COLOR_MAP[colorName] || 'rgb(214, 190, 140)';
+    const cx = px + cellSize * (15 / 22) - index * cellSize * .12;
+    const cy = py + cellSize * (7 / 22) + index * cellSize * .08;
+    const r = cellSize * (6 / 22);
+    ctx.save();
+    ctx.fillStyle = fill;
+    ctx.shadowColor = 'rgba(20, 20, 30, .45)'; ctx.shadowBlur = cellSize * .08;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - r);
+    ctx.lineTo(cx + r * .9, cy - r * .2);
+    ctx.lineTo(cx + r * .55, cy + r * .85);
+    ctx.lineTo(cx - r * .55, cy + r * .85);
+    ctx.lineTo(cx - r * .9, cy - r * .2);
+    ctx.closePath();
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = '#fff4d7'; ctx.lineWidth = Math.max(1, cellSize * .035); ctx.stroke();
+    ctx.fillStyle = 'rgba(255, 255, 255, .45)';
+    ctx.beginPath(); ctx.moveTo(cx, cy - r * .7); ctx.lineTo(cx + r * .4, cy - r * .15); ctx.lineTo(cx - r * .3, cy - r * .1); ctx.closePath(); ctx.fill();
+    ctx.restore();
 }
 
 function drawCircle(colorName, ctx, px, py, cellSize) {
@@ -950,7 +978,7 @@ function drawWorldObjects() {
     if (!ctx) return;
     ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
     const { objects, players } = worldDrawables();
-    const modern = (stage.Lg1?.[topLeftY]?.[topLeftX] || "").includes("annex-") || (stage.Lg2?.[topLeftY]?.[topLeftX] || "").includes("annex-") || objects.length > 0 || (stage.Lg1?.[topLeftY]?.[topLeftX] || "").includes("willow-") || (stage.Lg2?.[topLeftY]?.[topLeftX] || "").includes("willow-");
+    const modern = (stage.Lg1?.[topLeftY]?.[topLeftX] || "").includes("annex-") || (stage.Lg2?.[topLeftY]?.[topLeftX] || "").includes("annex-") || objects.length > 0 || /willow-|labor-/.test(stage.Lg1?.[topLeftY]?.[topLeftX] || "") || /willow-|labor-/.test(stage.Lg2?.[topLeftY]?.[topLeftX] || "");
     const fadedObjects = objects.filter(object => sceneryCoversPosition(object, localPlayerPosition));
     for (const item of [...objects, ...players].sort((a,b) => a.order-b.order || a.x-b.x)) {
         const x = (item.x-topLeftX+.5)*cellSize, y = (item.y-topLeftY+1)*cellSize;

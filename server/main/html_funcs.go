@@ -61,6 +61,7 @@ type PlayerHUD struct {
 	Health           int64
 	Streak, Money    int64
 	Boosts, Power    int
+	Bag              string
 }
 
 func (receipt *LoginReceipt) HUD() PlayerHUD {
@@ -77,7 +78,7 @@ func (receipt *LoginReceipt) HUD() PlayerHUD {
 
 func divPlayerInformation(player *Player) string {
 	var out bytes.Buffer
-	hud := PlayerHUD{Username: player.username, Hearts: getHeartsFromHealth(player.health.Load()), Streak: player.killstreak.Load(), Money: player.money.Load(), Boosts: player.getBoostCountSync(), Power: player.actions.spaceStack.count(), Health: player.health.Load(), Team: teamLabel(player.getTeamNameSync()), Zone: zoneLabel(player)}
+	hud := PlayerHUD{Username: player.username, Hearts: getHeartsFromHealth(player.health.Load()), Streak: player.killstreak.Load(), Money: player.money.Load(), Boosts: player.getBoostCountSync(), Power: player.actions.spaceStack.count(), Health: player.health.Load(), Team: teamLabel(player.getTeamNameSync()), Zone: zoneLabel(player), Bag: player.bagSummary()}
 	if err := tmpl.ExecuteTemplate(&out, "player-hud", hud); err != nil {
 		return ""
 	}
@@ -257,6 +258,13 @@ func svgFromTile(tile *Tile) string {
 	}
 	if tile.boosts != 0 {
 		classes += "svgBlue "
+	}
+	shown := map[string]bool{}
+	for _, pickup := range tile.pickups {
+		if !shown[pickup.color] && len(shown) < 2 {
+			shown[pickup.color] = true
+			classes += "item-" + pickup.color + " "
+		}
 	}
 
 	return fmt.Sprintf(template, tile.y, tile.x, classes)

@@ -131,7 +131,7 @@ func TestWorldAdmissionRespectsPlayerLimitConcurrently(t *testing.T) {
 	var group sync.WaitGroup
 	for _, id := range []string{"a", "b", "c", "d", "e"} {
 		group.Add(1)
-		go func(id string) { defer group.Done(); world.admitPlayer(&Player{id: id, team: "blue"}) }(id)
+		go func(id string) { defer group.Done(); world.admitPlayer(&Player{id: id, username: id, team: "blue"}) }(id)
 	}
 	group.Wait()
 	if len(world.worldPlayers) != 2 {

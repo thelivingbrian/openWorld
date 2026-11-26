@@ -76,13 +76,13 @@ cd server/main
 go run . --preview
 ```
 
-Open **http://127.0.0.1:4445/review** to choose Sky Blue or Fuchsia in separate tabs and inspect live population counts/countdowns. Direct links are `http://127.0.0.1:4445/?team=sky-blue` and `http://127.0.0.1:4445/?team=fuchsia`. Preview players are temporary; reloading creates a new test player. Production profiles keep their existing persistence behavior. The preview never publishes or changes database records. Set `OPENWORLD_PREVIEW_PORT` to use another loopback port if needed. Restart after Go server changes; refresh the browser after renderer changes. It compiles the local Bloop collection, palette, and manifest into memory at startup, then runs the same gameplay server, WebSocket updates, and renderer used by normal worlds; restart it to load saved editor changes. The browser tab title “Willow Reach · Bloopworld” is hardcoded in `preview.go`. The world name “Bloopworld · Willow Frontier” comes from the saved manifest and is editable in Settings; region names in the content are separate.
+Open **http://127.0.0.1:4445/review** to choose Sky Blue or Fuchsia in separate tabs and inspect live population counts/countdowns. Direct links are `http://127.0.0.1:4445/?team=sky-blue` and `http://127.0.0.1:4445/?team=fuchsia`. Preview players are temporary; reloading creates a new test player, except with `&player=name`, which keeps that profile in preview memory until the preview restarts. Production profiles keep their existing persistence behavior. The preview never publishes or changes database records. Set `OPENWORLD_PREVIEW_PORT` to use another loopback port if needed. Restart after Go server changes; refresh the browser after renderer changes. It compiles the local Bloop collection, palette, and manifest into memory at startup, then runs the same gameplay server, WebSocket updates, and renderer used by normal worlds; restart it to load saved editor changes. The browser tab title “Willow Reach · Bloopworld” is hardcoded in `preview.go`. The world name “Bloopworld · Willow Frontier” comes from the saved manifest and is editable in Settings; region names in the content are separate.
 
 WASD/arrows or the direction pad move; Space/Power uses a collected red power; Shift + direction or the Boost toggle uses blue boosts. M/Escape opens the menu. Optional **How to play** help replaces a mandatory tutorial. Team symbols supplement color. The compact HUD shows health, powers, boosts, and zone safety; the fullscreen button and browser-mode layout support short mobile viewports.
 
 Review route:
 
-1. Each team starts in its own 12×12 safe refuge at (Y7,X6). Walk north to collect a boost and a power, then leave at (3,6). Supplies replenish while people remain in the room.
+1. Sky Blue starts in the mining colony shelter; Fuchsia starts at the relay camp (the Fuchsia refuge, Y7,X6). Both are safe. The former Sky Blue refuge is now the neutral Lantern refuge. Supplies replenish while people remain in a room. See **Story mode review** below.
 2. Explore the 48×48 shared frontier. Orange wild bloops chase and attack; allies cannot hurt one another. Defeat enemies with powers, collect new supplies, and continue without crossing an area boundary to trigger spawning. A brief 1.5-second arrival shield after leaving safety ends immediately when attacking.
 3. Both the village bridge and north crossing connect the riverbanks. Baseline power/boost caches remain available while the announced **North Crossing / Riverbank / Seed Garden** bonus site rotates every minute. Health does not regenerate when visiting a cottage or refuge.
 4. Visit the snowy northeast grove to review rounded snow boundaries, snow pine silhouettes, and scenery bases that match the ground.
@@ -92,7 +92,7 @@ Review route:
 
 The new world has no links to legacy Bloopworld. Legacy seed areas remain available in source for separate worlds/releases. Existing published versions are unchanged until explicitly published and launched.
 
-Population defaults are editable in **Spawns**: recurring/entry/once triggers, regions, minimum player distance, counts/caps, lifetimes, and rotation labels/groups. There are 21 recurring rules. Hostiles replenish every 18 seconds with a maximum of three per region (nine total), a two-minute lifetime, and a five-tile minimum spawn distance. Starter supplies return every 12–15 seconds; baseline supplies return every 18–24 seconds. NPCs spawn on unoccupied connected terrain, outside safe stages and transports. Pickup expiry preserves unrelated dropped items. One world-owned scheduler services occupied stages and stops on shutdown.
+Population defaults are editable in **Spawns**: recurring/entry/once triggers, regions, minimum player distance, counts/caps, lifetimes, and rotation labels/groups. There are 38 recurring rules, including story item spawns. Hostiles replenish every 18 seconds with a maximum of three per region (nine total), a two-minute lifetime, and a five-tile minimum spawn distance. Starter supplies return every 12–15 seconds; baseline supplies return every 18–24 seconds. NPCs spawn on unoccupied connected terrain, outside safe stages and transports. Pickup expiry preserves unrelated dropped items. One world-owned scheduler services occupied stages and stops on shutdown.
 
 The editor's **Settings → Safe puzzle chambers** controls plates, gates, goals, and player requirements. Use safe source stages and blocked gate tiles. The **Anchors & visual bounds** and **Blocked footprint** toggles explain scenery placement; Edit Transports marks entrances. The fragment shelf provides labeled thumbnails of complete fixtures. Gameplay and editor share `server/main/assets/scenery.js`; fixtures keep a fixed viewing direction. Unknown scenery tokens and rotated scenery anchors fail compilation. Current catalog extents fit the four-tile camera margin.
 
@@ -104,6 +104,18 @@ Validation and captures are in `.cache/frontier-review/`: real browser routes fo
 
 Before release, test physical iOS/Android browser bars, safe areas, touch comfort and frame rate; assess team balance, repeated-victim farming, and competitive sight ranges. These remain playtest/release checks rather than claims established by automation. Day/night, weather, broader biome expansion, and general sprite import remain follow-ups.
 
+
+## Story mode review (story-mode-v1)
+
+The Bloop seed's manifest has a `story` section (generated by `tools/worlds/build_willow_reach.py`): per-bloop bags, item pickups, buyers, paid respawn desks, and a profile model that supports multiple bodies without showing any of them. Prices and rates are first-pass playtest values.
+
+1. Open `http://127.0.0.1:4445/?team=sky-blue&player=miner`. You arrive in the colony shelter with $5. Walk west into the sorting bay to collect ore (**B** or the HUD **Bag** button shows the bag).
+2. Step on the assay counter (northeast, ring) to sell. The first sale of a profile adds a one-time $15 first-shift bonus.
+3. Step on the respawn desk (northwest, amber) to choose where you are reprinted after death: colony shelter, relay camp ($30) or the purchase-only pressure station ($45). Unaffordable choices change nothing.
+4. Leave by the colony tunnel (south) into the contested frontier. Geodes ($18) and salvage spawn among the wild bloops. The river service lock (west bank, south of the bridge) leads down to the pressure station.
+5. Die (any cause, or **Menu → Respawn**): every ordinary item and half the carried credits drop once at the death tile; you are reprinted at your chosen service with the rest. Reload the same URL to confirm the profile resumes where it was.
+
+Stats show teleports from the start; deaths stay hidden until a later story beat. Server tests that exercise MongoDB need a local `mongodb://localhost:27017` (`docker compose up -d`); profile-store tests skip without it.
 
 ## AI orchestration
 

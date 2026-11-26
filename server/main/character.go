@@ -332,9 +332,14 @@ func safe(location *Tile, partyA, partyB Character) bool {
 		return true
 	}
 	if partyA.getTeamNameSync() == partyB.getTeamNameSync() {
-		return true
+		return !friendlyFire(partyA)
 	}
 	return false
+}
+
+func friendlyFire(character Character) bool {
+	p, ok := character.(*Player)
+	return ok && storyEnabled(p.world) && p.world.config.manifest.Story.FriendlyFire
 }
 
 /////////////////////////////////////////////////////////////////////

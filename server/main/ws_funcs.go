@@ -211,6 +211,8 @@ func (player *Player) handlePress(event *PlayerSocketEvent, previous string) {
 		updateOne(divInputShift(), player)
 	case "Shift-Off":
 		updateOne(divInput(), player)
+	case "bag":
+		openBagMenu(player)
 	case "menuOn":
 		openPauseMenu(player)
 	case "menuOff":

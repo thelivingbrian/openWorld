@@ -1,10 +1,10 @@
 {
   "name": "Bloopworld \u00b7 Willow Frontier",
-  "description": "Two refuges. A living woodland frontier. A quiet place to solve things together.",
+  "description": "Two crews: a mining colony and a woods camp, a pressure station below the river, and the contested frontier between them.",
   "entry": {
-    "stage": "willow-refuge:0-0",
-    "y": 7,
-    "x": 6
+    "stage": "labor-mines:0-0",
+    "y": 10,
+    "x": 8
   },
   "teams": [
     {
@@ -12,9 +12,9 @@
       "label": "Sky Blue",
       "color": "sky-blue",
       "spawn": {
-        "stage": "willow-refuge:0-0",
-        "y": 7,
-        "x": 6
+        "stage": "labor-mines:0-0",
+        "y": 10,
+        "x": 8
       }
     },
     {
@@ -335,6 +335,285 @@
       "label": "Seed Garden"
     },
     {
+      "id": "mines-starter-ore-0",
+      "stage": "labor-mines:0-0",
+      "kind": "item",
+      "trigger": "interval",
+      "count": 1,
+      "maxAlive": 1,
+      "cooldownSeconds": 14,
+      "randomPosition": false,
+      "y": 8,
+      "x": 3,
+      "amount": 1,
+      "lifetimeSeconds": 90,
+      "item": "ore"
+    },
+    {
+      "id": "mines-starter-ore-1",
+      "stage": "labor-mines:0-0",
+      "kind": "item",
+      "trigger": "interval",
+      "count": 1,
+      "maxAlive": 1,
+      "cooldownSeconds": 14,
+      "randomPosition": false,
+      "y": 10,
+      "x": 3,
+      "amount": 1,
+      "lifetimeSeconds": 90,
+      "item": "ore"
+    },
+    {
+      "id": "mines-starter-ore-2",
+      "stage": "labor-mines:0-0",
+      "kind": "item",
+      "trigger": "interval",
+      "count": 1,
+      "maxAlive": 1,
+      "cooldownSeconds": 14,
+      "randomPosition": false,
+      "y": 9,
+      "x": 5,
+      "amount": 1,
+      "lifetimeSeconds": 90,
+      "item": "ore"
+    },
+    {
+      "id": "depths-starter-filter-0",
+      "stage": "labor-depths:0-0",
+      "kind": "item",
+      "trigger": "interval",
+      "count": 1,
+      "maxAlive": 1,
+      "cooldownSeconds": 14,
+      "randomPosition": false,
+      "y": 8,
+      "x": 12,
+      "amount": 1,
+      "lifetimeSeconds": 90,
+      "item": "filter"
+    },
+    {
+      "id": "depths-starter-filter-1",
+      "stage": "labor-depths:0-0",
+      "kind": "item",
+      "trigger": "interval",
+      "count": 1,
+      "maxAlive": 1,
+      "cooldownSeconds": 14,
+      "randomPosition": false,
+      "y": 10,
+      "x": 12,
+      "amount": 1,
+      "lifetimeSeconds": 90,
+      "item": "filter"
+    },
+    {
+      "id": "depths-starter-filter-2",
+      "stage": "labor-depths:0-0",
+      "kind": "item",
+      "trigger": "interval",
+      "count": 1,
+      "maxAlive": 1,
+      "cooldownSeconds": 14,
+      "randomPosition": false,
+      "y": 9,
+      "x": 10,
+      "amount": 1,
+      "lifetimeSeconds": 90,
+      "item": "filter"
+    },
+    {
+      "id": "camp-starter-salvage-0",
+      "stage": "willow-refuge:0-1",
+      "kind": "item",
+      "trigger": "interval",
+      "count": 1,
+      "maxAlive": 1,
+      "cooldownSeconds": 14,
+      "randomPosition": false,
+      "y": 6,
+      "x": 2,
+      "amount": 1,
+      "lifetimeSeconds": 90,
+      "item": "salvage"
+    },
+    {
+      "id": "camp-starter-salvage-1",
+      "stage": "willow-refuge:0-1",
+      "kind": "item",
+      "trigger": "interval",
+      "count": 1,
+      "maxAlive": 1,
+      "cooldownSeconds": 14,
+      "randomPosition": false,
+      "y": 8,
+      "x": 8,
+      "amount": 1,
+      "lifetimeSeconds": 90,
+      "item": "salvage"
+    },
+    {
+      "id": "camp-starter-salvage-2",
+      "stage": "willow-refuge:0-1",
+      "kind": "item",
+      "trigger": "interval",
+      "count": 1,
+      "maxAlive": 1,
+      "cooldownSeconds": 14,
+      "randomPosition": false,
+      "y": 5,
+      "x": 8,
+      "amount": 1,
+      "lifetimeSeconds": 90,
+      "item": "salvage"
+    },
+    {
+      "id": "mines-starter-power",
+      "stage": "labor-mines:0-0",
+      "kind": "powerup",
+      "trigger": "interval",
+      "count": 1,
+      "maxAlive": 1,
+      "cooldownSeconds": 15,
+      "randomPosition": false,
+      "y": 7,
+      "x": 8,
+      "amount": 1,
+      "lifetimeSeconds": 90
+    },
+    {
+      "id": "mines-starter-boost",
+      "stage": "labor-mines:0-0",
+      "kind": "boost",
+      "trigger": "interval",
+      "count": 1,
+      "maxAlive": 1,
+      "cooldownSeconds": 12,
+      "randomPosition": false,
+      "y": 7,
+      "x": 9,
+      "amount": 3,
+      "lifetimeSeconds": 90
+    },
+    {
+      "id": "depths-starter-power",
+      "stage": "labor-depths:0-0",
+      "kind": "powerup",
+      "trigger": "interval",
+      "count": 1,
+      "maxAlive": 1,
+      "cooldownSeconds": 15,
+      "randomPosition": false,
+      "y": 7,
+      "x": 8,
+      "amount": 1,
+      "lifetimeSeconds": 90
+    },
+    {
+      "id": "depths-starter-boost",
+      "stage": "labor-depths:0-0",
+      "kind": "boost",
+      "trigger": "interval",
+      "count": 1,
+      "maxAlive": 1,
+      "cooldownSeconds": 12,
+      "randomPosition": false,
+      "y": 7,
+      "x": 9,
+      "amount": 3,
+      "lifetimeSeconds": 90
+    },
+    {
+      "id": "west-geodes",
+      "stage": "willow-reach:0-0",
+      "kind": "item",
+      "trigger": "interval",
+      "count": 1,
+      "maxAlive": 2,
+      "cooldownSeconds": 30,
+      "randomPosition": true,
+      "y": 0,
+      "x": 0,
+      "amount": 1,
+      "lifetimeSeconds": 120,
+      "item": "geode",
+      "region": {
+        "x": 4,
+        "y": 18,
+        "width": 21,
+        "height": 25
+      },
+      "minPlayerDistance": 4
+    },
+    {
+      "id": "east-geodes",
+      "stage": "willow-reach:0-0",
+      "kind": "item",
+      "trigger": "interval",
+      "count": 1,
+      "maxAlive": 2,
+      "cooldownSeconds": 30,
+      "randomPosition": true,
+      "y": 0,
+      "x": 0,
+      "amount": 1,
+      "lifetimeSeconds": 120,
+      "item": "geode",
+      "region": {
+        "x": 37,
+        "y": 17,
+        "width": 9,
+        "height": 27
+      },
+      "minPlayerDistance": 4
+    },
+    {
+      "id": "north-geodes",
+      "stage": "willow-reach:0-0",
+      "kind": "item",
+      "trigger": "interval",
+      "count": 1,
+      "maxAlive": 2,
+      "cooldownSeconds": 30,
+      "randomPosition": true,
+      "y": 0,
+      "x": 0,
+      "amount": 1,
+      "lifetimeSeconds": 120,
+      "item": "geode",
+      "region": {
+        "x": 16,
+        "y": 5,
+        "width": 12,
+        "height": 12
+      },
+      "minPlayerDistance": 4
+    },
+    {
+      "id": "frontier-salvage",
+      "stage": "willow-reach:0-0",
+      "kind": "item",
+      "trigger": "interval",
+      "count": 1,
+      "maxAlive": 3,
+      "cooldownSeconds": 20,
+      "randomPosition": true,
+      "y": 0,
+      "x": 0,
+      "amount": 2,
+      "lifetimeSeconds": 120,
+      "item": "salvage",
+      "region": {
+        "x": 4,
+        "y": 18,
+        "width": 21,
+        "height": 25
+      },
+      "minPlayerDistance": 3
+    },
+    {
       "id": "west-roam",
       "stage": "willow-reach:0-0",
       "kind": "npc",
@@ -466,5 +745,165 @@
       "minPlayers": 2,
       "playersOnly": true
     }
-  ]
+  ],
+  "story": {
+    "enabled": true,
+    "bagSlots": 8,
+    "startingCredits": 5,
+    "deathCreditDropPercent": 50,
+    "dropLifetimeSeconds": 120,
+    "friendlyFire": false,
+    "items": [
+      {
+        "id": "ore",
+        "name": "Raw ore",
+        "color": "labor-ore",
+        "stack": 20,
+        "price": 3,
+        "description": "Sorted by hand in the colony."
+      },
+      {
+        "id": "salvage",
+        "name": "Relay salvage",
+        "color": "labor-salvage",
+        "stack": 20,
+        "price": 3,
+        "description": "Scrap from woods relays."
+      },
+      {
+        "id": "filter",
+        "name": "Spent filter",
+        "color": "labor-filter",
+        "stack": 20,
+        "price": 3,
+        "description": "Pulled from underwater air lines."
+      },
+      {
+        "id": "geode",
+        "name": "Geode",
+        "color": "labor-geode",
+        "stack": 5,
+        "price": 18,
+        "description": "Found only out on the contested frontier."
+      }
+    ],
+    "services": [
+      {
+        "id": "mines",
+        "label": "Colony shelter",
+        "region": "Mining colony",
+        "location": {
+          "stage": "labor-mines:0-0",
+          "y": 10,
+          "x": 8
+        },
+        "price": 30,
+        "teams": [
+          "sky-blue"
+        ]
+      },
+      {
+        "id": "woods",
+        "label": "Relay camp",
+        "region": "Willow woods",
+        "location": {
+          "stage": "willow-refuge:0-1",
+          "y": 7,
+          "x": 6
+        },
+        "price": 30,
+        "teams": [
+          "fuchsia"
+        ]
+      },
+      {
+        "id": "underwater",
+        "label": "Pressure station",
+        "region": "Underwater",
+        "location": {
+          "stage": "labor-depths:0-0",
+          "y": 10,
+          "x": 8
+        },
+        "price": 45
+      }
+    ],
+    "servicePoints": [
+      {
+        "id": "mines-desk",
+        "kind": "respawn",
+        "label": "Colony respawn desk",
+        "stage": "labor-mines:0-0",
+        "y": 4,
+        "x": 4
+      },
+      {
+        "id": "mines-assay",
+        "kind": "buyer",
+        "label": "Assay counter",
+        "stage": "labor-mines:0-0",
+        "y": 4,
+        "x": 11,
+        "reward": "first-shift"
+      },
+      {
+        "id": "camp-desk",
+        "kind": "respawn",
+        "label": "Relay camp respawn desk",
+        "stage": "willow-refuge:0-1",
+        "y": 4,
+        "x": 3
+      },
+      {
+        "id": "camp-buyer",
+        "kind": "buyer",
+        "label": "Salvage buyer",
+        "stage": "willow-refuge:0-1",
+        "y": 4,
+        "x": 9,
+        "reward": "first-shift"
+      },
+      {
+        "id": "depths-desk",
+        "kind": "respawn",
+        "label": "Station respawn desk",
+        "stage": "labor-depths:0-0",
+        "y": 4,
+        "x": 4
+      },
+      {
+        "id": "depths-exchange",
+        "kind": "buyer",
+        "label": "Parts exchange",
+        "stage": "labor-depths:0-0",
+        "y": 4,
+        "x": 11,
+        "reward": "first-shift"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "first-shift",
+        "label": "First shift bonus",
+        "credits": 15
+      }
+    ],
+    "fares": [
+      {
+        "id": "station-shuttle",
+        "label": "Station shuttle",
+        "price": 120
+      },
+      {
+        "id": "standard-service",
+        "label": "Standard waiting-room service",
+        "price": 400
+      },
+      {
+        "id": "homeworld-passage",
+        "label": "Homeworld passage",
+        "price": 25000
+      }
+    ]
+  }
 }

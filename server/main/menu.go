@@ -38,6 +38,7 @@ var pauseMenu = Menu{
 	Links: []MenuLink{
 		{Text: "Resume", eventHandler: turnMenuOff, auth: nil},
 		{Text: "You", eventHandler: openStatsMenu, auth: nil},
+		{Text: "Bag", eventHandler: openBagMenu, auth: hasStory},
 		{Text: "How to play", eventHandler: openHelp},
 		{Text: "Reset chamber (everyone agrees)", eventHandler: turnMenuOffAnd(requestPuzzleReset), auth: inPuzzle},
 		{Text: "Map", eventHandler: openMapMenu, auth: nil},
@@ -140,7 +141,7 @@ func (m *Menu) attemptClick(p *Player, e PlayerSocketEvent) {
 		logger.Error().Err(err).Msg("attemptClick Error")
 		return
 	}
-	if i < 0 || i > len(m.Links) {
+	if i < 0 || i >= len(m.Links) {
 		logger.Warn().Msg("Invalid index")
 		return
 	}
@@ -261,6 +262,9 @@ func openStatsMenu(p *Player) {
 }
 
 func createInfoHtmlForPlayer(p *Player) template.HTML {
+	if storyEnabled(p.world) {
+		return storyStatsHtml(p)
+	}
 	htmlContent := fmt.Sprintf(
 		`<div class="player-stats">
 			<p><strong>  Total  </strong></p>
@@ -285,6 +289,36 @@ func createInfoHtmlForPlayer(p *Player) template.HTML {
 	)
 
 	return template.HTML(htmlContent)
+}
+
+func hasStory(p *Player) bool {
+	return storyEnabled(p.world)
+}
+
+// Story stats: teleports are visible from the start; the death total stays
+// hidden until the hotel arrival so it cannot hint at retained originals.
+func storyStatsHtml(p *Player) template.HTML {
+	p.profileMu.Lock()
+	teleports := p.profile.Teleports
+	_, deathsVisible := p.profile.Story.Checkpoints["hotel-arrival"]
+	p.profileMu.Unlock()
+	deaths := ""
+	if deathsVisible {
+		deaths = fmt.Sprintf("<p>&#9656;Deaths: %d</p>", p.deathCount.Load())
+	}
+	return template.HTML(fmt.Sprintf(
+		`<div class="player-stats">
+			<p><strong>  Total  </strong></p>
+			<p>&#9656;Teleports: %d</p>
+			<p>&#9656;Player Kills: %d</p>
+			<p>&#9656;NPC Kills: %d</p>
+			%s
+			<br />
+			<p><strong>  Highest  </strong></p>
+			<p>&#9656;Streak: %d</p>
+			<p>&#9656;Wealth: %d</p>
+			<br />
+		</div>`, teleports, p.killCount.Load(), p.killCountNpc.Load(), deaths, p.peakKillStreak.Load(), p.peakWealth.Load()))
 }
 
 func openRespawnMenu(p *Player) {

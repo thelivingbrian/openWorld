@@ -35,7 +35,7 @@ func TestWillowReachCompiledRoutesAndCottageReturns(t *testing.T) {
 			t.Error("unreachable transport", door)
 		}
 		if !strings.HasPrefix(door.DestStage, "willow-cottage:") {
-			if !strings.HasPrefix(door.DestStage, "willow-") {
+			if !strings.HasPrefix(door.DestStage, "willow-") && !strings.HasPrefix(door.DestStage, "labor-") {
 				t.Fatal("new frontier connects to legacy content")
 			}
 			continue

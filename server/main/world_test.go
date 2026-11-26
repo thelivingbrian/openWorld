@@ -176,8 +176,8 @@ func TestLogoutAndDeath_Concurrent(t *testing.T) {
 	time.Sleep(500 * time.Millisecond) // give time for all to join
 
 	// Assert
-	player, ok := world.worldPlayers[firstToken]
-	if !ok || player == nil {
+	player := world.getPlayerById(firstToken)
+	if player == nil {
 		t.Error("Player is nil")
 	}
 	powerUp1 := &PowerUp{areaOfInfluence: grid9x9}
@@ -193,7 +193,7 @@ func TestLogoutAndDeath_Concurrent(t *testing.T) {
 		t.Error("Player Should have power ")
 	}
 
-	if len(world.worldPlayers) == 0 {
+	if lockedPlayerCount(world) == 0 {
 		t.Error("Should have players")
 	}
 
@@ -212,14 +212,27 @@ func TestLogoutAndDeath_Concurrent(t *testing.T) {
 	if player.getKillStreakSync() == 0 {
 		t.Error("Player should have killed at least one")
 	}
-	fmt.Println("players after logout:", len(world.worldPlayers))
-	if len(world.worldPlayers) != PLAYER_COUNT1 {
+	fmt.Println("players after logout:", lockedPlayerCount(world))
+	if lockedPlayerCount(world) != PLAYER_COUNT1 {
 		t.Error("Players from first group should be logged in")
 	}
-	if len(player.getTileSync().stage.playerMap) != PLAYER_COUNT1 {
-		fmt.Println("Have this many players on stage: ", len(player.getTileSync().stage.playerMap))
+	if onStage := lockedStagePlayerCount(player.getTileSync().stage); onStage != PLAYER_COUNT1 {
+		fmt.Println("Have this many players on stage: ", onStage)
 		t.Error("Players from first group should be logged in")
 	}
+}
+
+// The world and stage maps are guarded; tests read them the same way.
+func lockedPlayerCount(world *World) int {
+	world.wPlayerMutex.Lock()
+	defer world.wPlayerMutex.Unlock()
+	return len(world.worldPlayers)
+}
+
+func lockedStagePlayerCount(stage *Stage) int {
+	stage.playerMutex.RLock()
+	defer stage.playerMutex.RUnlock()
+	return len(stage.playerMap)
 }
 
 func TestCompleteLogout_Idempotent(t *testing.T) {

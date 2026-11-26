@@ -47,6 +47,12 @@ type PlayerRecord struct {
 
 	// Unlocks
 	Accomplishments map[string]Accomplishment `bson:"accomplishments,omitempty"`
+
+	// Story profile: individual bloops and player progress. The legacy
+	// location/health/money fields above mirror the active bloop.
+	ProfileVersion int            `bson:"profileVersion,omitempty"`
+	Revision       int64          `bson:"revision,omitempty"`
+	Profile        *ProfileRecord `bson:"profile,omitempty"`
 }
 
 type PlayerStatsRecord struct {
@@ -245,17 +251,6 @@ func (db *DB) foundUsername(username string) bool {
 	return err == nil
 }
 
-func (db *DB) updateRecordForPlayer(p *Player, pTile *Tile) error {
-	_, err := db.playerRecords.UpdateOne(
-		context.TODO(),
-		worldPlayerFilter(p.world.config.worldID, p.username),
-		bson.M{
-			"$set": createPlayerSnapShot(p, pTile),
-		},
-	)
-	return err
-}
-
 func (db *DB) updateLoginForPlayer(p *Player) error {
 	_, err := db.playerRecords.UpdateOne(
 		context.TODO(),
@@ -265,28 +260,6 @@ func (db *DB) updateLoginForPlayer(p *Player) error {
 				"lastLogin": time.Now(),
 			}, // Increment a counter?
 		},
-	)
-	return err
-}
-
-func (db *DB) updatePlayerRecordOnLogout(p *Player, pTile *Tile) error {
-	snapshot := createPlayerSnapShot(p, pTile)
-	snapshot["lastLogout"] = time.Now()
-	_, err := db.playerRecords.UpdateOne(
-		context.TODO(),
-		worldPlayerFilter(p.world.config.worldID, p.username),
-		bson.M{
-			"$set": snapshot,
-		},
-	)
-	return err
-}
-
-func (db *DB) adminUpdatePlayerRecord(worldID, username string, updates bson.M) error {
-	_, err := db.playerRecords.UpdateOne(
-		context.TODO(),
-		worldPlayerFilter(worldID, username),
-		bson.M{"$set": updates},
 	)
 	return err
 }
@@ -302,17 +275,6 @@ func (db *DB) addAccomplishmentToPlayer(worldID, username string, key string, va
 		},
 	)
 	return err
-}
-
-func createPlayerSnapShot(p *Player, pTile *Tile) bson.M {
-	return bson.M{
-		"x":         pTile.x,
-		"y":         pTile.y,
-		"health":    p.health.Load(),
-		"stagename": pTile.stage.name,
-		"money":     p.money.Load(),
-		"stats":     statsRecordFromPlayerStats(&p.PlayerStats),
-	}
 }
 
 func statsRecordFromPlayerStats(stats *PlayerStats) PlayerStatsRecord {

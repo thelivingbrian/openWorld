@@ -37,6 +37,7 @@ type WorldSpawnRule struct {
 	Stage             string       `json:"stage"`
 	Kind              string       `json:"kind"`
 	NPC               string       `json:"npc,omitempty"`
+	Item              string       `json:"item,omitempty"`
 	Trigger           string       `json:"trigger"`
 	Count             int          `json:"count"`
 	MaxAlive          int          `json:"maxAlive"`
@@ -117,7 +118,7 @@ func validateWorldRules(manifest WorldManifest, areas map[string]Area) error {
 		if !ok {
 			return fmt.Errorf("spawn %q: unknown stage %q", rule.ID, rule.Stage)
 		}
-		if rule.Kind != "npc" && rule.Kind != "money" && rule.Kind != "boost" && rule.Kind != "powerup" {
+		if rule.Kind != "npc" && rule.Kind != "money" && rule.Kind != "boost" && rule.Kind != "powerup" && rule.Kind != "item" {
 			return fmt.Errorf("spawn %q: unknown kind", rule.ID)
 		}
 		if rule.Kind == "npc" && !npcs[rule.NPC] {
@@ -193,6 +194,9 @@ func validateWorldRules(manifest WorldManifest, areas map[string]Area) error {
 		default:
 			return fmt.Errorf("achievement %q: unknown metric", achievement.ID)
 		}
+	}
+	if err := validateStory(manifest, areas); err != nil {
+		return err
 	}
 	return validatePuzzles(manifest, areas)
 }
@@ -348,7 +352,7 @@ func processPopulationStage(world *World, stage *Stage, now time.Time, interval 
 				if len(state.pickups) >= rule.MaxAlive {
 					break
 				}
-				if insertRulePickup(tile, rule) {
+				if insertRulePickup(world, tile, rule) {
 					state.pickups[tile] = now
 				}
 			}
@@ -471,11 +475,20 @@ func absInt(n int) int {
 	return n
 }
 
-func insertRulePickup(tile *Tile, rule WorldSpawnRule) bool {
+func insertRulePickup(world *World, tile *Tile, rule WorldSpawnRule) bool {
 	tile.itemMutex.Lock()
-	if tile.powerUp != nil || tile.boosts > 0 || tile.money > 0 {
+	if tile.powerUp != nil || tile.boosts > 0 || tile.money > 0 || len(tile.pickups) > 0 {
 		tile.itemMutex.Unlock()
 		return false
+	}
+	if rule.Kind == "item" {
+		item, ok := storyOf(world).item(rule.Item)
+		if ok {
+			tile.pickups = append(tile.pickups, world.newPickup(item, rule.Amount, rule.ID))
+		}
+		tile.itemMutex.Unlock()
+		tile.updateAll(svgFromTile(tile))
+		return ok
 	}
 	tile.spawnOwner = rule.ID
 	switch rule.Kind {

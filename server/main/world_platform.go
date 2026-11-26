@@ -118,6 +118,7 @@ type WorldManifest struct {
 	NPCs             []NPCDefinition         `json:"npcs,omitempty"`
 	Spawns           []WorldSpawnRule        `json:"spawns,omitempty"`
 	Achievements     []WorldAchievement      `json:"achievements,omitempty"`
+	Story            *StoryConfig            `json:"story,omitempty"`
 }
 
 type WorldColor struct {

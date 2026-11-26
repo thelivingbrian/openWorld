@@ -47,6 +47,13 @@ type Player struct {
 	PlayerStats
 	SyncMenuList
 	camera *Camera
+
+	profileMu   sync.Mutex
+	profile     ProfileRecord // every body; the active body's live values are the atomics above
+	revision    int64
+	placedBody  string
+	dying       atomic.Bool
+	bagNoticeAt atomic.Int64
 }
 
 type PlayerStats struct {
@@ -98,39 +105,39 @@ func (player *Player) applyTeleport(teleport *Teleport) {
 // Death
 
 func handleDeath(player *Player) {
-	popAndDropMoney(player)
+	if !player.dying.CompareAndSwap(false, true) {
+		return // a concurrent death of this body is already being resolved
+	}
+	defer player.dying.Store(false)
+	tile := player.getTileSync()
 	removeFromTileAndStage(player) // After this should be impossible for any transfer to succeed
+	result := player.resolveDeath(time.Now().UTC(), locationOf(tile))
+	dropDeathLoot(player, tile, result)
 	player.incrementDeathCount()
-	player.resetHealth()
 	player.zeroKillStreak()
 	player.setHat("")
 	player.setIcon()
 	player.actions = createDefaultActions() // problematic, -> setDefaultActions(player)
 
-	stage := player.fetchStageSync(infirmaryStagenameForPlayer(player))
-	y, x := infirmaryCoordsForPlayer(player)
-	player.updateRecordOnDeath(stage.tiles[y][x])
-	respawnOnStage(player, stage, y, x)
+	// The HUD (including money) refreshes inside respawnOnStage, which skips a
+	// player whose logout has closed the update channel.
+	stage, y, x := player.placementFor(result.Continuation.Location)
+	player.persist(nil)
+	respawnOnStage(player, stage, y, x, deathMessage(result))
 }
 
-func popAndDropMoney(player *Player) {
-	tile := player.getTileSync()
-
-	playerLostMoney := halveMoneyOf(player)
-	moneyToAdd := max(playerLostMoney, 10)
-	tile.addMoneyAndNotifyAll(moneyToAdd)
-
-	pop := soundTriggerByName("pop-death")
-	tile.updateAll(pop)
+func dropDeathLoot(player *Player, tile *Tile, result deathResult) {
+	if tile == nil {
+		return
+	}
+	if result.dropCredits > 0 {
+		tile.addMoneyAndNotifyAll(result.dropCredits)
+	}
+	dropStacks(player.world, tile, result.dropped, "")
+	tile.updateAll(soundTriggerByName("pop-death"))
 }
 
-func halveMoneyOf(player *Player) int {
-	lost := player.halveMoney()
-	updateOne(spanMoney(player.money.Load()), player)
-	return int(lost)
-}
-
-func respawnOnStage(player *Player, stage *Stage, y, x int) {
+func respawnOnStage(player *Player, stage *Stage, y, x int, message string) {
 	player.tangibilityLock.Lock()
 	defer player.tangibilityLock.Unlock()
 	if !player.tangible {
@@ -138,9 +145,10 @@ func respawnOnStage(player *Player, stage *Stage, y, x int) {
 	}
 
 	placePlayerOnStageAt(player, stage, y, x)
+	player.markPlaced()
 
 	player.updatePlayerHud()
-	player.updateBottomText("You have died.")
+	player.updateBottomText(message)
 }
 
 func removeFromTileAndStage(player *Player) {
@@ -153,6 +161,17 @@ func removeFromTileAndStage(player *Player) {
 	player.tile.stage.removeLockedPlayerById(player.id)
 
 	player.camera.drop()
+}
+
+func legacyInfirmary(team string) WorldLocation {
+	if team != "sky-blue" && team != "fuchsia" {
+		return WorldLocation{Stage: "clinic", Y: 2, X: 2}
+	}
+	y := 2 // team is "fuchsia" if not "sky-blue"
+	if team == "sky-blue" {
+		y = 50 // ( 3 * 16 ) + 2
+	}
+	return WorldLocation{Stage: "infirmary-flattened:0-0", Y: y, X: rand.IntN(4)*16 + 2}
 }
 
 func infirmaryStagenameForPlayer(player *Player) string {
@@ -353,19 +372,7 @@ func updateOne(update string, player *Player) {
 // Database update
 
 func (player *Player) updateRecord() {
-	if player.world.db == nil {
-		return
-	}
-	currentTile := player.getTileSync()
-	go player.world.db.updateRecordForPlayer(player, currentTile)
-}
-
-func (player *Player) updateRecordOnDeath(respawnTile *Tile) {
-	if player.world.db == nil {
-		return
-	}
-	// vs just incrementing death count?
-	go player.world.db.updateRecordForPlayer(player, respawnTile)
+	player.persist(player.getTileSync())
 }
 
 func (player *Player) updateRecordOnLogin() {
@@ -374,12 +381,9 @@ func (player *Player) updateRecordOnLogin() {
 	}
 	go player.world.db.updateLoginForPlayer(player)
 }
+
 func (player *Player) updateRecordOnLogout() {
-	currentTile := player.getTileSync()
-	if player.world == nil || player.world.db == nil || currentTile == nil {
-		return
-	}
-	go player.world.db.updatePlayerRecordOnLogout(player, currentTile)
+	player.persistLogout(player.getTileSync())
 }
 
 /////////////////////////////////////////////////////////////
@@ -485,14 +489,14 @@ func (player *Player) halveMoney() int64 {
 }
 
 func (player *Player) addMoneyAndUpdate(n int) {
+	player.afterCredit(player.money.Add(int64(n)))
+}
+
+func (player *Player) afterCredit(totalMoney int64) {
 	defer player.checkWorldAchievements("")
-	totalMoney := player.money.Add(int64(n))
 	if SetMaxAtomic64IfGreater(&player.peakWealth, totalMoney) {
 		checkMoneyAccomplishments(player, int(totalMoney))
 	}
-
-	// Track richest?
-
 	updateOne(spanMoney(totalMoney), player)
 }
 

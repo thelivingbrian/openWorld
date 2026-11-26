@@ -1,0 +1,838 @@
+{
+  "CollectionName": "bloop",
+  "Name": "labor-depths",
+  "Topology": "plane",
+  "Latitude": 1,
+  "Longitude": 1,
+  "AreaHeight": 16,
+  "AreaWidth": 16,
+  "Areas": [
+    {
+      "name": "labor-depths:0-0",
+      "safe": true,
+      "blueprint": {
+        "tiles": [
+          [
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            }
+          ],
+          [
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            }
+          ],
+          [
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-window"
+            },
+            {
+              "prototypeId": "willow-depth-window"
+            },
+            {
+              "prototypeId": "willow-depth-window"
+            },
+            {
+              "prototypeId": "willow-depth-light"
+            },
+            {
+              "prototypeId": "willow-depth-window"
+            },
+            {
+              "prototypeId": "willow-depth-window"
+            },
+            {
+              "prototypeId": "willow-depth-window"
+            },
+            {
+              "prototypeId": "willow-depth-window"
+            },
+            {
+              "prototypeId": "willow-depth-light"
+            },
+            {
+              "prototypeId": "willow-depth-window"
+            },
+            {
+              "prototypeId": "willow-depth-window"
+            },
+            {
+              "prototypeId": "willow-depth-window"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            }
+          ],
+          [
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-window"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-window"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            }
+          ],
+          [
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-window"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-desk"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-board"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-buyer"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-window"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            }
+          ],
+          [
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-light"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-light"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            }
+          ],
+          [
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-window"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-window"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            }
+          ],
+          [
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-window"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-bay"
+            },
+            {
+              "prototypeId": "willow-depth-bay"
+            },
+            {
+              "prototypeId": "willow-depth-bay"
+            },
+            {
+              "prototypeId": "willow-depth-window"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            }
+          ],
+          [
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-window"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-bay"
+            },
+            {
+              "prototypeId": "willow-depth-bay"
+            },
+            {
+              "prototypeId": "willow-depth-bay"
+            },
+            {
+              "prototypeId": "willow-depth-window"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            }
+          ],
+          [
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-light"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-bay"
+            },
+            {
+              "prototypeId": "willow-depth-bay"
+            },
+            {
+              "prototypeId": "willow-depth-bay"
+            },
+            {
+              "prototypeId": "willow-depth-light"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            }
+          ],
+          [
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-window"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-arrival"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-bay"
+            },
+            {
+              "prototypeId": "willow-depth-bay"
+            },
+            {
+              "prototypeId": "willow-depth-bay"
+            },
+            {
+              "prototypeId": "willow-depth-window"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            }
+          ],
+          [
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-window"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-bay"
+            },
+            {
+              "prototypeId": "willow-depth-bay"
+            },
+            {
+              "prototypeId": "willow-depth-bay"
+            },
+            {
+              "prototypeId": "willow-depth-window"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            }
+          ],
+          [
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-window"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-floor"
+            },
+            {
+              "prototypeId": "willow-depth-window"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            }
+          ],
+          [
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-window"
+            },
+            {
+              "prototypeId": "willow-depth-window"
+            },
+            {
+              "prototypeId": "willow-depth-light"
+            },
+            {
+              "prototypeId": "willow-depth-window"
+            },
+            {
+              "prototypeId": "willow-depth-window"
+            },
+            {
+              "prototypeId": "willow-depth-window"
+            },
+            {
+              "prototypeId": "willow-depth-exit"
+            },
+            {
+              "prototypeId": "willow-depth-window"
+            },
+            {
+              "prototypeId": "willow-depth-window"
+            },
+            {
+              "prototypeId": "willow-depth-light"
+            },
+            {
+              "prototypeId": "willow-depth-window"
+            },
+            {
+              "prototypeId": "willow-depth-window"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            }
+          ],
+          [
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            }
+          ],
+          [
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            },
+            {
+              "prototypeId": "willow-depth-void"
+            }
+          ]
+        ],
+        "Instructions": [],
+        "DefaultTileColor": "labor-deep",
+        "DefaultTileColor1": "willow-path"
+      },
+      "transports": [
+        {
+          "sourceY": 13,
+          "sourceX": 8,
+          "destStage": "willow-reach:0-0",
+          "destY": 31,
+          "destX": 25,
+          "confirmation": false,
+          "rejectInteractable": true
+        }
+      ],
+      "loadStrategy": "",
+      "spawnStrategy": "none",
+      "mapId": "",
+      "weather": "",
+      "broadcastGroup": "willow-reach"
+    }
+  ]
+}

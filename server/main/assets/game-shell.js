@@ -86,3 +86,7 @@ document.addEventListener('keydown', e => {
 function openGameMenu() {
     gameSocket?.send(JSON.stringify({eventname:document.querySelector('.modal_bg')?'menuOff':'menuOn'}));
 }
+
+function openGameBag() {
+    gameSocket?.send(JSON.stringify({eventname:'bag'}));
+}

@@ -322,8 +322,11 @@ func TestPublishedFrontierPreservesRecurringRulesAndPuzzleContract(t *testing.T)
 		t.Fatal(err)
 	}
 	loaded := loadWorldManifest(directory)
-	if len(loaded.Puzzles) != 2 || len(loaded.Spawns) != 21 || !loaded.Puzzles[1].PlayersOnly {
+	if len(loaded.Puzzles) != 2 || len(loaded.Spawns) != len(world.config.manifest.Spawns) || !loaded.Puzzles[1].PlayersOnly {
 		t.Fatal("published release lost chamber or population data")
+	}
+	if loaded.Story == nil || !loaded.Story.Enabled || len(loaded.Story.ServicePoints) != len(world.config.manifest.Story.ServicePoints) || len(loaded.Story.Items) != len(world.config.manifest.Story.Items) {
+		t.Fatal("published release lost story configuration")
 	}
 	for _, r := range loaded.Spawns {
 		if r.Trigger != "interval" {

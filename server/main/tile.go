@@ -25,6 +25,7 @@ type Tile struct {
 	powerUp           *PowerUp
 	money             int
 	boosts            int
+	pickups           []*Pickup
 	quickSwapTemplate string
 	bottomText        string
 	primaryZone       *CameraZone   // Zone tile belongs to (Can see tile by defalt)
@@ -116,6 +117,10 @@ func (tile *Tile) addLockedPlayerToTile(player *Player) {
 	tile.characterMap[player.id] = player
 	player.tile = tile
 
+	if point, ok := player.world.servicePointAt(tile); ok {
+		go openServicePoint(player, point)
+	}
+
 	if tile.teleport != nil {
 		if tile.teleport.confirmation {
 			player.setMenu("teleport", continueTeleporting(tile.teleport))
@@ -128,10 +133,18 @@ func (tile *Tile) addLockedPlayerToTile(player *Player) {
 }
 
 func (tile *Tile) collectItemsForPlayer(player *Player) bool {
+	collected, full, itemChange := tile.collectLocked(player)
+	player.noticeCollection(tile, collected, full)
+	return itemChange
+}
+
+func (tile *Tile) collectLocked(player *Player) ([]ItemStack, bool, bool) {
 	itemChange := false
 
 	tile.itemMutex.Lock()
 	defer tile.itemMutex.Unlock()
+	collected, full := player.collectPickupsLocked(tile)
+	itemChange = len(collected) > 0
 	if tile.powerUp != nil {
 		tile.spawnOwner = ""
 		powerUp := tile.powerUp
@@ -151,7 +164,7 @@ func (tile *Tile) collectItemsForPlayer(player *Player) bool {
 		tile.spawnOwner = ""
 		itemChange = true
 	}
-	return itemChange
+	return collected, full, itemChange
 }
 
 // npc

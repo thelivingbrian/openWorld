@@ -48,6 +48,10 @@ func runLocalPreview() error {
 		return err
 	}
 	world := createGameWorld(nil, config)
+	// Profiles persist in memory for the life of the preview process, so a
+	// named tester (?player=name) can reload, reconnect and keep their bloop.
+	profiles := newMemoryProfileStore()
+	world.profiles = profiles
 	var visitors atomic.Int64
 	mux := http.NewServeMux()
 	mux.HandleFunc("/assets/colors.css", func(w http.ResponseWriter, r *http.Request) {
@@ -88,7 +92,19 @@ func runLocalPreview() error {
 				spawn = t.Spawn
 			}
 		}
-		login := world.initiateLogin(PlayerRecord{Username: fmt.Sprintf("Wanderer %d", visitors.Add(1)), Team: team, Health: 150, Money: 32, StageName: spawn.Stage, Y: spawn.Y, X: spawn.X})
+		record := PlayerRecord{Username: fmt.Sprintf("Wanderer %d", visitors.Add(1)), Team: team, Health: 150, Money: 32, StageName: spawn.Stage, Y: spawn.Y, X: spawn.X}
+		if name := r.URL.Query().Get("player"); validUsername(name) {
+			record = world.initialPlayerRecord(name, name)
+			record.Team = team
+			if spawn, ok := world.teamStart(team); ok {
+				record.StageName, record.Y, record.X = spawn.Stage, spawn.Y, spawn.X
+			}
+			profiles.Insert(record)
+			record, _ = profiles.Load(name)
+		} else {
+			profiles.Insert(record)
+		}
+		login := world.initiateLogin(record)
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		w.Header().Set("Cache-Control", "no-store")
 		if r.URL.Path == "/play" {
@@ -118,4 +134,4 @@ func validatePreviewWorld(manifest WorldManifest) error {
 	return validateWorldRules(manifest, byName)
 }
 
-const previewReviewPage = `<!doctype html><html lang="en"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Willow Frontier review</title><style>body{margin:30px auto;padding:0 20px;max-width:1100px;background:#142822;color:#e6efda;font:16px/1.5 system-ui}a{color:#a8dadc}nav{display:flex;gap:24px;flex-wrap:wrap}pre{background:#203c35;padding:20px;border-radius:12px;overflow:auto;font-size:13px}h1{color:#eedcb2}p{color:#b7ccba}</style><h1>Willow Frontier · Local review</h1><nav><a href="/?team=sky-blue" target="_blank">Play Sky Blue</a><a href="/?team=fuchsia" target="_blank">Play Fuchsia</a><a href="/review/status">Population JSON</a></nav><p>Ephemeral local sessions. Updates every two seconds. Spawn countdowns advance only while a stage is occupied; counts are shared by its players. Inspect NPC/pickup caps, replenishment, and team arrival positions here while playing.</p><pre id="population" role="status">Loading…</pre><script>async function refresh(){try{const r=await fetch('/review/status');document.getElementById('population').textContent=JSON.stringify(await r.json(),null,2)}catch(e){document.getElementById('population').textContent='Preview disconnected.'}}refresh();setInterval(refresh,2000)</script></html>`
+const previewReviewPage = `<!doctype html><html lang="en"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Willow Frontier review</title><style>body{margin:30px auto;padding:0 20px;max-width:1100px;background:#142822;color:#e6efda;font:16px/1.5 system-ui}a{color:#a8dadc}nav{display:flex;gap:24px;flex-wrap:wrap}pre{background:#203c35;padding:20px;border-radius:12px;overflow:auto;font-size:13px}h1{color:#eedcb2}p{color:#b7ccba}</style><h1>Willow Frontier · Local review</h1><nav><a href="/?team=sky-blue" target="_blank">Play Sky Blue</a><a href="/?team=fuchsia" target="_blank">Play Fuchsia</a><a href="/?team=sky-blue&player=miner" target="_blank">Persistent miner</a><a href="/?team=fuchsia&player=woodsworker" target="_blank">Persistent woods worker</a><a href="/review/status">Population JSON</a></nav><p>Ephemeral local sessions, except <code>?player=name</code>: that profile lives in preview memory until restart, so reloads and reconnects resume it. Updates every two seconds. Spawn countdowns advance only while a stage is occupied; counts are shared by its players. Inspect NPC/pickup caps, replenishment, and team arrival positions here while playing.</p><pre id="population" role="status">Loading…</pre><script>async function refresh(){try{const r=await fetch('/review/status');document.getElementById('population').textContent=JSON.stringify(await r.json(),null,2)}catch(e){document.getElementById('population').textContent='Preview disconnected.'}}refresh();setInterval(refresh,2000)</script></html>`

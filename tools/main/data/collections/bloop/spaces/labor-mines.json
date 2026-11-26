@@ -1,0 +1,838 @@
+{
+  "CollectionName": "bloop",
+  "Name": "labor-mines",
+  "Topology": "plane",
+  "Latitude": 1,
+  "Longitude": 1,
+  "AreaHeight": 16,
+  "AreaWidth": 16,
+  "Areas": [
+    {
+      "name": "labor-mines:0-0",
+      "safe": true,
+      "blueprint": {
+        "tiles": [
+          [
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            }
+          ],
+          [
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            }
+          ],
+          [
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-wall"
+            },
+            {
+              "prototypeId": "willow-mine-wall"
+            },
+            {
+              "prototypeId": "willow-mine-wall"
+            },
+            {
+              "prototypeId": "willow-mine-lamp"
+            },
+            {
+              "prototypeId": "willow-mine-wall"
+            },
+            {
+              "prototypeId": "willow-mine-wall"
+            },
+            {
+              "prototypeId": "willow-mine-wall"
+            },
+            {
+              "prototypeId": "willow-mine-wall"
+            },
+            {
+              "prototypeId": "willow-mine-lamp"
+            },
+            {
+              "prototypeId": "willow-mine-wall"
+            },
+            {
+              "prototypeId": "willow-mine-wall"
+            },
+            {
+              "prototypeId": "willow-mine-wall"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            }
+          ],
+          [
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-wall"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-wall"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            }
+          ],
+          [
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-wall"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-desk"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-board"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-buyer"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-wall"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            }
+          ],
+          [
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-wall"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-wall"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            }
+          ],
+          [
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-wall"
+            },
+            {
+              "prototypeId": "willow-mine-heap"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-lantern"
+            },
+            {
+              "prototypeId": "willow-mine-wall"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            }
+          ],
+          [
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-wall"
+            },
+            {
+              "prototypeId": "willow-mine-bay"
+            },
+            {
+              "prototypeId": "willow-mine-bay"
+            },
+            {
+              "prototypeId": "willow-mine-bay"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-wall"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            }
+          ],
+          [
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-wall"
+            },
+            {
+              "prototypeId": "willow-mine-bay"
+            },
+            {
+              "prototypeId": "willow-mine-bay"
+            },
+            {
+              "prototypeId": "willow-mine-bay"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-wall"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            }
+          ],
+          [
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-wall"
+            },
+            {
+              "prototypeId": "willow-mine-bay"
+            },
+            {
+              "prototypeId": "willow-mine-bay"
+            },
+            {
+              "prototypeId": "willow-mine-bay"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-rug"
+            },
+            {
+              "prototypeId": "willow-mine-rug"
+            },
+            {
+              "prototypeId": "willow-mine-rug"
+            },
+            {
+              "prototypeId": "willow-mine-rug"
+            },
+            {
+              "prototypeId": "willow-mine-rug"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-wall"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            }
+          ],
+          [
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-wall"
+            },
+            {
+              "prototypeId": "willow-mine-bay"
+            },
+            {
+              "prototypeId": "willow-mine-bay"
+            },
+            {
+              "prototypeId": "willow-mine-bay"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-rug"
+            },
+            {
+              "prototypeId": "willow-mine-arrival"
+            },
+            {
+              "prototypeId": "willow-mine-rug"
+            },
+            {
+              "prototypeId": "willow-mine-rug"
+            },
+            {
+              "prototypeId": "willow-mine-rug"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-wall"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            }
+          ],
+          [
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-wall"
+            },
+            {
+              "prototypeId": "willow-mine-bay"
+            },
+            {
+              "prototypeId": "willow-mine-bay"
+            },
+            {
+              "prototypeId": "willow-mine-bay"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-rug"
+            },
+            {
+              "prototypeId": "willow-mine-rug"
+            },
+            {
+              "prototypeId": "willow-mine-rug"
+            },
+            {
+              "prototypeId": "willow-mine-rug"
+            },
+            {
+              "prototypeId": "willow-mine-rug"
+            },
+            {
+              "prototypeId": "willow-mine-lantern"
+            },
+            {
+              "prototypeId": "willow-mine-wall"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            }
+          ],
+          [
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-wall"
+            },
+            {
+              "prototypeId": "willow-mine-heap"
+            },
+            {
+              "prototypeId": "willow-mine-heap"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-bench"
+            },
+            {
+              "prototypeId": "willow-mine-floor"
+            },
+            {
+              "prototypeId": "willow-mine-wall"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            }
+          ],
+          [
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-wall"
+            },
+            {
+              "prototypeId": "willow-mine-wall"
+            },
+            {
+              "prototypeId": "willow-mine-lamp"
+            },
+            {
+              "prototypeId": "willow-mine-wall"
+            },
+            {
+              "prototypeId": "willow-mine-wall"
+            },
+            {
+              "prototypeId": "willow-mine-wall"
+            },
+            {
+              "prototypeId": "willow-mine-exit"
+            },
+            {
+              "prototypeId": "willow-mine-wall"
+            },
+            {
+              "prototypeId": "willow-mine-wall"
+            },
+            {
+              "prototypeId": "willow-mine-lamp"
+            },
+            {
+              "prototypeId": "willow-mine-wall"
+            },
+            {
+              "prototypeId": "willow-mine-wall"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            }
+          ],
+          [
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            }
+          ],
+          [
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            },
+            {
+              "prototypeId": "willow-mine-void"
+            }
+          ]
+        ],
+        "Instructions": [],
+        "DefaultTileColor": "labor-steel",
+        "DefaultTileColor1": "willow-path"
+      },
+      "transports": [
+        {
+          "sourceY": 13,
+          "sourceX": 8,
+          "destStage": "willow-reach:0-0",
+          "destY": 26,
+          "destX": 8,
+          "confirmation": false,
+          "rejectInteractable": true
+        }
+      ],
+      "loadStrategy": "",
+      "spawnStrategy": "none",
+      "mapId": "",
+      "weather": "",
+      "broadcastGroup": "willow-reach"
+    }
+  ]
+}

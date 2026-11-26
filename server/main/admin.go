@@ -168,7 +168,11 @@ func (world *World) adminUpdatePlayerHandler(w http.ResponseWriter, r *http.Requ
 		"x":               x,
 		"accomplishments": accomplishments,
 	}
-	if err := world.db.adminUpdatePlayerRecord(world.config.worldID, username, updates); err != nil {
+	activeBloop := ""
+	if record.Profile != nil {
+		activeBloop = record.Profile.ActiveBloop
+	}
+	if err := world.db.adminUpdateProfileRecord(world.config.worldID, username, activeBloop, updates); err != nil {
 		world.logAdminAction(AdminActionRecord{
 			ActionType:        "player.update",
 			ActingAdmin:       adminIdentifier,

@@ -68,6 +68,7 @@
         <input id="gKey" type="hidden" ws-send hx-trigger="keydown[key=='g'] from:body" name="eventname" value="g" />
         <input id="hKey" type="hidden" ws-send hx-trigger="keydown[key=='h'||key=='H'] from:body" name="eventname" value="h" />
         <input id="menuOnKey" type="hidden" ws-send hx-trigger="keydown[key=='m'||key=='M'||key=='Escape'] from:body" name="eventname" value="menuOn" />
+        <input id="bagKey" type="hidden" ws-send hx-trigger="keydown[key=='b'||key=='B'||key=='i'||key=='I'] from:body" name="eventname" value="bag" />
         <input id="space-onKey" type="hidden" ws-send hx-trigger="keydown[key==' '] from:body" name="eventname" value="Space-On" />
     </div>
 
@@ -128,7 +129,7 @@
 <header id="info" class="play-hud">
             <div class="hud-identity"><span class="world-wordmark">BLOOP<span>WORLD</span></span><span class="player-name">{{.Username}} · {{.Team}}</span></div>
             <div class="hud-vitals"><span class="team-badge" title="{{.Team}}">{{.Team}}</span><span class="zone-label">{{.Zone}}</span><span id="hearts" aria-label="Health">{{.Hearts}}</span><meter class="health-meter" min="0" max="150" value="{{.Health}}" aria-label="Health">{{.Health}}</meter><span id="power">{{if .Power}}🗡️×{{.Power}}{{end}}</span></div>
-            <div class="hud-stats"><span id="streak" title="Streak">Streak {{.Streak}}</span><span id="boosts" title="Boosts">⚡ {{.Boosts}}</span><span id="money" title="Money">$ {{.Money}}</span></div>
-            <nav class="hud-actions" aria-label="Game"><button type="button" id="fullscreen-toggle" onclick="toggleGameFullscreen()" aria-label="Enter fullscreen" title="Fullscreen">⛶</button><button type="button" id="hud-menu" onclick="openGameMenu()" aria-label="Open menu">Menu</button></nav>
+            <div class="hud-stats"><span id="streak" title="Streak">Streak {{.Streak}}</span><span id="boosts" title="Boosts">⚡ {{.Boosts}}</span><span id="money" title="Money">$ {{.Money}}</span>{{if .Bag}}<span id="bag" title="Bag slots used">🎒 {{.Bag}}</span>{{end}}</div>
+            <nav class="hud-actions" aria-label="Game"><button type="button" id="fullscreen-toggle" onclick="toggleGameFullscreen()" aria-label="Enter fullscreen" title="Fullscreen">⛶</button>{{if .Bag}}<button type="button" id="hud-bag" onclick="openGameBag()" aria-label="Open bag (B)">Bag</button>{{end}}<button type="button" id="hud-menu" onclick="openGameMenu()" aria-label="Open menu">Menu</button></nav>
         </header>
 {{end}}

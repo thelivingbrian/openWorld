@@ -37,6 +37,11 @@ type World struct {
 	programmedNPCCount  atomic.Int64
 	leaderBoard         *LeaderBoard
 	sessionStats        *WorldSessionData
+	profiles            ProfileStore
+	dropMu              sync.Mutex
+	dropRefs            map[string]dropRef // expiring dropped pickups by ID
+	pickupSeq           atomic.Int64
+	servicePoints       map[WorldLocation]StoryServicePoint
 }
 
 type TeamPlayerStatus struct {
@@ -87,6 +92,18 @@ func createGameWorld(db *DB, config *Configuration) *World {
 		sessionStats: &WorldSessionData{
 			sessionStartTime: time.Now(),
 		},
+		dropRefs:      map[string]dropRef{},
+		servicePoints: indexServicePoints(config),
+	}
+	if db != nil && db.playerRecords != nil {
+		out.profiles = newMongoProfileStore(db.playerRecords, config.worldID)
+		if storyEnabled(out) {
+			go func() {
+				if n, err := migrateWorldProfiles(db.playerRecords, config.worldID); err != nil || n > 0 {
+					logger.Info().Err(err).Int("migrated", n).Msg("Story profile migration")
+				}
+			}()
+		}
 	}
 	out.populationContext, out.stopPopulation = context.WithCancel(context.Background())
 	go runWorldPopulation(out, out.populationContext)
@@ -258,16 +275,23 @@ func (world *World) addLockedPlayer(p *Player) int {
 	return len(world.worldPlayers)
 }
 
-func (world *World) admitPlayer(player *Player) (int, bool) {
+func (world *World) admitPlayer(player *Player) (int, string) {
 	world.wPlayerMutex.Lock()
 	defer world.wPlayerMutex.Unlock()
+	// Checked under the same lock as insertion: two simultaneous sessions for
+	// one profile can never both control it.
+	for _, other := range world.worldPlayers {
+		if other.username == player.username {
+			return 0, "You are already logged in."
+		}
+	}
 	if world.teamQuantities[player.team] >= CAPACITY_PER_TEAM {
-		return 0, false
+		return 0, "This world is at capacity."
 	}
 	if limit := world.config.manifest.MaxPlayers; limit > 0 && len(world.worldPlayers) >= limit {
-		return 0, false
+		return 0, "This world is at capacity."
 	}
-	return world.addLockedPlayer(player), true
+	return world.addLockedPlayer(player), ""
 }
 
 func (world *World) removePlayer(p *Player) {
@@ -344,10 +368,19 @@ func (world *World) join(incoming *LoginRequest, conn WebsocketConnection) *Play
 		return nil
 	}
 
-	newPlayer := world.newPlayerFromRecord(incoming.Record, incoming.Token)
+	// Read after flushing the previous session's writes; the record captured
+	// at HTTP sign-in may predate that session's logout.
+	record := incoming.Record
+	if world.profiles != nil {
+		if fresh, ok := world.profiles.Load(record.Username); ok {
+			record = fresh
+		}
+	}
+	newPlayer := world.newPlayerFromRecord(record, incoming.Token)
 	newPlayer.userID = incoming.UserID
-	stage := newPlayer.fetchStageSync(incoming.Record.StageName)
-	y, x := incoming.Record.Y, incoming.Record.X
+	location := newPlayer.activeLocation()
+	stage := newPlayer.fetchStageSync(location.Stage)
+	y, x := location.Y, location.X
 	if !validCoordinate(y, x, stage) {
 		if spawn, ok := newPlayer.worldSpawn(); ok {
 			stage, y, x = newPlayer.fetchStageSync(spawn.Stage), spawn.Y, spawn.X
@@ -373,9 +406,9 @@ func (world *World) join(incoming *LoginRequest, conn WebsocketConnection) *Play
 	newPlayer.camera = camera
 
 	newPlayer.conn = conn
-	count, admitted := world.admitPlayer(newPlayer)
-	if !admitted {
-		sendUnableToJoinMessage(conn, "This world is at capacity.")
+	count, refusal := world.admitPlayer(newPlayer)
+	if refusal != "" {
+		sendUnableToJoinMessage(conn, refusal)
 		return nil
 	}
 	newPlayer.updateRecordOnLogin()
@@ -384,6 +417,9 @@ func (world *World) join(incoming *LoginRequest, conn WebsocketConnection) *Play
 	trySetPeakPlayerCount(world, count)
 
 	placePlayerOnStageAt(newPlayer, stage, y, x)
+	newPlayer.markPlaced()
+	newPlayer.persist(stage.tiles[y][x]) // commits any migration or recovery
+	newPlayer.updatePlayerHud()
 	return newPlayer
 }
 
@@ -482,8 +518,7 @@ func (world *World) newPlayerFromRecord(record PlayerRecord, id string) *Player 
 		newPlayer.accomplishments.Accomplishments = make(map[string]Accomplishment)
 	}
 
-	newPlayer.health.Store(record.Health)
-	newPlayer.money.Store(record.Money)
+	newPlayer.loadProfile(world.prepareRecord(record))
 	storePlayerStats(&newPlayer.PlayerStats, record)
 
 	newPlayer.setIcon()
