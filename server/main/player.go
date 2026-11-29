@@ -53,6 +53,7 @@ type Player struct {
 	revision    int64
 	placedBody  string
 	dying       atomic.Bool
+	traveling   atomic.Bool
 	bagNoticeAt atomic.Int64
 }
 
@@ -117,7 +118,7 @@ func handleDeath(player *Player) {
 	player.zeroKillStreak()
 	player.setHat("")
 	player.setIcon()
-	player.actions = createDefaultActions() // problematic, -> setDefaultActions(player)
+	player.actions.reset()
 
 	// The HUD (including money) refreshes inside respawnOnStage, which skips a
 	// player whose logout has closed the update channel.

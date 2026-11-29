@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
-"""Rebuild the editable Willow Reach seed assets. No running world is changed.
+"""Rebuild the editable Willow Reach template assets. No running world is changed.
 
-Run from any directory: python3 tools/worlds/build_willow_reach.py
+Willow Reach is preserved as a template, not part of the story world: nothing
+in the story links here. build_bloopworld.py runs this script first and reuses
+its spawn rules and puzzles so the template stays playable (preview ?at=...).
+Run from any directory: python3 tools/worlds/build_bloopworld.py
 The authored JSON files remain ordinary editor inputs; rerunning replaces only
 this generator's Willow Reach assets. Commit editor changes before regenerating.
 """
@@ -26,20 +29,7 @@ COLORS = {
     'annex-void': '#111c2b', 'annex-floor': '#293746',
     'annex-wall': '#46515f', 'annex-edge': '#718293',
     'annex-cyan': '#8bd9dc', 'annex-lilac': '#b7a4df',
-    # Labor regions: cold industry with warm shelter light; blue pressure rooms.
-    'labor-steel': '#7d8a96', 'labor-plate': '#56626d', 'labor-rail': '#2c353d',
-    'labor-amber': '#e8a85a', 'labor-warm': '#a8714f', 'labor-ore': '#c98b5a',
-    'labor-geode': '#9b7fd1', 'labor-salvage': '#8fb0a4', 'labor-filter': '#7fd3e0',
-    'labor-deep': '#24577a', 'labor-glass': '#3f8fb0', 'labor-abyss': '#0d2436',
 }
-# Story economy. Every number here is a playtest parameter, not canon.
-FARES = [('station-shuttle', 'Station shuttle', 120),
-         ('standard-service', 'Standard waiting-room service', 400),
-         ('homeworld-passage', 'Homeworld passage', 25000)]
-BOARD = 'TRANSIT BOARD · ' + ' · '.join(f'{label} ${price:,}' for _, label, price in FARES)
-MINES_ARRIVAL, DEPTHS_ARRIVAL, CAMP_ARRIVAL = (10, 8), (10, 8), (7, 6)
-COLONY_TUNNEL, TUNNEL_LANDING = (26, 6), (26, 8)
-SERVICE_LOCK, LOCK_LANDING = (31, 26), (31, 25)
 prototypes = []
 
 
@@ -123,12 +113,7 @@ proto('sky-refuge', color='willow-stone', floor='willow-wood-b thick r0', text='
 proto('pink-refuge', color='willow-stone', floor='fuchsia-b thick r0', text='RELAY CAMP · The woods crew shelter. Entering never restores health.')
 proto('refuge-exit', color='willow-path', floor='willow-stone-b thick r0', text='THE FRONTIER · Power uses your collected shape. Toggle Boost for longer steps. Health only returns after death.')
 proto('refuge-welcome', color='willow-path', text='LANTERN REFUGE · Any crew may rest here. Collect the power and boost ahead, then follow the path north.')
-proto('camp-welcome', color='willow-path', text='RELAY CAMP · Woods crew. Gather relay salvage in camp, sell it at the buyer, then try the contested frontier north.')
-proto('camp-desk', color='willow-stone', floor='labor-amber-b thick r0', text='RESPAWN DESK · Change where you are reprinted after death.')
-proto('camp-buyer', color='willow-stone', floor='labor-salvage-b thick r1', text='SALVAGE BUYER · Ore, salvage, filters and geodes bought here.')
-proto('camp-board', scenery='scenery-sign', text=BOARD)
-proto('colony-tunnel', color='willow-stone', floor='labor-amber-b thick r0', text='COLONY TUNNEL · Down to the mining colony shelter.')
-proto('service-lock', color='willow-stone', floor='labor-filter-b thick r0', text='SERVICE LOCK · Down to the pressure station under the river.')
+proto('camp-welcome', color='willow-path', text='RELAY CAMP · A quiet shelter for any crew. Collect the power and boost ahead, then follow the path north.')
 proto('goal', floor='willow-stone-b thick r1')
 proto('welcome-room', color='willow-wood', text='THE KEEPER’S COTTAGE · Leave by the south door to return to Willow Reach.')
 for mask in range(16):
@@ -154,31 +139,6 @@ proto('duo-entrance', color='annex-floor', floor='annex-lilac-b thick r0', text=
 proto('solo-hint', color='annex-floor', text='ONE · Push the block north onto the cyan socket. Leave freely. Menu → Reset chamber (everyone agrees).')
 proto('duo-hint', color='annex-floor', text='TWO · One bloop on each socket, together. Blocks do not count. Leave freely. Menu → Reset chamber (everyone agrees).')
 proto('annex-welcome', color='annex-floor', text='THE QUIET ANNEX · Left: one-player chamber. Right: two-player chamber. South: team refuges. No fighting or healing.')
-# Mining colony shelter and underwater pressure station.
-proto('mine-void', color='labor-rail', walkable=False)
-proto('mine-floor', color='labor-steel')
-proto('mine-wall', color='labor-plate', floor='labor-rail-b thin no-lr', walkable=False)
-proto('mine-lamp', color='labor-plate', floor='labor-amber-b thin r0', walkable=False)
-proto('mine-rug', color='labor-warm')
-proto('mine-bay', color='labor-plate', floor='labor-rail-b thin r0', text='SORTING BAY · Loose ore from the night shift. Safe work, small pay.')
-proto('mine-arrival', color='labor-warm', text='COLONY SHELTER · First shift: collect ore in the sorting bay, sell it at the assay counter. Respawn desk is northwest.')
-proto('mine-desk', color='labor-steel', floor='labor-amber-b thick r0', text='RESPAWN DESK · Change where you are reprinted after death.')
-proto('mine-buyer', color='labor-steel', floor='labor-ore-b thick r1', text='ASSAY COUNTER · Ore, salvage, filters and geodes bought here.')
-proto('mine-board', color='labor-steel', scenery='scenery-sign', text=BOARD)
-proto('mine-exit', color='labor-steel', floor='labor-amber-b thick r0', text='COLONY TUNNEL · Out to Willow Reach. Open ground: anyone can fight you there. Geodes sell high.')
-proto('mine-heap', color='labor-steel', scenery='scenery-rock', walkable=False)
-proto('mine-lantern', color='labor-steel', scenery='scenery-lantern', walkable=False)
-proto('mine-bench', color='labor-steel', scenery='scenery-bench', walkable=False)
-proto('depth-void', color='labor-abyss', walkable=False)
-proto('depth-floor', color='labor-deep')
-proto('depth-window', color='labor-glass', floor='labor-filter-b thin no-lr', walkable=False)
-proto('depth-light', color='labor-glass', scenery='sparkle', walkable=False)
-proto('depth-bay', color='labor-deep', floor='labor-filter-b thin r0', text='FILTER BAY · Swap the spent cartridges. Somebody upstairs breathes easier.')
-proto('depth-arrival', color='labor-deep', text='PRESSURE STATION · Underwater crews keep the deep rooms breathing. Spent filters sell at the exchange.')
-proto('depth-desk', color='labor-deep', floor='labor-amber-b thick r0', text='RESPAWN DESK · Change where you are reprinted after death.')
-proto('depth-buyer', color='labor-deep', floor='labor-filter-b thick r1', text='PARTS EXCHANGE · Ore, salvage, filters and geodes bought here.')
-proto('depth-board', color='labor-deep', scenery='scenery-sign', text=BOARD)
-proto('depth-exit', color='labor-deep', floor='labor-filter-b thick r0', text='SERVICE LOCK · Up to the Willow river. Open ground: anyone can fight you there.')
 
 def in_snow(y, x):
     return x >= 35 + round(math.sin(y / 4)) and y < 18 + round(2 * math.sin(x / 3))
@@ -341,11 +301,7 @@ for y in range(1,N-1):
                 prototypes.append(copy);snow_variants[name]=copy
             tiles[y][x]=tile(name)
 
-tiles[COLONY_TUNNEL[0]][COLONY_TUNNEL[1]]=tile('colony-tunnel')
-tiles[SERVICE_LOCK[0]][SERVICE_LOCK[1]]=tile('service-lock')
 transports=[transport(y,x,f'willow-cottage:0-{i}',12,8) for i,(y,x) in enumerate(COTTAGES)]
-transports.extend([transport(*COLONY_TUNNEL,'labor-mines:0-0',12,8),
-                   transport(*SERVICE_LOCK,'labor-depths:0-0',12,8)])
 transports.extend([transport(44,17,'willow-annex:0-0',12,8),
                    transport(23,17,'willow-refuge:0-0',4,6),
                    transport(25,38,'willow-refuge:0-1',4,6)])
@@ -397,7 +353,6 @@ for i,team in enumerate(['sky-blue','fuchsia']):
     refuge[7][6]=tile('refuge-welcome')
     if team=='fuchsia':
         refuge[7][6]=tile('camp-welcome')
-        refuge[4][3]=tile('camp-desk');refuge[4][9]=tile('camp-buyer');refuge[6][9]=tile('camp-board')
     refuge[3][6]=tile('refuge-exit')
     dest_y,dest_x=[(24,17),(26,38)][i]
     refuges.append(area(f'willow-refuge:0-{i}',blueprint(refuge),
@@ -439,38 +394,6 @@ duo[12][8]=tile('duo-hint');duo[13][8]=tile('annex-exit')
 duo_area=area('willow-duo:0-0',blueprint(duo,primary='annex-floor'),
               [transport(13,8,'willow-annex:0-0',6,11)])
 
-def labor_room(floor, wall, void, lamp):
-    room=[[tile(void) for _ in range(16)] for _ in range(16)]
-    for y in range(2,14):
-        for x in range(2,14):
-            room[y][x]=tile(wall if y in (2,13) or x in (2,13) else floor)
-    for y,x in [(2,5),(2,10),(13,4),(13,11)]: room[y][x]=tile(lamp)
-    return room
-
-mines=labor_room('mine-floor','mine-wall','mine-void','mine-lamp')
-for y in range(9,12):
-    for x in range(7,12): mines[y][x]=tile('mine-rug')
-for y in range(7,12):
-    for x in range(3,6): mines[y][x]=tile('mine-bay')
-for y,x in [(12,3),(12,4),(6,3)]: mines[y][x]=tile('mine-heap')
-for y,x in [(6,12),(11,12)]: mines[y][x]=tile('mine-lantern')
-mines[12][11]=tile('mine-bench')
-mines[MINES_ARRIVAL[0]][MINES_ARRIVAL[1]]=tile('mine-arrival')
-mines[4][4]=tile('mine-desk');mines[4][11]=tile('mine-buyer');mines[4][8]=tile('mine-board')
-mines[13][8]=tile('mine-exit')
-mines_area=area('labor-mines:0-0',blueprint(mines,primary='labor-steel'),
-                [transport(13,8,'willow-reach:0-0',*TUNNEL_LANDING)])
-
-depths=labor_room('depth-floor','depth-window','depth-void','depth-light')
-for y in range(7,12):
-    for x in range(10,13): depths[y][x]=tile('depth-bay')
-for y,x in [(5,2),(9,2),(5,13),(9,13)]: depths[y][x]=tile('depth-light')
-depths[DEPTHS_ARRIVAL[0]][DEPTHS_ARRIVAL[1]]=tile('depth-arrival')
-depths[4][4]=tile('depth-desk');depths[4][11]=tile('depth-buyer');depths[4][8]=tile('depth-board')
-depths[13][8]=tile('depth-exit')
-depths_area=area('labor-depths:0-0',blueprint(depths,primary='labor-deep'),
-                 [transport(13,8,'willow-reach:0-0',*LOCK_LANDING)])
-
 # Spawn rules are the single source of truth for supplies and encounters.
 def spawn(id,stage,kind,y,x,*,interval=18,amount=1,**extra):
     return {'id':id,'stage':stage,'kind':kind,'trigger':'interval','count':1,
@@ -498,80 +421,26 @@ for i,(name,y,x) in enumerate([('north-cache',9,25),('river-cache',20,40),('gard
         spawn(name+'-boost','willow-reach:0-0','boost',y,x+1,interval=12,amount=4,
               rotationGroup='frontier-boost',activeSeconds=60,label={'north-cache':'North Crossing','river-cache':'Riverbank','garden-cache':'Seed Garden'}[name]),
     ])
-# Starter jobs are safe and slow; the contested frontier pays more.
-for stage,prefix,item,points in [('labor-mines:0-0','mines','ore',[(8,3),(10,3),(9,5)]),
-                                 ('labor-depths:0-0','depths','filter',[(8,12),(10,12),(9,10)]),
-                                 ('willow-refuge:0-1','camp','salvage',[(6,2),(8,8),(5,8)])]:
-    for i,(y,x) in enumerate(points):
-        spawns.append(spawn(f'{prefix}-starter-{item}-{i}',stage,'item',y,x,interval=14,item=item))
-for stage,prefix in [('labor-mines:0-0','mines'),('labor-depths:0-0','depths')]:
-    spawns.extend([spawn(f'{prefix}-starter-power',stage,'powerup',7,8,interval=15),
-                   spawn(f'{prefix}-starter-boost',stage,'boost',7,9,interval=12,amount=3)])
-for name,region_bounds in [('west',{'x':4,'y':18,'width':21,'height':25}),
-                           ('east',{'x':37,'y':17,'width':9,'height':27}),
-                           ('north',{'x':16,'y':5,'width':12,'height':12})]:
-    spawns.append(spawn(f'{name}-geodes','willow-reach:0-0','item',0,0,interval=30,item='geode',
-                        randomPosition=True,region=region_bounds,minPlayerDistance=4,
-                        maxAlive=2,lifetimeSeconds=120))
-spawns.append(spawn('frontier-salvage','willow-reach:0-0','item',0,0,interval=20,item='salvage',amount=2,
-                    randomPosition=True,region={'x':4,'y':18,'width':21,'height':25},minPlayerDistance=3,
-                    maxAlive=3,lifetimeSeconds=120))
 for name,region_bounds in [('west-roam',{'x':4,'y':18,'width':21,'height':25}),
                            ('east-roam',{'x':37,'y':17,'width':9,'height':27}),
                            ('north-roam',{'x':16,'y':5,'width':12,'height':12})]:
     spawns.append(spawn(name,'willow-reach:0-0','npc',0,0,interval=18,npc='wild-bloop',
                         randomPosition=True,region=region_bounds,minPlayerDistance=5,
                         count=2,maxAlive=3,lifetimeSeconds=120))
-def at(stage,point): return {'stage':stage,'y':point[0],'x':point[1]}
-MINES_START, CAMP_START = at('labor-mines:0-0',MINES_ARRIVAL), at('willow-refuge:0-1',CAMP_ARRIVAL)
-story={
-    'enabled':True,'bagSlots':8,'startingCredits':5,'deathCreditDropPercent':50,
-    'dropLifetimeSeconds':120,'friendlyFire':False,
-    'items':[
-        {'id':'ore','name':'Raw ore','color':'labor-ore','stack':20,'price':3,'description':'Sorted by hand in the colony.'},
-        {'id':'salvage','name':'Relay salvage','color':'labor-salvage','stack':20,'price':3,'description':'Scrap from woods relays.'},
-        {'id':'filter','name':'Spent filter','color':'labor-filter','stack':20,'price':3,'description':'Pulled from underwater air lines.'},
-        {'id':'geode','name':'Geode','color':'labor-geode','stack':5,'price':18,'description':'Found only out on the contested frontier.'},
-    ],
-    # Team decides mines or woods; underwater is purchase-only.
-    'services':[
-        {'id':'mines','label':'Colony shelter','region':'Mining colony','location':MINES_START,'price':30,'teams':['sky-blue']},
-        {'id':'woods','label':'Relay camp','region':'Willow woods','location':CAMP_START,'price':30,'teams':['fuchsia']},
-        {'id':'underwater','label':'Pressure station','region':'Underwater','location':at('labor-depths:0-0',DEPTHS_ARRIVAL),'price':45},
-    ],
-    'servicePoints':[
-        {'id':'mines-desk','kind':'respawn','label':'Colony respawn desk','stage':'labor-mines:0-0','y':4,'x':4},
-        {'id':'mines-assay','kind':'buyer','label':'Assay counter','stage':'labor-mines:0-0','y':4,'x':11,'reward':'first-shift'},
-        {'id':'camp-desk','kind':'respawn','label':'Relay camp respawn desk','stage':'willow-refuge:0-1','y':4,'x':3},
-        {'id':'camp-buyer','kind':'buyer','label':'Salvage buyer','stage':'willow-refuge:0-1','y':4,'x':9,'reward':'first-shift'},
-        {'id':'depths-desk','kind':'respawn','label':'Station respawn desk','stage':'labor-depths:0-0','y':4,'x':4},
-        {'id':'depths-exchange','kind':'buyer','label':'Parts exchange','stage':'labor-depths:0-0','y':4,'x':11,'reward':'first-shift'},
-    ],
-    'rewards':[{'id':'first-shift','label':'First shift bonus','credits':15}],
-    'fares':[{'id':id,'label':label,'price':price} for id,label,price in FARES],
-}
-manifest={
-    'name':'Bloopworld · Willow Frontier',
-    'description':'Two crews: a mining colony and a woods camp, a pressure station below the river, and the contested frontier between them.',
-    'entry':MINES_START,
-    'teams':[{'id':'sky-blue','label':'Sky Blue','color':'sky-blue','spawn':MINES_START},
-             {'id':'fuchsia','label':'Fuchsia','color':'fuchsia','spawn':CAMP_START}],
-    'defaultTeam':'sky-blue','maxPlayers':100,'lifecycle':'persistent',
-    'npcs':[{'id':'wild-bloop','name':'Wild bloop','team':'wild',
-             'appearance':'orange r1 red-b thin','health':50,'money':0,
-             'intervalMs':600,'lifetimeSeconds':120,
-             'program':[{'action':'chase','ticks':3,'condition':'player-nearby','radius':6},
-                        {'action':'attack','ticks':1,'condition':'player-nearby','radius':1,'damage':25},
-                        {'action':'wander','ticks':1,'condition':'always'}]}],
-    'spawns':spawns,'achievements':[],
-    'puzzles':[
-        {'id':'quiet-solo','stage':'willow-solo:0-0','plates':[{'y':9,'x':5}],
-         'goal':{'y':4,'x':8},'gates':[{'y':6,'x':x} for x in [7,8,9]],'minPlayers':1},
-        {'id':'quiet-duo','stage':'willow-duo:0-0','plates':[{'y':9,'x':5},{'y':9,'x':11}],
-         'goal':{'y':9,'x':11},'gates':[{'y':6,'x':x} for x in [7,8,9]],'minPlayers':2,'playersOnly':True},
-    ],
-    'story':story,
-}
+# The template's population and chambers. build_bloopworld.py includes them in
+# the world manifest so Willow stays playable when visited directly.
+WILD_BLOOP={'id':'wild-bloop','name':'Wild bloop','team':'wild',
+            'appearance':'orange r1 red-b thin','health':50,'money':0,
+            'intervalMs':600,'lifetimeSeconds':120,
+            'program':[{'action':'chase','ticks':3,'condition':'player-nearby','radius':6},
+                       {'action':'attack','ticks':1,'condition':'player-nearby','radius':1,'damage':25},
+                       {'action':'wander','ticks':1,'condition':'always'}]}
+puzzles=[
+    {'id':'quiet-solo','stage':'willow-solo:0-0','plates':[{'y':9,'x':5}],
+     'goal':{'y':4,'x':8},'gates':[{'y':6,'x':x} for x in [7,8,9]],'minPlayers':1},
+    {'id':'quiet-duo','stage':'willow-duo:0-0','plates':[{'y':9,'x':5},{'y':9,'x':11}],
+     'goal':{'y':9,'x':11},'gates':[{'y':6,'x':x} for x in [7,8,9]],'minPlayers':2,'playersOnly':True},
+]
 
 # Keep this slice independent of legacy content; restore the old review tile.
 legacy_space=json.loads((COLLECTION/'spaces/infirmary.json').read_text())
@@ -582,7 +451,7 @@ write('spaces/infirmary.json',legacy_space)
 
 # Validate authored connectivity, transport round trips, terrain, and spawn sites.
 by_id={p['id']:p for p in prototypes}
-all_areas=[*region['Areas'],*interiors,*refuges,foyer_area,solo_area,duo_area,mines_area,depths_area]
+all_areas=[*region['Areas'],*interiors,*refuges,foyer_area,solo_area,duo_area]
 by_stage={a['name']:a for a in all_areas}
 def reachable(area,start,open_gates=False,blocked=frozenset()):
     grid=area['blueprint']['tiles'];seen={start};pending=deque([start])
@@ -611,25 +480,7 @@ for source in all_areas:
         assert not any((t['sourceY'],t['sourceX'])==dest_point for t in destination['transports']), f'Immediate teleport loop: {exit}'
 for i,refuge in enumerate(refuges):
     assert (3,6) in reachable(refuge,(7,6))
-# Story: team starts, purchase-only underwater, reachable safe services and jobs.
-assert {team for s in story['services'] for team in s.get('teams',[])}=={'sky-blue','fuchsia'}
-assert not next(s for s in story['services'] if s['id']=='underwater').get('teams'), 'Underwater is never a default start'
-assert COLONY_TUNNEL in seen and TUNNEL_LANDING in seen and SERVICE_LOCK in seen and LOCK_LANDING in seen
-items={i['id'] for i in story['items']}
-for shelter,start in [(mines_area,MINES_ARRIVAL),(depths_area,DEPTHS_ARRIVAL),(refuges[1],CAMP_ARRIVAL)]:
-    inside=reachable(shelter,start)
-    assert shelter['safe'] and all((t['sourceY'],t['sourceX']) in inside for t in shelter['transports']), f'Shelter exit unreachable: {shelter["name"]}'
-    for point in story['servicePoints']:
-        if point['stage']==shelter['name']:
-            assert (point['y'],point['x']) in inside and not any((t['sourceY'],t['sourceX'])==(point['y'],point['x']) for t in shelter['transports'])
-    for rule in spawns:
-        if rule['stage']==shelter['name'] and not rule['randomPosition']:
-            assert (rule['y'],rule['x']) in inside, f'Unreachable shelter supply: {rule["id"]}'
-for service in story['services']:
-    loc=service['location'];a=by_stage[loc['stage']]
-    assert a['safe'] and by_id[a['blueprint']['tiles'][loc['y']][loc['x']]['prototypeId']]['walkable']
-assert all(r['item'] in items for r in spawns if r['kind']=='item')
-for puzzle in manifest['puzzles']:
+for puzzle in puzzles:
     chamber=by_stage[puzzle['stage']]
     reachable_closed=reachable(chamber,(12,8))
     assert (13,8) in reachable_closed, 'Puzzle exit must never require completion'
@@ -662,8 +513,6 @@ write('spaces/willow-refuge.json',space('willow-refuge',refuges,12,'disconnected
 write('spaces/willow-annex.json',space('willow-annex',[foyer_area],16))
 write('spaces/willow-solo.json',space('willow-solo',[solo_area],16))
 write('spaces/willow-duo.json',space('willow-duo',[duo_area],16))
-write('spaces/labor-mines.json',space('labor-mines',[mines_area],16))
-write('spaces/labor-depths.json',space('labor-depths',[depths_area],16))
 write('interactables/willow-reach.json',[
     {'id':'willow-seed','name':'Garden seed','setName':SET,
      'cssClass':'gold r1 willow-wood-b thin','pushable':True,
@@ -672,7 +521,6 @@ write('interactables/willow-reach.json',[
      'cssClass':'annex-edge annex-cyan-b thin r0','pushable':True,
      'walkable':False,'fragile':False,'reactions':''},
 ])
-write('manifest.json',manifest)
 palette_path=ROOT/'tools/main/data/colors/colors.json'
 palette=json.loads(palette_path.read_text())
 for name,color in COLORS.items():
@@ -680,4 +528,4 @@ for name,color in COLORS.items():
         palette.append({'cssClassName':name,'R':int(color[1:3],16),'G':int(color[3:5],16),'B':int(color[5:7],16),'A':''})
 palette_path.write_text(json.dumps(palette,indent=2)+'\n')
 print(f'Willow Frontier: {N}×{N}, {len(trees)} trees, {len(seen)} reachable outdoor tiles, {len(prototypes)} prototypes.')
-print(f'Mining colony + relay camp starts; purchase-only pressure station; two river crossings; three cottages; solo + duo annex; {len(spawns)} recurring spawn rules.')
+print(f'Template only: two river crossings; three cottages; solo + duo annex; {len(spawns)} spawn rules for the manifest.')

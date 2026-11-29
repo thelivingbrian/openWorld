@@ -3828,7 +3828,7 @@
               "prototypeId": "willow-moss"
             },
             {
-              "prototypeId": "willow-colony-tunnel"
+              "prototypeId": "willow-ground"
             },
             {
               "prototypeId": "willow-ground"
@@ -4618,7 +4618,7 @@
               "prototypeId": "willow-ground"
             },
             {
-              "prototypeId": "willow-service-lock"
+              "prototypeId": "willow-ground"
             },
             {
               "prototypeId": "willow-water-0"
@@ -14185,24 +14185,6 @@
           "sourceY": 35,
           "sourceX": 39,
           "destStage": "willow-cottage:0-2",
-          "destY": 12,
-          "destX": 8,
-          "confirmation": false,
-          "rejectInteractable": true
-        },
-        {
-          "sourceY": 26,
-          "sourceX": 6,
-          "destStage": "labor-mines:0-0",
-          "destY": 12,
-          "destX": 8,
-          "confirmation": false,
-          "rejectInteractable": true
-        },
-        {
-          "sourceY": 31,
-          "sourceX": 26,
-          "destStage": "labor-depths:0-0",
           "destY": 12,
           "destX": 8,
           "confirmation": false,

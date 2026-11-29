@@ -4,6 +4,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"errors"
+	"maps"
 	"slices"
 	"time"
 )
@@ -26,9 +27,19 @@ const (
 	continueQueued  = "queued"
 	continueReprint = "reprint"
 
+	// Journey classes and what became of the source body.
+	journeyOrdinary  = "ordinary" // cheap service: the source ends at capture
+	journeyStandard  = "standard" // waiting room: the source waits until confirmation
+	sourceConsumed   = "consumed"
+	sourceRetained   = "retained"
+	sourceReleased   = "released"
+	discoveryHeard   = "heard"
+	discoveryVisited = "visited"
+
 	profileSchemaVersion = 1
 	keepEndedBloops      = 6
 	keepJourneys         = 32
+	keepDeathEvents      = 32
 	reprintHealth        = 150
 )
 
@@ -41,6 +52,15 @@ type ProfileRecord struct {
 	Journeys    []JourneyRecord      `bson:"journeys,omitempty"`
 	Teleports   int64                `bson:"teleports,omitempty"` // completed journeys
 	Reprints    int64                `bson:"reprints,omitempty"`
+	Deaths      int64                `bson:"deaths,omitempty"` // explicit death events, never travel or source disposition
+	DeathLog    []DeathEvent         `bson:"deathLog,omitempty"`
+}
+
+type DeathEvent struct {
+	At           time.Time     `bson:"at"`
+	Bloop        string        `bson:"bloop"`
+	Location     WorldLocation `bson:"location"`
+	Continuation string        `bson:"continuation"`
 }
 
 type BloopRecord struct {
@@ -55,7 +75,7 @@ type BloopRecord struct {
 	Location         WorldLocation `bson:"location"`
 	Health           int64         `bson:"health"`
 	Credits          int64         `bson:"credits"`
-	ForfeitedCredits int64         `bson:"forfeitedCredits,omitempty"`
+	ForfeitedCredits int64         `bson:"forfeitedCredits,omitempty"` // Milestone One records only
 	Bag              []ItemStack   `bson:"bag,omitempty"`
 	Keepsakes        []string      `bson:"keepsakes,omitempty"` // protected quest items held by this body
 }
@@ -67,17 +87,26 @@ type ItemStack struct {
 
 type StoryProgress struct {
 	Checkpoints    map[string]time.Time `bson:"checkpoints,omitempty"`
-	Acquired       map[string]time.Time `bson:"acquired,omitempty"` // durable quest-item flags
+	Acquired       map[string]time.Time `bson:"acquired,omitempty"` // first acquisition of each quest item; possession is per body
 	LineupUnlocked bool                 `bson:"lineupUnlocked,omitempty"`
+	Regions        map[string]string    `bson:"regions,omitempty"` // shared discovery: heard | visited
+	Routes         map[string]string    `bson:"routes,omitempty"`  // heard | visited (travelled)
 }
 
+// A journey is one teleport: capture, a queued arrival, completion and the
+// source's disposition. It counts once, on completion.
 type JourneyRecord struct {
 	ID          string     `bson:"id"`
+	Route       string     `bson:"route,omitempty"`
+	Class       string     `bson:"class,omitempty"`
 	Source      string     `bson:"source"`
 	Destination string     `bson:"destination"`
 	Retained    bool       `bson:"retained,omitempty"`
+	Disposition string     `bson:"disposition,omitempty"`
+	Steps       []string   `bson:"steps,omitempty"` // waiting-room procedure completed so far
 	Created     time.Time  `bson:"created"`
 	Completed   *time.Time `bson:"completed,omitempty"`
+	Disposed    *time.Time `bson:"disposed,omitempty"`
 }
 
 func living(status string) bool {
@@ -141,26 +170,23 @@ type DeathOutcome struct {
 
 // resolveDeath ends the active body and selects exactly one continuation. It
 // is a no-op for a body that is no longer the living active body, so a
-// repeated or racing death can never reprint twice. Recovery credits move to
-// a reprint only; another living body or queued arrival does not inherit them.
-func (pr *ProfileRecord) resolveDeath(deadID string, now time.Time, fallback WorldLocation, recovery int64, newID func() string) (DeathOutcome, bool) {
+// repeated or racing death can never reprint or count twice. Everything the
+// body carried, quest items included, is gone from it; a reprint starts over
+// with reprintCredits.
+func (pr *ProfileRecord) resolveDeath(deadID string, now time.Time, fallback WorldLocation, reprintCredits int64, newID func() string) (DeathOutcome, bool) {
 	dead := pr.bloop(deadID)
 	if dead == nil || !living(dead.Status) || pr.ActiveBloop != deadID {
 		return DeathOutcome{}, false
 	}
 	dead.Status, dead.Ended = bloopDead, &now
-	dead.Credits, dead.Bag = 0, nil
-	cont, kind := pr.continuation(deadID)
-	if kind == continueReprint {
-		cont = pr.reprint(deadID, now, fallback, recovery, newID)
-	} else {
-		dead = pr.bloop(deadID)
-		dead.ForfeitedCredits = recovery
-		if kind == continueQueued {
-			cont.Status = bloopAlive
-		}
+	dead.Credits, dead.Bag, dead.Keepsakes = 0, nil, nil
+	where := dead.Location
+	cont, kind := pr.proceed(deadID, now, fallback, reprintCredits, newID)
+	pr.Deaths++
+	pr.DeathLog = append(pr.DeathLog, DeathEvent{At: now, Bloop: deadID, Location: where, Continuation: kind})
+	if extra := len(pr.DeathLog) - keepDeathEvents; extra > 0 {
+		pr.DeathLog = slices.Delete(pr.DeathLog, 0, extra)
 	}
-	pr.ActiveBloop = cont.ID
 	out := DeathOutcome{Kind: kind, Continuation: *cont, Dead: deadID}
 	pr.prune()
 	return out, true
@@ -168,31 +194,36 @@ func (pr *ProfileRecord) resolveDeath(deadID string, now time.Time, fallback Wor
 
 // recoverActive repairs a profile whose active body cannot be controlled
 // (for example an interrupted session) using the same precedence as death.
-func (pr *ProfileRecord) recoverActive(now time.Time, fallback WorldLocation, newID func() string) (string, bool) {
+func (pr *ProfileRecord) recoverActive(now time.Time, fallback WorldLocation, reprintCredits int64, newID func() string) (string, bool) {
 	if b := pr.active(); b != nil && living(b.Status) {
 		return "", false
 	}
-	cont, kind := pr.continuation(pr.ActiveBloop)
-	switch kind {
-	case continueQueued:
-		cont.Status = bloopAlive
-	case continueReprint:
-		cont = pr.reprint(pr.ActiveBloop, now, fallback, 0, newID)
-	}
-	pr.ActiveBloop = cont.ID
+	_, kind := pr.proceed(pr.ActiveBloop, now, fallback, reprintCredits, newID)
 	pr.prune()
 	return kind, true
 }
 
-func (pr *ProfileRecord) reprint(origin string, now time.Time, fallback WorldLocation, credits int64, newID func() string) *BloopRecord {
-	keepsakes := make([]string, 0, len(pr.Story.Acquired))
-	for item := range pr.Story.Acquired {
-		keepsakes = append(keepsakes, item)
+// proceed makes the continuation active. A promoted queued arrival completes
+// its journey, so it counts exactly once however it became playable.
+func (pr *ProfileRecord) proceed(previous string, now time.Time, fallback WorldLocation, reprintCredits int64, newID func() string) (*BloopRecord, string) {
+	cont, kind := pr.continuation(previous)
+	switch kind {
+	case continueQueued:
+		cont.Status = bloopAlive
+		if cont.Journey != "" {
+			pr.markCompleted(cont.Journey, now)
+		}
+	case continueReprint:
+		cont = pr.reprint(previous, now, fallback, reprintCredits, newID)
 	}
-	slices.Sort(keepsakes)
+	pr.ActiveBloop = cont.ID
+	return pr.bloop(cont.ID), kind
+}
+
+func (pr *ProfileRecord) reprint(origin string, now time.Time, fallback WorldLocation, credits int64, newID func() string) *BloopRecord {
 	pr.Bloops = append(pr.Bloops, BloopRecord{
 		ID: newID(), Status: bloopAlive, Origin: origin, RecoveredFrom: origin, Created: now,
-		Location: fallback, Health: reprintHealth, Credits: credits, Keepsakes: keepsakes,
+		Location: fallback, Health: reprintHealth, Credits: credits,
 	})
 	pr.Reprints++
 	return &pr.Bloops[len(pr.Bloops)-1]
@@ -214,10 +245,10 @@ func (pr *ProfileRecord) prune() {
 }
 
 // beginJourney moves the source's assets to a queued destination exactly once.
-// A retained source stays alive without copied assets; an ordinary journey
-// leaves the source inactive. Repeating a journey ID returns the original
-// destination unchanged.
-func (pr *ProfileRecord) beginJourney(journeyID, sourceID string, destination WorldLocation, retain bool, now time.Time, newID func() string) (*BloopRecord, error) {
+// A standard (waiting-room) journey retains the source alive and destitute
+// until confirmation; an ordinary journey consumes the source at capture.
+// Repeating a journey ID returns the original destination unchanged.
+func (pr *ProfileRecord) beginJourney(journeyID, sourceID string, destination WorldLocation, class string, now time.Time, newID func() string) (*BloopRecord, error) {
 	for _, j := range pr.Journeys {
 		if j.ID == journeyID {
 			return pr.bloop(j.Destination), nil
@@ -227,49 +258,98 @@ func (pr *ProfileRecord) beginJourney(journeyID, sourceID string, destination Wo
 	if source == nil || !living(source.Status) {
 		return nil, errors.New("journey source must be a living bloop")
 	}
+	if pr.pendingJourney(sourceID) != nil {
+		return nil, errors.New("journey already in progress")
+	}
 	arrival := BloopRecord{
 		ID: newID(), Status: bloopQueued, Origin: source.ID, Journey: journeyID, Created: now,
 		Location: destination, Health: source.Health, Credits: source.Credits,
 		Bag: source.Bag, Keepsakes: source.Keepsakes,
 	}
 	source.Credits, source.Bag, source.Keepsakes = 0, nil, nil
-	if retain {
+	record := JourneyRecord{ID: journeyID, Class: class, Source: sourceID, Created: now}
+	if class == journeyStandard {
 		source.Status = bloopRetained
-		arrival.Divergence = journeyID
+		record.Retained, record.Disposition = true, sourceRetained
 	} else {
 		source.Status, source.Ended = bloopInactive, &now
+		record.Disposition, record.Disposed = sourceConsumed, &now
 	}
 	pr.Bloops = append(pr.Bloops, arrival)
-	pr.Journeys = append(pr.Journeys, JourneyRecord{ID: journeyID, Source: sourceID, Destination: arrival.ID, Retained: retain, Created: now})
+	record.Destination = arrival.ID
+	pr.Journeys = append(pr.Journeys, record)
 	if extra := len(pr.Journeys) - keepJourneys; extra > 0 {
 		pr.Journeys = slices.Delete(pr.Journeys, 0, extra)
 	}
 	return &pr.Bloops[len(pr.Bloops)-1], nil
 }
 
+func (pr *ProfileRecord) journey(id string) *JourneyRecord {
+	for i := range pr.Journeys {
+		if pr.Journeys[i].ID == id {
+			return &pr.Journeys[i]
+		}
+	}
+	return nil
+}
+
+// pendingJourney is the unconfirmed waiting-room journey held by a source.
+func (pr *ProfileRecord) pendingJourney(sourceID string) *JourneyRecord {
+	for i := range pr.Journeys {
+		j := &pr.Journeys[i]
+		if j.Source == sourceID && j.Completed == nil && j.Retained && j.Disposition == sourceRetained {
+			if arrival := pr.bloop(j.Destination); arrival != nil && arrival.Status == bloopQueued {
+				return j
+			}
+		}
+	}
+	return nil
+}
+
 // completeArrival makes a queued arrival playable and counts one teleport per
 // journey, however often completion is replayed.
 func (pr *ProfileRecord) completeArrival(journeyID string, now time.Time) (*BloopRecord, bool) {
-	for i := range pr.Journeys {
-		j := &pr.Journeys[i]
-		if j.ID != journeyID {
-			continue
-		}
-		arrival := pr.bloop(j.Destination)
-		if j.Completed != nil || arrival == nil {
-			return arrival, false
-		}
-		j.Completed = &now
-		pr.Teleports++
-		if arrival.Status == bloopQueued {
-			arrival.Status = bloopAlive
-		}
-		if source := pr.bloop(j.Source); pr.ActiveBloop == j.Source && (source == nil || !living(source.Status)) {
-			pr.ActiveBloop = arrival.ID
-		}
-		return arrival, true
+	j := pr.journey(journeyID)
+	if j == nil {
+		return nil, false
 	}
-	return nil, false
+	arrival := pr.bloop(j.Destination)
+	if arrival == nil || !pr.markCompleted(journeyID, now) {
+		return arrival, false
+	}
+	if arrival.Status == bloopQueued {
+		arrival.Status = bloopAlive
+	}
+	if source := pr.bloop(j.Source); pr.ActiveBloop == j.Source && (source == nil || !living(source.Status)) {
+		pr.ActiveBloop = arrival.ID
+	}
+	return arrival, true
+}
+
+func (pr *ProfileRecord) markCompleted(journeyID string, now time.Time) bool {
+	j := pr.journey(journeyID)
+	if j == nil || j.Completed != nil {
+		return false
+	}
+	j.Completed = &now
+	pr.Teleports++
+	return true
+}
+
+// confirmJourney ends a standard wait: the source is released (ends) and the
+// arrival continues as the active body. Replays change nothing.
+func (pr *ProfileRecord) confirmJourney(journeyID string, now time.Time) (*BloopRecord, bool) {
+	j := pr.journey(journeyID)
+	if j == nil || j.Completed != nil || j.Disposition != sourceRetained {
+		return nil, false
+	}
+	if source := pr.bloop(j.Source); source != nil && source.Status == bloopRetained {
+		source.Status, source.Ended = bloopInactive, &now
+	}
+	j.Disposition, j.Disposed = sourceReleased, &now
+	arrival, counted := pr.completeArrival(journeyID, now)
+	pr.prune()
+	return arrival, counted
 }
 
 func (pr *ProfileRecord) claim(rewardID string, now time.Time) bool {
@@ -294,17 +374,51 @@ func (pr *ProfileRecord) checkpoint(name string, now time.Time) bool {
 	return true
 }
 
-// acquire records a protected item for the profile and gives it to body b.
-func (pr *ProfileRecord) acquire(b *BloopRecord, item string, now time.Time) {
+// acquire gives body b a protected item (one at most) and records the
+// profile's first acquisition. It reports whether b received it.
+func (pr *ProfileRecord) acquire(b *BloopRecord, item string, now time.Time) bool {
 	if pr.Story.Acquired == nil {
 		pr.Story.Acquired = map[string]time.Time{}
 	}
 	if _, ok := pr.Story.Acquired[item]; !ok {
 		pr.Story.Acquired[item] = now
 	}
-	if !slices.Contains(b.Keepsakes, item) {
-		b.Keepsakes = append(b.Keepsakes, item)
+	if slices.Contains(b.Keepsakes, item) {
+		return false
 	}
+	b.Keepsakes = append(b.Keepsakes, item)
+	return true
+}
+
+// holdsAll reports whether one body carries every listed quest item. Gates use
+// possession, never the profile's acquisition history.
+func (b *BloopRecord) holdsAll(items []string) bool {
+	if b == nil || len(items) == 0 {
+		return false
+	}
+	for _, item := range items {
+		if !slices.Contains(b.Keepsakes, item) {
+			return false
+		}
+	}
+	return true
+}
+
+// discover raises a region or route to state (heard < visited). Discovery is
+// shared by every body in the profile and never downgrades.
+func (pr *ProfileRecord) discover(routes bool, id, state string) bool {
+	known := &pr.Story.Regions
+	if routes {
+		known = &pr.Story.Routes
+	}
+	if current := (*known)[id]; current == state || current == discoveryVisited {
+		return false
+	}
+	if *known == nil {
+		*known = map[string]string{}
+	}
+	(*known)[id] = state
+	return true
 }
 
 ////////////////////////////////////////////////////////////
@@ -413,9 +527,15 @@ func cloneProfile(pr ProfileRecord) ProfileRecord {
 		out.Bloops[i] = b
 	}
 	out.Journeys = slices.Clone(pr.Journeys)
+	for i := range out.Journeys {
+		out.Journeys[i].Steps = slices.Clone(out.Journeys[i].Steps)
+	}
+	out.DeathLog = slices.Clone(pr.DeathLog)
 	out.Claims = cloneTimes(pr.Claims)
 	out.Story.Checkpoints = cloneTimes(pr.Story.Checkpoints)
 	out.Story.Acquired = cloneTimes(pr.Story.Acquired)
+	out.Story.Regions = maps.Clone(pr.Story.Regions)
+	out.Story.Routes = maps.Clone(pr.Story.Routes)
 	return out
 }
 

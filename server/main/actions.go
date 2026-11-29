@@ -30,6 +30,20 @@ func createDefaultActions() *Actions {
 	}
 }
 
+// reset empties the stacks in place under their own locks. Death used to swap
+// the whole *Actions while HUD, power and boost code read it concurrently.
+func (actions *Actions) reset() {
+	actions.spaceStack.powerMutex.Lock()
+	actions.spaceStack.powers = nil
+	actions.spaceStack.powerMutex.Unlock()
+	actions.boostMutex.Lock()
+	actions.boostCounter = 0
+	actions.boostMutex.Unlock()
+	actions.spaceHighlightMutex.Lock()
+	actions.spaceHighlights = map[*Tile]bool{}
+	actions.spaceHighlightMutex.Unlock()
+}
+
 /////////////////////////////////////////////////////////
 // Space Highlights
 

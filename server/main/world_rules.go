@@ -21,6 +21,7 @@ type NPCDefinition struct {
 	IntervalMS int       `json:"intervalMs"`
 	Lifetime   int       `json:"lifetimeSeconds"`
 	Program    []NPCStep `json:"program"`
+	Ambient    bool      `json:"ambient,omitempty"` // decorative: walks and waits only, allowed in safe stages
 }
 
 type NPCStep struct {
@@ -104,6 +105,9 @@ func validateWorldRules(manifest WorldManifest, areas map[string]Area) error {
 			}
 			if step.Action == "attack" && (step.Radius < 1 || step.Damage < 1) {
 				return fmt.Errorf("NPC %q: attack requires radius and damage", npc.ID)
+			}
+			if npc.Ambient && (step.Action == "attack" || step.Action == "chase" || npc.Money != 0) {
+				return fmt.Errorf("NPC %q: ambient NPCs only walk and wait and carry no money", npc.ID)
 			}
 		}
 	}
@@ -258,6 +262,7 @@ func runWorldPopulation(world *World, ctx context.Context) {
 			for stage := range stages {
 				processPopulationStage(world, stage, now, true)
 				updatePuzzle(world, stage)
+				announce(world, stage, now)
 			}
 			world.wStageMutex.Lock()
 			emptyPuzzles := []*Stage{}
@@ -331,7 +336,8 @@ func processPopulationStage(world *World, stage *Stage, now time.Time, interval 
 			continue
 		}
 		state.last = now // failed attempts also back off; occupied sites cannot spin
-		candidates := populationCandidates(stage, rule)
+		definition, _ := world.npcDefinition(rule.NPC)
+		candidates := populationCandidatesFor(stage, rule, rule.Kind == "npc" && definition.Ambient)
 		for i := 0; i < rule.Count && len(candidates) > 0; i++ {
 			index := rand.Intn(len(candidates))
 			tile := candidates[index]
@@ -377,6 +383,11 @@ func rotationRuleActive(rules []WorldSpawnRule, rule WorldSpawnRule, now time.Ti
 }
 
 func populationCandidates(stage *Stage, rule WorldSpawnRule) []*Tile {
+	return populationCandidatesFor(stage, rule, false)
+}
+
+// Ambient NPCs may use safe stages; hostile NPCs never appear in one.
+func populationCandidatesFor(stage *Stage, rule WorldSpawnRule, ambient bool) []*Tile {
 	stage.playerMutex.RLock()
 	players := make([]*Player, 0, len(stage.playerMap))
 	for _, p := range stage.playerMap {
@@ -392,7 +403,7 @@ func populationCandidates(stage *Stage, rule WorldSpawnRule) []*Tile {
 	out := []*Tile{}
 	for _, row := range stage.tiles {
 		for _, tile := range row {
-			if !tile.material.Walkable || tile.teleport != nil || (rule.Kind == "npc" && stage.safe) {
+			if !tile.material.Walkable || tile.teleport != nil || (rule.Kind == "npc" && stage.safe && !ambient) {
 				continue
 			}
 			if !rule.RandomPosition && (tile.y != rule.Y || tile.x != rule.X) {
@@ -523,6 +534,7 @@ func spawnProgrammedNPC(world *World, tile *Tile, definition NPCDefinition) *Non
 	}
 	npc, ctx := createNewNPC(world, definition.Team)
 	npc.icon, npc.iconLow = definition.Appearance, definition.Appearance
+	npc.ambient = definition.Ambient
 	npc.health.Store(int64(definition.Health))
 	npc.money.Store(int64(definition.Money))
 	addNPCAndNotifyOthers(npc, tile)

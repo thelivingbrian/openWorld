@@ -1,8 +1,6 @@
 package main
 
 import (
-	"encoding/json"
-	"os"
 	"strings"
 	"testing"
 )
@@ -57,45 +55,12 @@ func TestShortViewportCameraDoesNotOscillate(t *testing.T) {
 }
 
 func TestWillowRuntimePreservesAuthoredDoorsAndManifest(t *testing.T) {
-	collection, err := loadSeedCollection("../../tools/main/data/collections", "bloop")
-	if err != nil {
+	fixture, areasByName := frontierFixture(t)
+	manifest := fixture.config.manifest
+	if err := validateManifest(manifest, true); err != nil {
 		t.Fatal(err)
 	}
-	data, err := os.ReadFile("../../tools/main/data/colors/colors.json")
-	if err != nil {
-		t.Fatal(err)
-	}
-	palette, err := decodeWorldPalette(data)
-	if err != nil {
-		t.Fatal(err)
-	}
-	files, err := compileCollectionFiles(collection, palette)
-	if err != nil {
-		t.Fatal(err)
-	}
-	var compiled []Area
-	if err = json.Unmarshal(files["areas.json"], &compiled); err != nil {
-		t.Fatal(err)
-	}
-	areasByName := map[string]Area{}
-	for _, area := range compiled {
-		areasByName[area.Name] = area
-	}
-	data, err = os.ReadFile("../../tools/main/data/collections/bloop/manifest.json")
-	if err != nil {
-		t.Fatal(err)
-	}
-	var manifest WorldManifest
-	if err = json.Unmarshal(data, &manifest); err != nil {
-		t.Fatal(err)
-	}
-	if err = validateManifest(manifest, true); err != nil {
-		t.Fatal(err)
-	}
-	if err = validateWorldLocation(manifest.Entry, areasByName); err != nil {
-		t.Fatal(err)
-	}
-	if err = validateWorldRules(manifest, areasByName); err != nil {
+	if err := validateWorldLocation(manifest.Entry, areasByName); err != nil {
 		t.Fatal(err)
 	}
 	stage := createStageFromArea(areasByName["willow-reach:0-0"])
@@ -108,14 +73,39 @@ func TestWillowRuntimePreservesAuthoredDoorsAndManifest(t *testing.T) {
 			t.Fatal("transport marker erased authored cottage")
 		}
 	}
-	newWorld := func(stage string) bool {
-		return strings.HasPrefix(stage, "willow-") || strings.HasPrefix(stage, "labor-")
+	// The story world is closed: from the entry, doors and bookable routes only
+	// reach mapped story regions, never the Willow template or legacy content.
+	story := manifest.Story
+	reached, pending := map[string]bool{manifest.Entry.Stage: true}, []string{manifest.Entry.Stage}
+	for _, service := range story.Services {
+		pending = append(pending, service.Location.Stage)
 	}
-	for _, area := range compiled {
-		for _, door := range area.Transports {
-			if newWorld(area.Name) && !newWorld(door.DestStage) {
-				t.Fatal("new world connects to legacy")
+	for len(pending) > 0 {
+		stage := pending[0]
+		pending = pending[1:]
+		reached[stage] = true
+		next := []string{}
+		for _, door := range areasByName[stage].Transports {
+			next = append(next, door.DestStage)
+		}
+		for _, route := range story.Routes {
+			if !route.Unavailable && route.From == story.regionOf(stage) {
+				next = append(next, route.Destination.Stage)
+				if route.WaitingRoom != nil {
+					next = append(next, route.WaitingRoom.Stage)
+				}
 			}
+		}
+		for _, n := range next {
+			if !reached[n] {
+				reached[n] = true
+				pending = append(pending, n)
+			}
+		}
+	}
+	for stage := range reached {
+		if story.regionOf(stage) == "" {
+			t.Fatalf("the story reaches unmapped stage %s", stage)
 		}
 	}
 	if stage.safe || !areasByName["willow-refuge:0-0"].Safe {

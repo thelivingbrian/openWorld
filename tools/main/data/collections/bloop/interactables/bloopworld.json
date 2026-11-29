@@ -1,0 +1,32 @@
+[
+  {
+    "id": "bw-ore-cart",
+    "name": "ore-cart",
+    "setName": "bloopworld",
+    "cssClass": "labor-ore r0 labor-rail-b thick",
+    "pushable": true,
+    "walkable": false,
+    "fragile": false,
+    "reactions": ""
+  },
+  {
+    "id": "bw-valve-wheel-west",
+    "name": "valve-wheel-west",
+    "setName": "bloopworld",
+    "cssClass": "depth-glow r1 depth-badge-b thick",
+    "pushable": true,
+    "walkable": false,
+    "fragile": false,
+    "reactions": ""
+  },
+  {
+    "id": "bw-valve-wheel-east",
+    "name": "valve-wheel-east",
+    "setName": "bloopworld",
+    "cssClass": "depth-glow r1 depth-badge-b thick",
+    "pushable": true,
+    "walkable": false,
+    "fragile": false,
+    "reactions": ""
+  }
+]

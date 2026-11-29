@@ -361,6 +361,7 @@ type NonPlayer struct {
 	killCount    atomic.Int64
 	killCountNpc atomic.Int64
 	killStreak   atomic.Int64
+	ambient      bool // decorative: cannot be harmed and collects nothing
 }
 
 func (npc *NonPlayer) getName() string {
@@ -691,7 +692,7 @@ func pushNoReactionLockedTile(character Character, tile *Tile, incoming *Interac
 }
 
 func (npc *NonPlayer) takeDamageFrom(initiator Character, dmg int) bool {
-	if safe(npc.getTileSync(), npc, initiator) {
+	if npc.ambient || safe(npc.getTileSync(), npc, initiator) {
 		return false
 	}
 	currentHealth := npc.health.Add(-int64(dmg))

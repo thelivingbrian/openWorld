@@ -9,20 +9,10 @@ import (
 
 // storyWorld runs the real Bloop seed (compiled areas + manifest) with an
 // in-memory profile store. Spawn rules are removed so tests place pickups.
-var storySeed struct {
-	once     sync.Once
-	manifest WorldManifest
-	areas    map[string]Area
-}
-
 func storyWorld(t *testing.T) (*World, *memoryProfileStore) {
 	t.Helper()
-	storySeed.once.Do(func() { // compiling the seed takes seconds; do it once
-		fixture, compiled := frontierFixture(t)
-		storySeed.manifest, storySeed.areas = fixture.config.manifest, compiled
-	})
-	compiled := storySeed.areas
-	config := &Configuration{manifest: storySeed.manifest, worldID: "story-test"}
+	fixture, compiled := frontierFixture(t)
+	config := &Configuration{manifest: fixture.config.manifest, worldID: "story-test"}
 	config.manifest.Spawns = nil
 	world := createGameWorld(nil, config)
 	world.stopPopulation()
@@ -82,6 +72,30 @@ func setBag(p *Player, bag ...ItemStack) {
 	p.profile.active().Bag = bag
 }
 
+// contestedTile is where a shelter's door lets out: open, dangerous ground.
+func contestedTile(t *testing.T, p *Player, shelter string) *Tile {
+	t.Helper()
+	area, _ := p.world.areaFromName(shelter)
+	for _, door := range area.Transports {
+		if stage := p.fetchStageSync(door.DestStage); stage != nil && !stage.safe {
+			return stage.tiles[door.DestY][door.DestX]
+		}
+	}
+	t.Fatalf("%s has no door to contested ground", shelter)
+	return nil
+}
+
+func pointOfKind(t *testing.T, world *World, stage, kind string) StoryServicePoint {
+	t.Helper()
+	for _, point := range storyOf(world).ServicePoints {
+		if point.Stage == stage && point.Kind == kind {
+			return point
+		}
+	}
+	t.Fatalf("no %s point in %s", kind, stage)
+	return StoryServicePoint{}
+}
+
 func pickupTotal(tile *Tile, item string) (total, count int) {
 	tile.itemMutex.Lock()
 	defer tile.itemMutex.Unlock()
@@ -101,11 +115,23 @@ func TestStoryStartsTeamsInLaborRegionsAndKeepsUnderwaterPurchaseOnly(t *testing
 	woods := storyJoin(t, world, store, "Woods", "fuchsia")
 	defer storyLogout(t, world, miner)
 	defer storyLogout(t, world, woods)
-	if stage := miner.getTileSync().stage; stage.name != "labor-mines:0-0" || !stage.safe {
-		t.Fatalf("sky-blue starts in %s", stage.name)
+	for _, p := range []*Player{miner, woods} {
+		start, _ := story.teamService(p.getTeamNameSync())
+		if stage := p.getTileSync().stage; stage.name != start.Location.Stage || !stage.safe {
+			t.Fatalf("%s starts in %s, not its team's safe service area", p.username, stage.name)
+		}
 	}
-	if woods.getTileSync().stage.name != "willow-refuge:0-1" {
-		t.Fatal("fuchsia does not start at the woods camp")
+	if story.regionOf(miner.getTileSync().stage.name) == story.regionOf(woods.getTileSync().stage.name) {
+		t.Fatal("the two crews should start in different labor regions")
+	}
+	cheapest := int64(-1)
+	for _, service := range story.Services {
+		if cheapest < 0 || int64(service.Price) < cheapest {
+			cheapest = int64(service.Price)
+		}
+	}
+	if miner.money.Load() >= cheapest {
+		t.Fatal("a new worker should start too broke to change their respawn")
 	}
 	if miner.money.Load() != story.StartingCredits || miner.health.Load() != reprintHealth {
 		t.Fatal("new worker should start poor and healthy")
@@ -119,9 +145,10 @@ func TestStoryStartsTeamsInLaborRegionsAndKeepsUnderwaterPurchaseOnly(t *testing
 			t.Fatalf("team %s starts at %q", team.ID, service.ID)
 		}
 	}
+	// Services are in safe rooms; regional jobs are dangerous work.
 	for _, point := range story.ServicePoints {
-		if area, _ := world.areaFromName(point.Stage); !area.Safe {
-			t.Fatalf("service point %s is in danger", point.ID)
+		if area, _ := world.areaFromName(point.Stage); area.Safe == (point.Kind == serviceJob) {
+			t.Fatalf("service point %s (%s) has the wrong safety", point.ID, point.Kind)
 		}
 	}
 	if !strings.Contains(divPlayerInformation(miner), "🎒 0/8") {
@@ -219,25 +246,30 @@ func TestPickupAppearingUnderStationaryPlayerIsCollected(t *testing.T) {
 	}
 }
 
-func TestDeathDropsOnceRecoversCreditsAndReprintsAtChosenService(t *testing.T) {
+func TestDeathLosesEverythingOnceAndReprintsFromScratchAtChosenService(t *testing.T) {
 	world, store := storyWorld(t)
+	story := storyOf(world)
 	p := storyJoin(t, world, store, "Diver", "sky-blue")
 	defer storyLogout(t, world, p)
-	p.money.Store(145)
+	underwater, _ := story.service("underwater")
+	p.money.Store(int64(underwater.Price) + 100)
 	if _, err := p.purchaseFallback("underwater"); err != nil {
 		t.Fatal(err)
 	}
-	// 100 credits remain after the 45 fee. Die out on the frontier.
-	frontier := p.fetchStageSync("willow-reach:0-0")
-	p.transferBetween(p.getTileSync(), frontier.tiles[26][8])
-	deathTile := p.getTileSync()
+	// 100 credits remain after the fee. Die on contested ground carrying items
+	// and a quest item.
+	deathTile := contestedTile(t, p, p.getTileSync().stage.name)
+	p.transferBetween(p.getTileSync(), deathTile)
 	setBag(p, ItemStack{Item: "ore", Quantity: 6}, ItemStack{Item: "geode", Quantity: 2})
+	p.profileMu.Lock()
+	p.profile.acquire(p.profile.active(), "seam-crystal", time.Now())
+	p.profileMu.Unlock()
 	before := p.testProfile()
 
 	p.dying.Store(true)
 	handleDeath(p) // a death already in progress makes a racing call a no-op
 	p.dying.Store(false)
-	if p.deathCount.Load() != 0 {
+	if p.deathCount.Load() != 0 || p.testProfile().Deaths != 0 {
 		t.Fatal("racing death call was not ignored")
 	}
 
@@ -245,20 +277,36 @@ func TestDeathDropsOnceRecoversCreditsAndReprintsAtChosenService(t *testing.T) {
 	after := p.testProfile()
 	ore, oreDrops := pickupTotal(deathTile, "ore")
 	geodes, _ := pickupTotal(deathTile, "geode")
-	if ore != 6 || geodes != 2 || oreDrops != 1 || deathTile.money != 50 {
-		t.Fatalf("death should drop all items and half the credits once: ore %d geode %d money %d", ore, geodes, deathTile.money)
+	crystals, _ := pickupTotal(deathTile, "seam-crystal")
+	grant := story.StartingCredits
+	if ore != 6 || geodes != 2 || oreDrops != 1 || crystals != 0 || int64(deathTile.money) != 100-grant {
+		t.Fatalf("death should drop every ordinary item and the credits above the grant once: ore %d geode %d crystal %d money %d", ore, geodes, crystals, deathTile.money)
 	}
-	if p.money.Load() != 50 || len(p.testBag()) != 0 || p.health.Load() != reprintHealth || p.deathCount.Load() != 1 {
-		t.Fatal("reprint should keep the other half and nothing else")
+	if p.money.Load() != grant || len(p.testBag()) != 0 || len(after.active().Keepsakes) != 0 || p.health.Load() != reprintHealth {
+		t.Fatal("a reprint starts over with the grant and nothing else")
 	}
-	if tile := p.getTileSync(); tile.stage.name != "labor-depths:0-0" || after.Reprints != before.Reprints+1 {
+	if tile := p.getTileSync(); tile.stage.name != underwater.Location.Stage || after.Reprints != before.Reprints+1 || after.Deaths != 1 {
 		t.Fatalf("reprinted at %s", tile.stage.name)
 	}
 	if after.bloop(before.ActiveBloop).Status != bloopDead || after.Fallback != "underwater" {
 		t.Fatal("dead body or chosen fallback not recorded")
 	}
-	if stored, _ := store.Load("Diver"); stored.Profile.ActiveBloop != after.ActiveBloop || stored.Money != 50 {
+	if stored, _ := store.Load("Diver"); stored.Profile.ActiveBloop != after.ActiveBloop || stored.Money != grant || stored.Profile.Deaths != 1 {
 		t.Fatal("death was not committed to the store")
+	}
+}
+
+func TestDyingWithOnlyTheGrantCannotMintCredits(t *testing.T) {
+	world, store := storyWorld(t)
+	p := storyJoin(t, world, store, "Looper", "sky-blue")
+	defer storyLogout(t, world, p)
+	grant := storyOf(world).StartingCredits
+	for i := 0; i < 3; i++ {
+		tile := p.getTileSync()
+		handleDeath(p) // a reprint lands back in the same shelter
+		if tile.money != 0 || p.money.Load() != grant {
+			t.Fatalf("death %d minted credits: dropped %d, carrying %d", i, tile.money, p.money.Load())
+		}
 	}
 }
 
@@ -275,17 +323,18 @@ func TestRespawnPurchaseIsAllOrNothingAndSurvivesReconnect(t *testing.T) {
 	if _, err := p.purchaseFallback("woods"); err != errAlreadySelected || p.money.Load() != 40 {
 		t.Fatal("re-selecting the team default charged")
 	}
-	if _, err := p.purchaseFallback("mines"); err != nil || p.money.Load() != 10 || p.testProfile().Fallback != "mines" {
+	mines, _ := storyOf(world).service("mines")
+	if _, err := p.purchaseFallback("mines"); err != nil || p.money.Load() != 40-int64(mines.Price) || p.testProfile().Fallback != "mines" {
 		t.Fatal("affordable purchase did not commit payment and destination together")
 	}
 	storyLogout(t, world, p)
 	p = storyJoin(t, world, store, "Saver", "fuchsia")
 	defer storyLogout(t, world, p)
-	if p.testProfile().Fallback != "mines" || p.money.Load() != 10 {
+	if p.testProfile().Fallback != "mines" || p.money.Load() != 40-int64(mines.Price) {
 		t.Fatal("reconnect lost the selection")
 	}
 	handleDeath(p)
-	if p.getTileSync().stage.name != "labor-mines:0-0" {
+	if p.getTileSync().stage.name != mines.Location.Stage {
 		t.Fatal("fallback ignored the purchased service")
 	}
 }
@@ -294,7 +343,7 @@ func TestSaleCreditsOnceAndFirstShiftBonusIsClaimedOncePerProfile(t *testing.T) 
 	world, store := storyWorld(t)
 	p := storyJoin(t, world, store, "Seller", "sky-blue")
 	defer storyLogout(t, world, p)
-	buyer := storyOf(world).ServicePoints[1]
+	buyer := pointOfKind(t, world, p.getTileSync().stage.name, serviceBuyer)
 	start := p.money.Load()
 	setBag(p, ItemStack{Item: "ore", Quantity: 3})
 	first := p.sellItem("ore", 3, buyer)
@@ -379,8 +428,8 @@ func TestDisconnectIsNotALootEventAndReconnectRestoresTheBag(t *testing.T) {
 
 func TestDropExpiryRemovesOnlyTheExpiredPickup(t *testing.T) {
 	world, _ := storyWorld(t)
-	stage := createStageFromArea(func() Area { a, _ := world.areaFromName("willow-reach:0-0"); return a }())
-	tile := stage.tiles[26][8]
+	stage := createStageFromArea(func() Area { a, _ := world.areaFromName("mines-field:0-0"); return a }())
+	tile := stage.tiles[storyOf(world).Jobs[0].Reset[0].Y+1][storyOf(world).Jobs[0].Reset[0].X]
 	ruleOwned := world.newPickup(storyItem(t, world, "salvage"), 2, "frontier-salvage")
 	tile.pickups = []*Pickup{ruleOwned}
 	dropStacks(world, tile, []ItemStack{{Item: "ore", Quantity: 5}}, "")
@@ -420,8 +469,8 @@ func TestOneProfileCannotBeControlledFromTwoSessions(t *testing.T) {
 func TestDeathDuringLogoutKeepsTheContinuationLocation(t *testing.T) {
 	world, store := storyWorld(t)
 	p := storyJoin(t, world, store, "Quitter", "sky-blue")
-	frontier := p.fetchStageSync("willow-reach:0-0")
-	p.transferBetween(p.getTileSync(), frontier.tiles[26][8])
+	start := p.getTileSync().stage.name
+	p.transferBetween(p.getTileSync(), contestedTile(t, p, start))
 	p.tangibilityLock.Lock()
 	p.tangible = false // logout has begun: respawn placement is skipped
 	p.tangibilityLock.Unlock()
@@ -431,7 +480,7 @@ func TestDeathDuringLogoutKeepsTheContinuationLocation(t *testing.T) {
 	p.tangibilityLock.Unlock()
 	storyLogout(t, world, p)
 	stored, _ := store.Load("Quitter")
-	if active := stored.Profile.active(); active.Location.Stage != "labor-mines:0-0" || stored.StageName != "labor-mines:0-0" {
+	if active := stored.Profile.active(); active.Location.Stage != start || stored.StageName != start {
 		t.Fatalf("the reprint was saved at the dead body's position: %+v", active.Location)
 	}
 }
@@ -451,6 +500,11 @@ func TestStoryStatsShowTeleportsAndHideDeathsUntilHotelArrival(t *testing.T) {
 	if !strings.Contains(string(createInfoHtmlForPlayer(p)), "Deaths: 1") {
 		t.Fatal("deaths should appear after the hotel arrival")
 	}
+	world.config.manifest.Story.ShowDeaths = "never"
+	if strings.Contains(string(createInfoHtmlForPlayer(p)), "Deaths") {
+		t.Fatal("death presentation must follow the configuration")
+	}
+	world.config.manifest.Story.ShowDeaths = ""
 	for _, menu := range []Menu{pauseMenu, statsMenu} {
 		for _, link := range menu.Links {
 			if strings.Contains(strings.ToLower(link.Text), "bloops") || strings.Contains(strings.ToLower(link.Text), "lineup") {
@@ -467,7 +521,7 @@ func TestLegacyWorldDeathKeepsHalfAndDropsHalf(t *testing.T) {
 	defer storyLogout(t, world, p)
 	tile := p.getTileSync()
 	handleDeath(p)
-	if p.money.Load() != 50 || tile.money != 50 || p.getTileSync().stage.name != "labor-mines:0-0" {
+	if p.money.Load() != 50 || tile.money != 50 || p.getTileSync().stage.name != world.config.manifest.Entry.Stage {
 		t.Fatalf("legacy death rule changed: money %d dropped %d", p.money.Load(), tile.money)
 	}
 }

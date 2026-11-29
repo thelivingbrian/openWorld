@@ -42,6 +42,9 @@ type World struct {
 	dropRefs            map[string]dropRef // expiring dropped pickups by ID
 	pickupSeq           atomic.Int64
 	servicePoints       map[WorldLocation]StoryServicePoint
+	jobMu               sync.Mutex // one job award decision at a time
+	announcementMu      sync.Mutex
+	announcements       map[announcementKey]announcementState
 }
 
 type TeamPlayerStatus struct {

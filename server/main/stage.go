@@ -112,69 +112,7 @@ func createStageFromArea(area Area) *Stage {
 			if area.Interactables != nil && y < len(area.Interactables) && x < len(area.Interactables[y]) {
 				description := area.Interactables[y][x]
 				if description != nil {
-					stickGroups := normalizeStickyGroups(description.StickyGroups)
-					var reaction []InteractableReaction
-					if len(description.ReactionRules) > 0 {
-						reaction = resolveReactionRules(description.ReactionRules)
-					} else if description.Reactions != "" {
-						reaction = interactableReactions[description.Reactions]
-					}
-					interactable := &Interactable{
-						name:           description.Name,
-						state:          description.State,
-						defaultState:   description.DefaultState,
-						cssClass:       description.CssClass,
-						pushable:       description.Pushable,
-						walkable:       description.Walkable,
-						fragile:        description.Fragile,
-						stickyGroups:   stickGroups,
-						reactions:      reaction,
-						rejectTeleport: description.RejectTeleport,
-					}
-
-					if interactable.defaultState == "" {
-						interactable.defaultState = "default"
-					}
-
-					if len(description.States) > 0 {
-						interactable.states = make(map[string]InteractableState, len(description.States))
-						for stateName, stateDescription := range description.States {
-							stateStickGroups := normalizeStickyGroups(stateDescription.StickyGroups)
-							stateReactions := interactableReactions[stateDescription.Reactions]
-							if len(stateDescription.ReactionRules) > 0 {
-								stateReactions = resolveReactionRules(stateDescription.ReactionRules)
-							}
-							interactable.states[stateName] = InteractableState{
-								cssClass: stateDescription.CssClass,
-								pushable: stateDescription.Pushable,
-								walkable: stateDescription.Walkable,
-								fragile:  stateDescription.Fragile, stickGroups: stateStickGroups, reactions: stateReactions,
-								rejectTeleport: stateDescription.RejectTeleport,
-							}
-						}
-
-						if _, ok := interactable.states[interactable.defaultState]; !ok {
-							interactable.states[interactable.defaultState] = InteractableState{
-								cssClass:       interactable.cssClass,
-								pushable:       interactable.pushable,
-								walkable:       interactable.walkable,
-								fragile:        interactable.fragile,
-								stickGroups:    append([]string(nil), interactable.stickyGroups...),
-								reactions:      interactable.reactions,
-								rejectTeleport: interactable.rejectTeleport,
-							}
-						}
-
-						selectedState := interactable.state
-						if selectedState == "" {
-							selectedState = interactable.defaultState
-						}
-						if !interactable.applyState(selectedState) {
-							interactable.applyState(interactable.defaultState)
-						}
-					}
-
-					outputStage.tiles[y][x].interactable = interactable
+					outputStage.tiles[y][x].interactable = interactableFromDescription(description)
 				}
 			}
 		}
@@ -240,6 +178,7 @@ func placePlayerOnStageAt(p *Player, stage *Stage, y, x int) {
 func spawnItemsFor(p *Player, stage *Stage) {
 	spawnWorldRules(p, stage)
 	p.checkWorldAchievements(stage.name)
+	p.discoverStage(stage.name)
 	for i := range stage.spawn {
 		stage.spawn[i].activateFor(p, stage)
 	}
@@ -309,4 +248,72 @@ func (stage *Stage) updateAll(message string) {
 			p.tangibilityLock.Unlock()
 		}
 	}
+}
+
+// interactableFromDescription builds a fresh interactable from its authored
+// description; stage loading and job resets share it.
+func interactableFromDescription(description *InteractableDescription) *Interactable {
+	stickGroups := normalizeStickyGroups(description.StickyGroups)
+	var reaction []InteractableReaction
+	if len(description.ReactionRules) > 0 {
+		reaction = resolveReactionRules(description.ReactionRules)
+	} else if description.Reactions != "" {
+		reaction = interactableReactions[description.Reactions]
+	}
+	interactable := &Interactable{
+		name:           description.Name,
+		state:          description.State,
+		defaultState:   description.DefaultState,
+		cssClass:       description.CssClass,
+		pushable:       description.Pushable,
+		walkable:       description.Walkable,
+		fragile:        description.Fragile,
+		stickyGroups:   stickGroups,
+		reactions:      reaction,
+		rejectTeleport: description.RejectTeleport,
+	}
+
+	if interactable.defaultState == "" {
+		interactable.defaultState = "default"
+	}
+
+	if len(description.States) > 0 {
+		interactable.states = make(map[string]InteractableState, len(description.States))
+		for stateName, stateDescription := range description.States {
+			stateStickGroups := normalizeStickyGroups(stateDescription.StickyGroups)
+			stateReactions := interactableReactions[stateDescription.Reactions]
+			if len(stateDescription.ReactionRules) > 0 {
+				stateReactions = resolveReactionRules(stateDescription.ReactionRules)
+			}
+			interactable.states[stateName] = InteractableState{
+				cssClass: stateDescription.CssClass,
+				pushable: stateDescription.Pushable,
+				walkable: stateDescription.Walkable,
+				fragile:  stateDescription.Fragile, stickGroups: stateStickGroups, reactions: stateReactions,
+				rejectTeleport: stateDescription.RejectTeleport,
+			}
+		}
+
+		if _, ok := interactable.states[interactable.defaultState]; !ok {
+			interactable.states[interactable.defaultState] = InteractableState{
+				cssClass:       interactable.cssClass,
+				pushable:       interactable.pushable,
+				walkable:       interactable.walkable,
+				fragile:        interactable.fragile,
+				stickGroups:    append([]string(nil), interactable.stickyGroups...),
+				reactions:      interactable.reactions,
+				rejectTeleport: interactable.rejectTeleport,
+			}
+		}
+
+		selectedState := interactable.state
+		if selectedState == "" {
+			selectedState = interactable.defaultState
+		}
+		if !interactable.applyState(selectedState) {
+			interactable.applyState(interactable.defaultState)
+		}
+	}
+
+	return interactable
 }

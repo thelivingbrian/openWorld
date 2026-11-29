@@ -189,6 +189,9 @@ func addLockedNPCToTile(npc *NonPlayer, tile *Tile) {
 
 func collectItemNPC(tile *Tile, npc *NonPlayer) bool {
 	itemChange := false
+	if npc.ambient {
+		return false
+	}
 
 	tile.itemMutex.Lock()
 	defer tile.itemMutex.Unlock()
@@ -308,9 +311,23 @@ func damagePlayerAndHandleDeath(player *Player, dmg int) bool {
 	if fatal {
 		handleDeath(player)
 	} else {
-		player.updatePlayerHud()
+		updateHudIfTangible(player)
 	}
 	return fatal
+}
+
+// Damage arrives from other goroutines (NPCs, rivals). A target whose logout
+// has closed its update channel must not be sent a HUD: that send panicked
+// and took down the world process. Like the streak update, skip the cosmetic
+// refresh when the tangibility lock is busy.
+func updateHudIfTangible(player *Player) {
+	if !player.tangibilityLock.TryLock() {
+		return
+	}
+	defer player.tangibilityLock.Unlock()
+	if player.tangible {
+		player.updatePlayerHud()
+	}
 }
 
 func reduceHealthAndCheckFatal(player *Player, dmg int) bool {

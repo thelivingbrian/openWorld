@@ -164,6 +164,15 @@ func (s *mongoProfileStore) Load(username string) (PlayerRecord, bool) {
 	return record, true
 }
 
+// Insert creates the record only if this world has none for the username.
+func (s *mongoProfileStore) Insert(record PlayerRecord) bool {
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	record.WorldID = s.worldID
+	result, err := s.players.UpdateOne(ctx, worldPlayerFilter(s.worldID, record.Username), bson.M{"$setOnInsert": record}, options.Update().SetUpsert(true))
+	return err == nil && result.UpsertedCount == 1
+}
+
 // migrateWorldProfiles converts every unmigrated record in a world. Each
 // conversion is conditional on the record still being unmigrated and body IDs
 // are deterministic, so concurrent or repeated runs are harmless.

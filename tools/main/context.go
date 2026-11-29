@@ -353,7 +353,7 @@ func (collection *Collection) compileMaterialsFromBlueprint(bp *Blueprint) ([][]
 			for _, token := range strings.Fields(proto.Floor2Css) {
 				if strings.HasPrefix(token, "scenery-") {
 					switch token {
-					case "scenery-oak", "scenery-pine", "scenery-snowpine", "scenery-birch", "scenery-cottage", "scenery-lantern", "scenery-sign", "scenery-rock", "scenery-flower", "scenery-bench", "scenery-well":
+					case "scenery-oak", "scenery-pine", "scenery-snowpine", "scenery-birch", "scenery-cottage", "scenery-lantern", "scenery-sign", "scenery-rock", "scenery-flower", "scenery-bench", "scenery-well", "scenery-shop", "scenery-office", "scenery-booth", "scenery-kiosk", "scenery-board", "scenery-depot", "scenery-hoist", "scenery-mast", "scenery-panel", "scenery-crate", "scenery-support", "scenery-kelp", "scenery-coral", "scenery-planter", "scenery-pillar":
 					default:
 						return nil, fmt.Errorf("unsupported scenery token %s", token)
 					}

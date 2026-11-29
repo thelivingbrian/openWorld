@@ -228,7 +228,7 @@ func Quit(p *Player) {
 	p.closeConnectionSync() // This will initiate log out
 }
 
-func openMapMenu(p *Player) {
+func openImageMapMenu(p *Player) {
 	var buf bytes.Buffer
 	copy := mapMenu
 	mapId := p.getTileSync().stage.mapId
@@ -295,16 +295,19 @@ func hasStory(p *Player) bool {
 	return storyEnabled(p.world)
 }
 
-// Story stats: teleports are visible from the start; the death total stays
-// hidden until the hotel arrival so it cannot hint at retained originals.
+// Story stats: teleports are visible from the start; the death total follows
+// the world's showDeaths setting (by default hidden until the hotel arrival,
+// so it cannot hint at retained originals). Deaths are the profile's explicit
+// death events, never travel or source disposition.
 func storyStatsHtml(p *Player) template.HTML {
+	story := storyOf(p.world)
 	p.profileMu.Lock()
-	teleports := p.profile.Teleports
-	_, deathsVisible := p.profile.Story.Checkpoints["hotel-arrival"]
+	teleports, deathTotal := p.profile.Teleports, p.profile.Deaths
+	deathsVisible := story.deathsVisible(p.profile.Story.Checkpoints)
 	p.profileMu.Unlock()
 	deaths := ""
 	if deathsVisible {
-		deaths = fmt.Sprintf("<p>&#9656;Deaths: %d</p>", p.deathCount.Load())
+		deaths = fmt.Sprintf("<p>&#9656;Deaths: %d</p>", deathTotal)
 	}
 	return template.HTML(fmt.Sprintf(
 		`<div class="player-stats">

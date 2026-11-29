@@ -710,7 +710,7 @@ func writeReadonlyFile(path string, source io.Reader, size int64) error {
 
 func validSceneryToken(token string) bool {
 	switch token {
-	case "scenery-oak", "scenery-pine", "scenery-snowpine", "scenery-birch", "scenery-cottage", "scenery-lantern", "scenery-sign", "scenery-rock", "scenery-flower", "scenery-bench", "scenery-well":
+	case "scenery-oak", "scenery-pine", "scenery-snowpine", "scenery-birch", "scenery-cottage", "scenery-lantern", "scenery-sign", "scenery-rock", "scenery-flower", "scenery-bench", "scenery-well", "scenery-shop", "scenery-office", "scenery-booth", "scenery-kiosk", "scenery-board", "scenery-depot", "scenery-hoist", "scenery-mast", "scenery-panel", "scenery-crate", "scenery-support", "scenery-kelp", "scenery-coral", "scenery-planter", "scenery-pillar":
 		return true
 	}
 	return false

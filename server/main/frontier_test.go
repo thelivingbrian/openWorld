@@ -4,43 +4,68 @@ import (
 	"context"
 	"encoding/json"
 	"os"
+	"reflect"
+	"sync"
 	"testing"
 	"time"
 )
 
+// The compiled Bloop seed is shared by every test: compiling it takes
+// seconds, so it happens once per test binary. Each caller gets its own
+// manifest (decoded afresh) and area map, so tests can edit either freely.
+var compiledSeed struct {
+	once     sync.Once
+	areas    map[string]Area
+	manifest []byte
+	err      error
+}
+
 func frontierFixture(t *testing.T) (*World, map[string]Area) {
 	t.Helper()
-	col, err := loadSeedCollection("../../tools/main/data/collections", "bloop")
-	if err != nil {
-		t.Fatal(err)
+	compiledSeed.once.Do(func() {
+		col, err := loadSeedCollection("../../tools/main/data/collections", "bloop")
+		if err != nil {
+			compiledSeed.err = err
+			return
+		}
+		data, _ := os.ReadFile("../../tools/main/data/colors/colors.json")
+		palette, err := decodeWorldPalette(data)
+		if err != nil {
+			compiledSeed.err = err
+			return
+		}
+		files, err := compileCollectionFiles(col, palette)
+		if err != nil {
+			compiledSeed.err = err
+			return
+		}
+		var compiled []Area
+		if compiledSeed.err = json.Unmarshal(files["areas.json"], &compiled); compiledSeed.err != nil {
+			return
+		}
+		compiledSeed.areas = map[string]Area{}
+		for _, a := range compiled {
+			compiledSeed.areas[a.Name] = a
+		}
+		compiledSeed.manifest, compiledSeed.err = os.ReadFile("../../tools/main/data/collections/bloop/manifest.json")
+	})
+	if compiledSeed.err != nil {
+		t.Fatal(compiledSeed.err)
 	}
-	data, _ := os.ReadFile("../../tools/main/data/colors/colors.json")
-	palette, err := decodeWorldPalette(data)
-	if err != nil {
-		t.Fatal(err)
-	}
-	files, err := compileCollectionFiles(col, palette)
-	if err != nil {
-		t.Fatal(err)
-	}
-	var compiled []Area
-	if err = json.Unmarshal(files["areas.json"], &compiled); err != nil {
-		t.Fatal(err)
-	}
-	byName := map[string]Area{}
-	for _, a := range compiled {
-		byName[a.Name] = a
-	}
-	data, _ = os.ReadFile("../../tools/main/data/collections/bloop/manifest.json")
 	var m WorldManifest
-	if err = json.Unmarshal(data, &m); err != nil {
+	if err := json.Unmarshal(compiledSeed.manifest, &m); err != nil {
 		t.Fatal(err)
 	}
-	if err = validateWorldRules(m, byName); err != nil {
+	byName := make(map[string]Area, len(compiledSeed.areas))
+	for name, a := range compiledSeed.areas {
+		byName[name] = a
+	}
+	if err := validateWorldRules(m, byName); err != nil {
 		t.Fatal(err)
 	}
 	return &World{App: App{config: &Configuration{manifest: m}}, worldPlayers: map[string]*Player{}, worldStages: map[string]*Stage{}}, byName
 }
+
 func fixturePlayer(world *World, stage *Stage, id string, y, x int) *Player {
 	p := &Player{id: id, username: id, team: id, world: world, tangible: true, actions: createDefaultActions(), updates: make(chan []byte, 10000), camera: newCamera(make(chan []byte, 1000))}
 	p.health.Store(125)
@@ -321,20 +346,11 @@ func TestPublishedFrontierPreservesRecurringRulesAndPuzzleContract(t *testing.T)
 	if err = extractReleaseArchive(release.Artifact, directory); err != nil {
 		t.Fatal(err)
 	}
+	// Publishing must round-trip the authored manifest exactly: spawn rules,
+	// puzzles and the story section are gameplay, not decoration.
 	loaded := loadWorldManifest(directory)
-	if len(loaded.Puzzles) != 2 || len(loaded.Spawns) != len(world.config.manifest.Spawns) || !loaded.Puzzles[1].PlayersOnly {
-		t.Fatal("published release lost chamber or population data")
-	}
-	if loaded.Story == nil || !loaded.Story.Enabled || len(loaded.Story.ServicePoints) != len(world.config.manifest.Story.ServicePoints) || len(loaded.Story.Items) != len(world.config.manifest.Story.Items) {
-		t.Fatal("published release lost story configuration")
-	}
-	for _, r := range loaded.Spawns {
-		if r.Trigger != "interval" {
-			t.Fatal("recurring trigger lost")
-		}
-		if r.Kind == "npc" && (r.Region == nil || r.MinPlayerDistance < 5) {
-			t.Fatal("spawn safety fields lost")
-		}
+	if !reflect.DeepEqual(mustJSON(t, loaded), mustJSON(t, world.config.manifest)) {
+		t.Fatal("published release changed the manifest")
 	}
 }
 
@@ -372,7 +388,8 @@ func TestRivalDefeatRespawnsWithoutHealingAttackerOrHurtingAlly(t *testing.T) {
 	if a.killCount.Load() != 1 || a.killCountNpc.Load() != 0 || a.killstreak.Load() != 1 || a.health.Load() != 100 {
 		t.Fatal("incorrect attribution or kill healing")
 	}
-	if b.deathCount.Load() != 1 || b.health.Load() != 150 || b.killstreak.Load() != 0 || b.getTileSync().stage.name != "willow-refuge:0-1" {
-		t.Fatal("death did not return to own refuge with a fresh life")
+	home, _ := storyOf(world).teamService("fuchsia")
+	if b.deathCount.Load() != 1 || b.health.Load() != 150 || b.killstreak.Load() != 0 || b.getTileSync().stage.name != home.Location.Stage {
+		t.Fatal("death did not return to own crew's shelter with a fresh life")
 	}
 }

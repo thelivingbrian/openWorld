@@ -48,7 +48,11 @@ func (p *Player) collectPickupsLocked(tile *Tile) (collected []ItemStack, full b
 		}
 		accepted := pickup.quantity
 		if item.Protected {
-			p.profile.acquire(active, item.ID, now)
+			if !p.profile.acquire(active, item.ID, now) {
+				accepted = 0 // a body never carries two of a quest item
+			} else {
+				accepted = 1
+			}
 		} else {
 			active.Bag, accepted = addToBag(active.Bag, item, pickup.quantity, story.bagSlots())
 		}
@@ -57,7 +61,7 @@ func (p *Player) collectPickupsLocked(tile *Tile) (collected []ItemStack, full b
 		}
 		if pickup.quantity -= accepted; pickup.quantity > 0 {
 			remaining = append(remaining, pickup)
-			full = true
+			full = full || !item.Protected
 		}
 	}
 	tile.pickups = remaining
@@ -370,6 +374,16 @@ func openServicePoint(p *Player, point StoryServicePoint) {
 		sendDynamicMenu(p, respawnDeskMenu(p, point, ""))
 	case serviceBuyer:
 		sendDynamicMenu(p, buyerMenu(p, point, ""))
+	case serviceDeparture:
+		sendDynamicMenu(p, departureMenu(p, point, ""))
+	case serviceBoard:
+		sendDynamicMenu(p, boardMenu(p, point))
+	case serviceStep:
+		sendDynamicMenu(p, stepMenu(p, point, ""))
+	case serviceTransfer:
+		sendDynamicMenu(p, transferMenu(p, point, ""))
+	case serviceJob:
+		sendDynamicMenu(p, jobMenu(p, point, ""))
 	}
 }
 
@@ -540,7 +554,7 @@ func bagMenu(p *Player, notice string) Menu {
 			item, _ := story.item(id)
 			names = append(names, template.HTMLEscapeString(item.Name))
 		}
-		fmt.Fprintf(&info, `<p>Kept safe: %s</p>`, strings.Join(names, ", "))
+		fmt.Fprintf(&info, `<p>Quest items: %s<br><small>They take no bag space and cannot be sold or dropped. They are lost if this bloop dies.</small></p>`, strings.Join(names, ", "))
 	}
 	fmt.Fprintf(&info, `<p>Credits: $%d · Sell at a buyer in any shelter.</p>`, p.money.Load())
 	links = append(links, MenuLink{Text: "Back", eventHandler: openPauseMenu}, MenuLink{Text: "Close", eventHandler: turnMenuOff})

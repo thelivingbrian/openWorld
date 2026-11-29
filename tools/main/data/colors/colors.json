@@ -488,5 +488,264 @@
     "G": 36,
     "B": 54,
     "A": ""
+  },
+  {
+    "cssClassName": "labor-rock",
+    "R": 59,
+    "G": 68,
+    "B": 77,
+    "A": ""
+  },
+  {
+    "cssClassName": "labor-tunnel",
+    "R": 141,
+    "G": 145,
+    "B": 139,
+    "A": ""
+  },
+  {
+    "cssClassName": "labor-seam",
+    "R": 198,
+    "G": 163,
+    "B": 255,
+    "A": ""
+  },
+  {
+    "cssClassName": "labor-crawler",
+    "R": 184,
+    "G": 100,
+    "B": 60,
+    "A": ""
+  },
+  {
+    "cssClassName": "woods-cabin",
+    "R": 182,
+    "G": 141,
+    "B": 97,
+    "A": ""
+  },
+  {
+    "cssClassName": "woods-plank",
+    "R": 143,
+    "G": 107,
+    "B": 71,
+    "A": ""
+  },
+  {
+    "cssClassName": "woods-brass",
+    "R": 217,
+    "G": 180,
+    "B": 90,
+    "A": ""
+  },
+  {
+    "cssClassName": "woods-thorn",
+    "R": 122,
+    "G": 74,
+    "B": 107,
+    "A": ""
+  },
+  {
+    "cssClassName": "woods-bark",
+    "R": 91,
+    "G": 70,
+    "B": 50,
+    "A": ""
+  },
+  {
+    "cssClassName": "woods-lamp",
+    "R": 242,
+    "G": 211,
+    "B": 143,
+    "A": ""
+  },
+  {
+    "cssClassName": "depth-sea",
+    "R": 18,
+    "G": 50,
+    "B": 71,
+    "A": ""
+  },
+  {
+    "cssClassName": "depth-tube",
+    "R": 61,
+    "G": 127,
+    "B": 155,
+    "A": ""
+  },
+  {
+    "cssClassName": "depth-glow",
+    "R": 127,
+    "G": 227,
+    "B": 214,
+    "A": ""
+  },
+  {
+    "cssClassName": "depth-eel",
+    "R": 79,
+    "G": 179,
+    "B": 154,
+    "A": ""
+  },
+  {
+    "cssClassName": "depth-badge",
+    "R": 88,
+    "G": 196,
+    "B": 240,
+    "A": ""
+  },
+  {
+    "cssClassName": "hotel-shell",
+    "R": 28,
+    "G": 72,
+    "B": 99,
+    "A": ""
+  },
+  {
+    "cssClassName": "hotel-window",
+    "R": 243,
+    "G": 210,
+    "B": 122,
+    "A": ""
+  },
+  {
+    "cssClassName": "hotel-glass",
+    "R": 95,
+    "G": 169,
+    "B": 198,
+    "A": ""
+  },
+  {
+    "cssClassName": "hotel-crown",
+    "R": 47,
+    "G": 111,
+    "B": 143,
+    "A": ""
+  },
+  {
+    "cssClassName": "transit-floor",
+    "R": 216,
+    "G": 211,
+    "B": 198,
+    "A": ""
+  },
+  {
+    "cssClassName": "transit-lane",
+    "R": 184,
+    "G": 195,
+    "B": 200,
+    "A": ""
+  },
+  {
+    "cssClassName": "transit-wall",
+    "R": 74,
+    "G": 85,
+    "B": 96,
+    "A": ""
+  },
+  {
+    "cssClassName": "transit-trim",
+    "R": 47,
+    "G": 59,
+    "B": 69,
+    "A": ""
+  },
+  {
+    "cssClassName": "transit-blue",
+    "R": 91,
+    "G": 143,
+    "B": 214,
+    "A": ""
+  },
+  {
+    "cssClassName": "transit-pad",
+    "R": 159,
+    "G": 208,
+    "B": 232,
+    "A": ""
+  },
+  {
+    "cssClassName": "transit-coat",
+    "R": 156,
+    "G": 143,
+    "B": 122,
+    "A": ""
+  },
+  {
+    "cssClassName": "transit-cargo",
+    "R": 224,
+    "G": 168,
+    "B": 74,
+    "A": ""
+  },
+  {
+    "cssClassName": "transit-clean",
+    "R": 127,
+    "G": 191,
+    "B": 159,
+    "A": ""
+  },
+  {
+    "cssClassName": "terminal-carpet",
+    "R": 92,
+    "G": 61,
+    "B": 88,
+    "A": ""
+  },
+  {
+    "cssClassName": "terminal-runner",
+    "R": 125,
+    "G": 86,
+    "B": 116,
+    "A": ""
+  },
+  {
+    "cssClassName": "terminal-gold",
+    "R": 216,
+    "G": 177,
+    "B": 90,
+    "A": ""
+  },
+  {
+    "cssClassName": "terminal-glass",
+    "R": 159,
+    "G": 199,
+    "B": 214,
+    "A": ""
+  },
+  {
+    "cssClassName": "terminal-suit",
+    "R": 233,
+    "G": 226,
+    "B": 208,
+    "A": ""
+  },
+  {
+    "cssClassName": "wait-carpet",
+    "R": 111,
+    "G": 127,
+    "B": 143,
+    "A": ""
+  },
+  {
+    "cssClassName": "wait-floor",
+    "R": 141,
+    "G": 154,
+    "B": 166,
+    "A": ""
+  },
+  {
+    "cssClassName": "transit-coat2",
+    "R": 127,
+    "G": 143,
+    "B": 163,
+    "A": ""
+  },
+  {
+    "cssClassName": "transit-coat3",
+    "R": 163,
+    "G": 127,
+    "B": 143,
+    "A": ""
   }
 ]

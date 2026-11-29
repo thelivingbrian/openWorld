@@ -92,10 +92,15 @@ func TestLogoutAndDeath(t *testing.T) {
 
 	time.Sleep(500 * time.Millisecond) // give time for all to join
 
-	// Assert
-	player, ok := world.worldPlayers[firstToken]
-	if !ok || player == nil {
-		t.Error("Player is nil")
+	// Assert (the world maps are shared with logout goroutines: read them locked)
+	playersOnline := func() int {
+		world.wPlayerMutex.Lock()
+		defer world.wPlayerMutex.Unlock()
+		return len(world.worldPlayers)
+	}
+	player := world.getPlayerById(firstToken)
+	if player == nil {
+		t.Fatal("Player is nil")
 	}
 	powerUp1 := &PowerUp{areaOfInfluence: grid9x9}
 	powerUp2 := &PowerUp{areaOfInfluence: grid5x5}
@@ -110,7 +115,7 @@ func TestLogoutAndDeath(t *testing.T) {
 		t.Error("Player Should have power ")
 	}
 
-	playerCount := len(world.worldPlayers)
+	playerCount := playersOnline()
 	if playerCount != PLAYER_COUNT+1 {
 		fmt.Println("Expected players: ", PLAYER_COUNT+1, " - Actual: ", playerCount)
 		t.Error("All should be logged in - pre-activation")
@@ -130,7 +135,7 @@ func TestLogoutAndDeath(t *testing.T) {
 		t.Error("Player should have killed all others")
 	}
 
-	playerCount = len(world.worldPlayers)
+	playerCount = playersOnline()
 	if playerCount != PLAYER_COUNT+1 {
 		fmt.Println("Expected players: ", PLAYER_COUNT+1, " - Actual: ", playerCount)
 		t.Error("All should be logged in - post-activation")
@@ -145,7 +150,7 @@ func TestLogoutAndDeath(t *testing.T) {
 	wg.Wait()
 	time.Sleep(1000 * time.Millisecond) // Logout completion is not tied to waitGroup
 
-	if len(world.worldPlayers) != 0 {
+	if playersOnline() != 0 {
 		t.Error("All players should be logged out")
 	}
 }
@@ -326,8 +331,13 @@ func TestMostDangerous(t *testing.T) {
 		t.Error("Invalid leader should be p1")
 	}
 
-	// Cleanup / Prevent send on closed (Time delayed updates may be sent)
-	p1.tangible, p2.tangible, p3.tangible = false, false, false
+	// Cleanup / Prevent send on closed (Time delayed updates may be sent).
+	// Delayed bottom-text clears read tangible under this lock.
+	for _, p := range []*Player{p1, p2, p3} {
+		p.tangibilityLock.Lock()
+		p.tangible = false
+		p.tangibilityLock.Unlock()
+	}
 }
 
 func TestNewPlayerFromRecord(t *testing.T) {

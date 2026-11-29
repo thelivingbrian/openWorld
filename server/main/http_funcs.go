@@ -11,6 +11,7 @@ import (
 
 	"github.com/markbates/goth/gothic"
 	"go.mongodb.org/mongo-driver/bson"
+	"go.mongodb.org/mongo-driver/mongo"
 )
 
 const ALLOWED_HEADERS = "Content-Type, hx-current-url, hx-request, hx-target, hx-trigger"
@@ -212,6 +213,10 @@ func (world *World) postPlay(w http.ResponseWriter, r *http.Request) {
 	}
 
 	record, err := world.db.getWorldPlayerRecord(world.config.worldID, userRecord.Username)
+	if err != nil && err != mongo.ErrNoDocuments {
+		io.WriteString(w, "Unable to sign in right now. Please try again.")
+		return
+	}
 	if err != nil {
 		if world.config.worldID == legacyWorldID {
 			logger.Warn().Msg("User: " + id + " found but not corresponding Player with username: " + userRecord.Username)
@@ -262,6 +267,10 @@ func (world *World) postPlayAsGuest(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	record, err := world.db.getWorldPlayerRecord(world.config.worldID, id)
+	if err != nil && err != mongo.ErrNoDocuments {
+		io.WriteString(w, "Unable to sign in right now. Please try again.")
+		return
+	}
 	if err != nil {
 		if world.config.worldID == legacyWorldID {
 			logger.Warn().Msg("Record for guest with id: " + id + " not found.")
@@ -453,7 +462,12 @@ func (db *DB) callback(w http.ResponseWriter, r *http.Request) {
 	}
 
 	identifier := user.Provider + ":" + user.UserID
-	userRecord := db.getAuthorizedUserById(identifier)
+	userRecord, err := db.findAuthorizedUserById(identifier)
+	if err != nil {
+		logger.Warn().Err(err).Msg("User lookup failed during sign-in")
+		http.Redirect(w, r, "/", http.StatusFound)
+		return
+	}
 	if userRecord == nil {
 		logger.Info().Msg("Creating new user with identifier: " + identifier)
 		newUser := UserRecord{Identifier: identifier, Username: "", CreationEmail: user.Email, Created: time.Now(), LastLogin: time.Now()}

@@ -47,11 +47,27 @@ body:has(.play-page) { overflow: hidden; background: #203c35; overscroll-behavio
 .play-page #modal_options a { display: inline-block; padding: 10px 14px; min-height: 44px; border-radius: 8px; color: #d4e6c6; text-decoration: none; }
 .play-page #modal_options a.selected { background: #d4e6c6; color: #203e35; }
 
-.health-meter { width: 45px; height: 12px; accent-color: #b4da8d; }
 .zone-label { font-size: 10px; letter-spacing: .08em; color: #bdd0b8; }
 #frontier-event { position: absolute; top: 78px; right: 14px; z-index: 30; padding: 8px 12px; border-radius: 10px; background: #183b35e8; color: #f2ddb0; font-size: 12px; max-width: 65%; }
 #frontier-event:empty { display: none; }
-@media(max-width:700px) { .health-meter { width: 30px; } .zone-label { display: none; } .play-page #hearts { font-size: 16px; } }
+@media(max-width:700px) { .zone-label { display: none; } .play-page #hearts { font-size: 16px; } }
 
 .team-badge { font-size: 11px; }
 @media(max-width:700px) { .team-badge { max-width: 12px; overflow: hidden; white-space: nowrap; } .play-hud .hud-vitals { gap:5px; } }
+/* Explored-regions map (story worlds). Visited regions are filled by safety;
+   heard-of regions are dashed outlines; routes heard of are dashed. */
+.play-page .story-map { display: block; width: 100%; max-height: 42vh; margin: 4px 0 10px; color: #e6efda; }
+.story-map .map-route { stroke: #a4c09b; stroke-width: 1.1; stroke-linecap: round; }
+.story-map .map-route.heard { stroke-dasharray: 2 2.5; opacity: .65; }
+.story-map .map-region circle { fill: #8fd3b6; stroke: #12261f; stroke-width: .9; }
+.story-map .map-region.mixed circle { fill: #e8c07a; }
+.story-map .map-region.contested circle { fill: #e88a5a; }
+.story-map .map-region.heard circle { fill: #203e35; stroke: #b7ccba; stroke-dasharray: 1.6 1.6; }
+.story-map text { font-size: 4.2px; fill: currentColor; text-anchor: middle; paint-order: stroke; stroke: #203e35; stroke-width: 1.2px; }
+.story-map .map-region.heard text { opacity: .75; font-style: italic; }
+.story-map .map-here { fill: none; stroke: #ffe4a1; stroke-width: 1.1; }
+.story-map .map-bloop { fill: #5b8fd6; stroke: #fff; stroke-width: .6; }
+.story-map .map-bloop.other { fill: #b7a4df; }
+.play-page .map-list { list-style: none; padding: 0; margin: 0 0 10px; font-size: 14px; }
+.play-page .map-detail { border-left: 3px solid #a4c09b; padding: 0 0 0 10px; margin: 0 0 10px; }
+.play-page .map-detail h3 { margin: 0 0 4px; }

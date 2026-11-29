@@ -254,10 +254,16 @@ func zoneLabel(p *Player) string {
 	if inPuzzle(p) {
 		return "PUZZLE"
 	}
+	safety := "FRONTIER"
 	if t.stage.safe {
-		return "SAFE"
+		safety = "SAFE"
 	}
-	return "FRONTIER"
+	if story := storyOf(p.world); story != nil {
+		if region, ok := story.region(story.regionOf(t.stage.name)); ok {
+			return region.Name + " · " + safety
+		}
+	}
+	return safety
 }
 func teamLabel(team string) string {
 	if strings.Contains(team, "fuchsia") {

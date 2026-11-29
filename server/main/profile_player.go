@@ -27,8 +27,17 @@ func (world *World) prepareRecord(record PlayerRecord) PlayerRecord {
 	now := time.Now().UTC()
 	record, _ = migrateRecord(record, world.worldID(), now)
 	fallback, _ := world.fallbackFor(record.Team, record.Profile.Fallback)
-	record.Profile.recoverActive(now, fallback, newBloopID)
+	record.Profile.recoverActive(now, fallback, world.startingCredits(), newBloopID)
 	return record
+}
+
+// startingCredits is what a fresh print carries: a story world's authored
+// grant. Nothing a dead body carried is inherited.
+func (world *World) startingCredits() int64 {
+	if story := storyOf(world); story != nil {
+		return story.StartingCredits
+	}
+	return 0
 }
 
 func (world *World) worldID() string {
@@ -147,9 +156,11 @@ type deathResult struct {
 }
 
 // resolveDeath commits the death of the active body and its continuation in
-// one profile change. Story worlds drop a configured share of carried credits
-// and every ordinary item; the rest of the credits follow a reprint only.
-// Legacy worlds keep their rule: keep half, drop half (at least 10).
+// one profile change. In story worlds the body loses everything: ordinary
+// items and a share of credits above the starting grant drop where it died,
+// quest items vanish, and a reprint starts over with the grant. The grant is
+// never dropped, so dying cannot mint credits. Legacy worlds keep their rule:
+// keep half, drop half (at least 10).
 func (p *Player) resolveDeath(now time.Time, here WorldLocation) deathResult {
 	story := storyOf(p.world)
 	team := p.getTeamNameSync()
@@ -159,23 +170,26 @@ func (p *Player) resolveDeath(now time.Time, here WorldLocation) deathResult {
 	fallback, label := p.world.fallbackFor(team, p.profile.Fallback)
 	active := p.profile.active()
 	if !living(active.Status) {
-		kind, _ := p.profile.recoverActive(now, fallback, newBloopID)
+		kind, _ := p.profile.recoverActive(now, fallback, p.world.startingCredits(), newBloopID)
 		cont := *p.profile.active()
 		p.money.Store(cont.Credits)
 		p.health.Store(cont.Health)
 		return deathResult{DeathOutcome: DeathOutcome{Kind: kind, Continuation: cont}, label: label}
 	}
+	if here.Stage != "" && p.placedBody == active.ID {
+		active.Location = here
+	}
 	credits := p.money.Load()
-	var drop, recovery int64
+	var drop, reprintCredits int64
 	if story != nil {
-		drop = credits * int64(story.dropPercent()) / 100
-		recovery = credits - drop
+		reprintCredits = story.StartingCredits
+		drop = max64(credits-reprintCredits, 0) * int64(story.dropPercent()) / 100
 	} else {
-		recovery = credits / 2
-		drop = max64(recovery, 10)
+		reprintCredits = credits / 2
+		drop = max64(reprintCredits, 10)
 	}
 	dropped := active.Bag
-	outcome, _ := p.profile.resolveDeath(active.ID, now, fallback, recovery, newBloopID)
+	outcome, _ := p.profile.resolveDeath(active.ID, now, fallback, reprintCredits, newBloopID)
 	p.money.Store(outcome.Continuation.Credits)
 	p.health.Store(outcome.Continuation.Health)
 	return deathResult{DeathOutcome: outcome, dropCredits: int(drop), dropped: dropped, label: label}

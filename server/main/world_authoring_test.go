@@ -92,8 +92,9 @@ func TestWorldAuthoringVersionsRestoreAndDeployment(t *testing.T) {
 	database := testClient.Database("bloop-authoring-test-" + uuid.NewString())
 	t.Cleanup(func() { _ = database.Drop(context.Background()) })
 	db := &DB{database: database, worlds: database.Collection("worlds"), worldResources: database.Collection("worldResources"), worldReleases: database.Collection("worldReleases"), runtimeInstances: database.Collection("runtimeInstances"), users: database.Collection("users"), playerRecords: database.Collection("players"), events: database.Collection("events"), sessionData: database.Collection("sessions")}
-	// Seeds two complete worlds; generous under the race detector.
-	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
+	// Seeds two complete worlds (the story seed is ~2× Milestone One's); the
+	// budget only matters under the race detector, which is ~5× slower.
+	ctx, cancel := context.WithTimeout(context.Background(), 150*time.Second)
 	defer cancel()
 	worldStore, err := newWorldStore(db)
 	if err != nil {

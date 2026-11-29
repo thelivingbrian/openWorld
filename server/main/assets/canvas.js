@@ -978,14 +978,13 @@ function drawWorldObjects() {
     if (!ctx) return;
     ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
     const { objects, players } = worldDrawables();
-    const modern = (stage.Lg1?.[topLeftY]?.[topLeftX] || "").includes("annex-") || (stage.Lg2?.[topLeftY]?.[topLeftX] || "").includes("annex-") || objects.length > 0 || /willow-|labor-/.test(stage.Lg1?.[topLeftY]?.[topLeftX] || "") || /willow-|labor-/.test(stage.Lg2?.[topLeftY]?.[topLeftX] || "");
     const fadedObjects = objects.filter(object => sceneryCoversPosition(object, localPlayerPosition));
+    // Every stage renders bloops as rounded characters; the next release
+    // replaces the legacy world, so rendering no longer depends on palette names.
     for (const item of [...objects, ...players].sort((a,b) => a.order-b.order || a.x-b.x)) {
         const x = (item.x-topLeftX+.5)*cellSize, y = (item.y-topLeftY+1)*cellSize;
         if (item.kind) {
             BloopScenery.draw(ctx,item.kind,x,y,cellSize,{ alpha: fadedObjects.includes(item) ? .48 : 1 });
-        } else if (!modern) {
-            drawGridCell('Lp1',item.y-topLeftY,item.x-topLeftX,item.classes);
         } else {
             drawBloop(ctx,item,x,y);
         }

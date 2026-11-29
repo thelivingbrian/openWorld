@@ -3,7 +3,6 @@ package main
 import (
 	"context"
 	"fmt"
-	"log"
 	"time"
 
 	"go.mongodb.org/mongo-driver/bson"
@@ -109,29 +108,39 @@ type AdminActionRecord struct {
 ///////////////////////////////////////////////////////////
 // User Record
 
+// Lookups never exit the process: a transient database error is returned (or
+// logged and treated as "unavailable") so one failed read cannot take down a
+// world or the controller.
 func (db *DB) getAuthorizedUserById(identifier string) *UserRecord {
-	var result UserRecord
-	collection := db.users
-	err := collection.FindOne(context.TODO(), bson.M{"identifier": bson.M{"$eq": identifier}}).Decode(&result)
+	user, err := db.findAuthorizedUserById(identifier)
 	if err != nil {
-		if err == mongo.ErrNoDocuments {
-			logger.Error().Err(err).Msg("No document was found with the given identifier")
-			return nil
-		} else {
-			log.Fatal(err)
-		}
+		logger.Error().Err(err).Msg("User lookup failed")
 	}
-	return &result
+	return user
+}
+
+// findAuthorizedUserById returns (nil, nil) when no user exists and an error
+// only for a failed read, so callers never mistake an outage for a new user.
+func (db *DB) findAuthorizedUserById(identifier string) (*UserRecord, error) {
+	var result UserRecord
+	err := db.users.FindOne(context.TODO(), bson.M{"identifier": bson.M{"$eq": identifier}}).Decode(&result)
+	if err == mongo.ErrNoDocuments {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	return &result, nil
 }
 
 func (db *DB) getAuthorizedUserByUsername(username string) *UserRecord {
 	var result UserRecord
 	err := db.users.FindOne(context.TODO(), bson.M{"username": bson.M{"$eq": username}}).Decode(&result)
 	if err != nil {
-		if err == mongo.ErrNoDocuments {
-			return nil
+		if err != mongo.ErrNoDocuments {
+			logger.Error().Err(err).Msg("User lookup by name failed")
 		}
-		log.Fatal(err)
+		return nil
 	}
 	return &result
 }
@@ -229,12 +238,10 @@ func (db *DB) getWorldPlayerRecord(worldID, username string) (PlayerRecord, erro
 	filter := worldPlayerFilter(worldID, username)
 	err := collection.FindOne(context.TODO(), filter).Decode(&result)
 	if err != nil {
-		if err == mongo.ErrNoDocuments {
-			logger.Error().Err(err).Msg("No document was found with the given username")
-			return PlayerRecord{Username: "invalild"}, err
-		} else {
-			log.Fatal(err)
+		if err != mongo.ErrNoDocuments {
+			logger.Error().Err(err).Msg("Player record lookup failed")
 		}
+		return PlayerRecord{Username: "invalild"}, err
 	}
 	return result, nil
 }
@@ -305,10 +312,9 @@ func (db *DB) saveKillEvent(tile *Tile, initiator Character, defeated *Player) e
 	}
 	_, err := eventCollection.InsertOne(context.TODO(), event)
 	if err != nil {
-		log.Fatal("Event Insert Failed")
+		logger.Error().Err(err).Msg("Kill event insert failed")
 	}
-
-	return nil
+	return err
 }
 
 func (db *DB) saveScoreEvent(tile *Tile, initiator *Player, message string) error {
@@ -326,10 +332,9 @@ func (db *DB) saveScoreEvent(tile *Tile, initiator *Player, message string) erro
 	}
 	_, err := eventCollection.InsertOne(context.TODO(), event)
 	if err != nil {
-		log.Fatal("Event Insert Failed")
+		logger.Error().Err(err).Msg("Score event insert failed")
 	}
-
-	return nil
+	return err
 }
 
 //////////////////////////////////////////////////////////////////////
