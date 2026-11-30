@@ -238,7 +238,7 @@
               "prototypeId": "bw-camp-floor"
             },
             {
-              "prototypeId": "bw-camp-board"
+              "prototypeId": "bw-camp-floor"
             },
             {
               "prototypeId": "bw-camp-floor"
@@ -1021,13 +1021,13 @@
               "prototypeId": "bw-footprint"
             },
             {
-              "prototypeId": "bw-camp-floor"
+              "prototypeId": "bw-footprint"
             },
             {
-              "prototypeId": "bw-camp-floor"
+              "prototypeId": "bw-footprint"
             },
             {
-              "prototypeId": "bw-camp-crate"
+              "prototypeId": "bw-footprint"
             },
             {
               "prototypeId": "bw-camp-wall"
@@ -1071,13 +1071,13 @@
               "prototypeId": "bw-footprint"
             },
             {
-              "prototypeId": "bw-camp-floor"
+              "prototypeId": "bw-footprint"
             },
             {
-              "prototypeId": "bw-camp-floor"
+              "prototypeId": "bw-camp-shop"
             },
             {
-              "prototypeId": "bw-camp-floor"
+              "prototypeId": "bw-footprint"
             },
             {
               "prototypeId": "bw-camp-wall"
@@ -1477,7 +1477,7 @@
               "prototypeId": "bw-camp-floor"
             },
             {
-              "prototypeId": "bw-camp-floor"
+              "prototypeId": "bw-camp-crate"
             },
             {
               "prototypeId": "bw-camp-wall"

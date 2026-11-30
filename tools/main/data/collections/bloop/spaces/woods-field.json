@@ -361,7 +361,31 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-birch"
+              "prototypeId": "bw-pine"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-oak"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-oak"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-oak"
             },
             {
               "prototypeId": "bw-wall"
@@ -371,30 +395,6 @@
             },
             {
               "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
             },
             {
               "prototypeId": "bw-wall"
@@ -576,7 +576,7 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-oak"
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -746,7 +746,10 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-oak"
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-pine"
             },
             {
               "prototypeId": "bw-wall"
@@ -758,10 +761,7 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-birch"
-            },
-            {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-oak"
             },
             {
               "prototypeId": "bw-wall"
@@ -779,10 +779,10 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-pine"
             },
             {
-              "prototypeId": "bw-birch"
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -1134,13 +1134,13 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
               "prototypeId": "bw-oak"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-pine"
             },
             {
               "prototypeId": "bw-floor"
@@ -1325,9 +1325,6 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-birch"
-            },
-            {
               "prototypeId": "bw-wall"
             },
             {
@@ -1340,6 +1337,18 @@
               "prototypeId": "bw-wall"
             },
             {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
               "prototypeId": "bw-floor"
             },
             {
@@ -1352,16 +1361,7 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-mast"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
+              "prototypeId": "bw-trident-door"
             },
             {
               "prototypeId": "bw-floor"
@@ -1516,13 +1516,7 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-pine"
             },
             {
               "prototypeId": "bw-wall"
@@ -1534,7 +1528,10 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-floor"
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-floor"
@@ -1558,7 +1555,10 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-oak"
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
             },
             {
               "prototypeId": "bw-wall"
@@ -1623,18 +1623,6 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-birch"
-            },
-            {
               "prototypeId": "bw-wall"
             },
             {
@@ -1648,6 +1636,9 @@
             },
             {
               "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-pine"
             },
             {
               "prototypeId": "bw-wall"
@@ -1665,64 +1656,70 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-oak"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
               "prototypeId": "bw-pine"
             },
             {
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-floor"
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-floor"
@@ -1752,6 +1749,9 @@
               "prototypeId": "bw-floor"
             },
             {
+              "prototypeId": "bw-floor"
+            },
+            {
               "prototypeId": "bw-wall"
             },
             {
@@ -1776,6 +1776,45 @@
             },
             {
               "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-birch"
             },
             {
               "prototypeId": "bw-wall"
@@ -1865,7 +1904,7 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-oak"
             },
             {
               "prototypeId": "bw-wall"
@@ -1874,46 +1913,7 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-oak"
             },
             {
               "prototypeId": "bw-floor"
@@ -1943,7 +1943,7 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-pine"
+              "prototypeId": "bw-oak"
             },
             {
               "prototypeId": "bw-wall"
@@ -2002,30 +2002,6 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
               "prototypeId": "bw-oak"
             },
             {
@@ -2038,19 +2014,13 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-pine"
+              "prototypeId": "bw-birch"
             },
             {
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-birch"
             },
             {
               "prototypeId": "bw-wall"
@@ -2059,7 +2029,7 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-birch"
             },
             {
               "prototypeId": "bw-wall"
@@ -2068,174 +2038,7 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-oak"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            }
-          ],
-          [
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-birch"
             },
             {
               "prototypeId": "bw-wall"
@@ -2298,6 +2101,12 @@
               "prototypeId": "bw-wall"
             },
             {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
               "prototypeId": "bw-floor"
             },
             {
@@ -2313,25 +2122,22 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-pine"
             },
             {
               "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-pine"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -2396,7 +2202,13 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-pine"
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -2423,118 +2235,11 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-birch"
             },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-oak"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            }
-          ],
-          [
             {
               "prototypeId": "bw-wall"
             },
@@ -2608,115 +2313,22 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-floor"
+              "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-floor"
+              "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-floor"
+              "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-pine"
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-birch"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -2781,123 +2393,6 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-oak"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-oak"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-oak"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
               "prototypeId": "bw-birch"
             },
             {
@@ -2907,6 +2402,57 @@
               "prototypeId": "bw-wall"
             },
             {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-pine"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
               "prototypeId": "bw-wall"
             },
             {
@@ -2917,6 +2463,72 @@
             },
             {
               "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-pine"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-pine"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-oak"
             },
             {
               "prototypeId": "bw-wall"
@@ -2969,7 +2581,13 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-pine"
+              "prototypeId": "bw-oak"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -2990,7 +2608,55 @@
               "prototypeId": "bw-floor"
             },
             {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
               "prototypeId": "bw-pine"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-pine"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-oak"
+            },
+            {
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -3008,6 +2674,15 @@
               "prototypeId": "bw-wall"
             },
             {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
               "prototypeId": "bw-floor"
             },
             {
@@ -3018,33 +2693,6 @@
             },
             {
               "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-birch"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-oak"
-            },
-            {
-              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -3054,236 +2702,6 @@
             },
             {
               "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            }
-          ],
-          [
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-birch"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-birch"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-oak"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-oak"
             },
             {
               "prototypeId": "bw-wall"
@@ -3360,69 +2778,12 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-birch"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
               "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-pine"
             },
             {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
               "prototypeId": "bw-floor"
             },
             {
@@ -3439,57 +2800,6 @@
             },
             {
               "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
             },
             {
               "prototypeId": "bw-wall"
@@ -3499,6 +2809,114 @@
             },
             {
               "prototypeId": "bw-oak"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-pine"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-oak"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-oak"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -3542,19 +2960,52 @@
               "prototypeId": "bw-wall"
             },
             {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-birch"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
               "prototypeId": "bw-pine"
             },
             {
               "prototypeId": "bw-wall"
             },
             {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-birch"
+            },
+            {
               "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-floor"
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-floor"
@@ -3564,6 +3015,30 @@
             },
             {
               "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-pine"
+            },
+            {
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-oak"
@@ -3575,30 +3050,24 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
               "prototypeId": "bw-pine"
             },
             {
               "prototypeId": "bw-wall"
             },
             {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
               "prototypeId": "bw-floor"
             },
             {
@@ -3615,57 +3084,6 @@
             },
             {
               "prototypeId": "bw-birch"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-birch"
-            },
-            {
-              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -3748,48 +3166,6 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-oak"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
               "prototypeId": "bw-wall"
             },
             {
@@ -3811,58 +3187,7 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
               "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-oak"
             },
             {
               "prototypeId": "bw-wall"
@@ -3874,10 +3199,103 @@
               "prototypeId": "bw-wall"
             },
             {
+              "prototypeId": "bw-pine"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
               "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-oak"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -3936,7 +3354,10 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-oak"
+              "prototypeId": "bw-pine"
+            },
+            {
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-floor"
@@ -3949,9 +3370,546 @@
             },
             {
               "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-pine"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-pine"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-birch"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-oak"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-oak"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-birch"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-birch"
+            },
+            {
+              "prototypeId": "bw-wall"
+            }
+          ],
+          [
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-pine"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-pine"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-oak"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-birch"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-oak"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            }
+          ],
+          [
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-oak"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-pine"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-birch"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-pine"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-pine"
+            },
+            {
+              "prototypeId": "bw-wall"
+            }
+          ],
+          [
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -3981,6 +3939,21 @@
               "prototypeId": "bw-pine"
             },
             {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
               "prototypeId": "bw-wall"
             },
             {
@@ -3990,19 +3963,46 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
+              "prototypeId": "bw-oak"
             },
             {
               "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-pine"
             },
             {
               "prototypeId": "bw-floor"
@@ -4062,25 +4062,25 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
               "prototypeId": "bw-pine"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -4124,7 +4124,7 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-oak"
             },
             {
               "prototypeId": "bw-wall"
@@ -4145,7 +4145,7 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-pine"
             },
             {
               "prototypeId": "bw-wall"
@@ -4172,13 +4172,13 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-oak"
             },
             {
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-oak"
             },
             {
               "prototypeId": "bw-wall"
@@ -4250,7 +4250,7 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-birch"
             },
             {
               "prototypeId": "bw-wall"
@@ -4262,7 +4262,7 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-birch"
             },
             {
               "prototypeId": "bw-floor"
@@ -4274,7 +4274,7 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-pine"
             },
             {
               "prototypeId": "bw-wall"
@@ -4336,6 +4336,15 @@
               "prototypeId": "bw-floor"
             },
             {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
               "prototypeId": "bw-birch"
             },
             {
@@ -4364,15 +4373,6 @@
             },
             {
               "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
             },
             {
               "prototypeId": "bw-wall"
@@ -4444,7 +4444,7 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-pine"
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -4468,7 +4468,7 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-birch"
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -4518,25 +4518,22 @@
               "prototypeId": "bw-wall"
             },
             {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
               "prototypeId": "bw-pine"
             },
             {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
               "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-birch"
             },
             {
               "prototypeId": "bw-wall"
@@ -4564,6 +4561,9 @@
             },
             {
               "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-pine"
             },
             {
               "prototypeId": "bw-wall"
@@ -4712,7 +4712,7 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-pine"
             },
             {
               "prototypeId": "bw-floor"
@@ -4730,7 +4730,13 @@
               "prototypeId": "bw-wall"
             },
             {
+              "prototypeId": "bw-pine"
+            },
+            {
               "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-birch"
             },
             {
               "prototypeId": "bw-wall"
@@ -4763,13 +4769,7 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-birch"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-pine"
             },
             {
               "prototypeId": "bw-floor"
@@ -4817,10 +4817,10 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-pine"
             },
             {
-              "prototypeId": "bw-birch"
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-floor"
@@ -4927,9 +4927,6 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-oak"
-            },
-            {
               "prototypeId": "bw-wall"
             },
             {
@@ -4958,57 +4955,6 @@
             },
             {
               "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-pine"
             },
             {
               "prototypeId": "bw-wall"
@@ -5050,59 +4996,6 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-birch"
-            },
-            {
-              "prototypeId": "bw-wall"
-            }
-          ],
-          [
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-oak"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-birch"
-            },
-            {
               "prototypeId": "bw-floor"
             },
             {
@@ -5113,33 +5006,6 @@
             },
             {
               "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-oak"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -5154,31 +5020,10 @@
               "prototypeId": "bw-pine"
             },
             {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
               "prototypeId": "bw-floor"
             },
             {
               "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-floor"
@@ -5202,240 +5047,7 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
               "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-birch"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            }
-          ],
-          [
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-oak"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-birch"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-oak"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-oak"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-birch"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-pine"
@@ -5476,57 +5088,6 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-birch"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-oak"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-oak"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
               "prototypeId": "bw-wall"
             },
             {
@@ -5534,12 +5095,6 @@
             },
             {
               "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-oak"
             },
             {
               "prototypeId": "bw-wall"
@@ -5572,28 +5127,7 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-pine"
             },
             {
               "prototypeId": "bw-wall"
@@ -5624,6 +5158,84 @@
             },
             {
               "prototypeId": "bw-pine"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-pine"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-oak"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-pine"
+            },
+            {
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -5685,12 +5297,6 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
               "prototypeId": "bw-floor"
             },
             {
@@ -5703,7 +5309,7 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-floor"
             },
             {
               "prototypeId": "bw-wall"
@@ -5739,7 +5345,13 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-floor"
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-floor"
@@ -5752,6 +5364,251 @@
             },
             {
               "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-pine"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-birch"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-oak"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-oak"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-birch"
+            },
+            {
+              "prototypeId": "bw-wall"
+            }
+          ],
+          [
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-oak"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-birch"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-birch"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-oak"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-oak"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-pine"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-pine"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -5772,6 +5629,65 @@
               "prototypeId": "bw-wall"
             },
             {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            }
+          ],
+          [
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-pine"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
               "prototypeId": "bw-pine"
             },
             {
@@ -5787,7 +5703,94 @@
               "prototypeId": "bw-floor"
             },
             {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-birch"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
               "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-pine"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-pine"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-pine"
@@ -5803,9 +5806,6 @@
             },
             {
               "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -5858,49 +5858,10 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-oak"
-            },
-            {
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-birch"
-            },
-            {
               "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
             },
             {
               "prototypeId": "bw-oak"
@@ -5909,15 +5870,6 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
               "prototypeId": "bw-wall"
             },
             {
@@ -5927,146 +5879,6 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            }
-          ],
-          [
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
               "prototypeId": "bw-floor"
             },
             {
@@ -6091,52 +5903,10 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
+              "prototypeId": "bw-oak"
             },
             {
               "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-birch"
             },
             {
               "prototypeId": "bw-wall"
@@ -6160,128 +5930,6 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-birch"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-oak"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            }
-          ],
-          [
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-birch"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
               "prototypeId": "bw-floor"
             },
             {
@@ -6309,33 +5957,6 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
               "prototypeId": "bw-birch"
             },
             {
@@ -6348,19 +5969,10 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-oak"
+              "prototypeId": "bw-pine"
             },
             {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-floor"
             },
             {
               "prototypeId": "bw-floor"
@@ -6434,6 +6046,9 @@
               "prototypeId": "bw-wall"
             },
             {
+              "prototypeId": "bw-wall"
+            },
+            {
               "prototypeId": "bw-pine"
             },
             {
@@ -6447,6 +6062,21 @@
             },
             {
               "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
             },
             {
               "prototypeId": "bw-floor"
@@ -6476,28 +6106,19 @@
               "prototypeId": "bw-birch"
             },
             {
-              "prototypeId": "bw-floor"
+              "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-floor"
+              "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-floor"
+              "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-floor"
+              "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-pine"
+              "prototypeId": "bw-oak"
             },
             {
               "prototypeId": "bw-wall"
@@ -6515,10 +6136,49 @@
               "prototypeId": "bw-floor"
             },
             {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-birch"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
               "prototypeId": "bw-floor"
             },
             {
               "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-birch"
@@ -6537,248 +6197,6 @@
             },
             {
               "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            }
-          ],
-          [
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-birch"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-birch"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
             },
             {
               "prototypeId": "bw-wall"
@@ -6808,42 +6226,6 @@
             },
             {
               "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-birch"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
             },
             {
               "prototypeId": "bw-wall"
@@ -6903,6 +6285,102 @@
               "prototypeId": "bw-floor"
             },
             {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-pine"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-oak"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-birch"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-birch"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
               "prototypeId": "bw-pine"
             },
             {
@@ -6934,6 +6412,32 @@
             },
             {
               "prototypeId": "bw-wall"
+            }
+          ],
+          [
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-oak"
+            },
+            {
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -6957,10 +6461,64 @@
               "prototypeId": "bw-floor"
             },
             {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
               "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
             },
             {
               "prototypeId": "bw-birch"
@@ -6978,13 +6536,67 @@
               "prototypeId": "bw-wall"
             },
             {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
               "prototypeId": "bw-birch"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-pine"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-pine"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -7019,10 +6631,19 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-pine"
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-oak"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
             },
             {
               "prototypeId": "bw-floor"
@@ -7046,10 +6667,55 @@
               "prototypeId": "bw-wall"
             },
             {
+              "prototypeId": "bw-pine"
+            },
+            {
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-oak"
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -7067,28 +6733,46 @@
               "prototypeId": "bw-wall"
             },
             {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
               "prototypeId": "bw-birch"
             },
             {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -7103,7 +6787,30 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-oak"
+              "prototypeId": "bw-birch"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            }
+          ],
+          [
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-pine"
             },
             {
               "prototypeId": "bw-wall"
@@ -7118,6 +6825,108 @@
               "prototypeId": "bw-wall"
             },
             {
+              "prototypeId": "bw-pine"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-oak"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
               "prototypeId": "bw-wall"
             },
             {
@@ -7136,12 +6945,6 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-oak"
-            },
-            {
               "prototypeId": "bw-floor"
             },
             {
@@ -7154,19 +6957,22 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-birch"
             },
             {
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-floor"
+              "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-floor"
+              "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-floor"
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -7195,7 +7001,46 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-pine"
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -7213,6 +7058,21 @@
               "prototypeId": "bw-wall"
             },
             {
+              "prototypeId": "bw-pine"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
               "prototypeId": "bw-floor"
             },
             {
@@ -7238,6 +7098,18 @@
             },
             {
               "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-oak"
             },
             {
               "prototypeId": "bw-wall"
@@ -7267,6 +7139,137 @@
               "prototypeId": "bw-wall"
             },
             {
+              "prototypeId": "bw-birch"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-pine"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-pine"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-oak"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            }
+          ],
+          [
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-oak"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-birch"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-pine"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-oak"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-oak"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-pine"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
               "prototypeId": "bw-pine"
             },
             {
@@ -7276,7 +7279,7 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-birch"
+              "prototypeId": "bw-pine"
             },
             {
               "prototypeId": "bw-wall"
@@ -7285,13 +7288,10 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-oak"
             },
             {
               "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-birch"
             },
             {
               "prototypeId": "bw-wall"
@@ -7375,7 +7375,7 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-birch"
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -7422,66 +7422,6 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
               "prototypeId": "bw-wall"
             },
             {
@@ -7521,10 +7461,70 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-pine"
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-birch"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-oak"
             },
             {
               "prototypeId": "bw-wall"
@@ -7560,16 +7560,16 @@
               "prototypeId": "bw-floor"
             },
             {
+              "prototypeId": "bw-birch"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
               "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -7619,7 +7619,7 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-birch"
             },
             {
               "prototypeId": "bw-wall"
@@ -7643,7 +7643,19 @@
               "prototypeId": "bw-wall"
             },
             {
+              "prototypeId": "bw-birch"
+            },
+            {
               "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-pine"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-birch"
             },
             {
               "prototypeId": "bw-wall"
@@ -7661,19 +7673,7 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-birch"
             },
             {
               "prototypeId": "bw-wall"
@@ -7763,7 +7763,7 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-pine"
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -7804,9 +7804,6 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-pine"
-            },
-            {
               "prototypeId": "bw-wall"
             },
             {
@@ -7819,7 +7816,10 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-birch"
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-pine"
             },
             {
               "prototypeId": "bw-wall"
@@ -7954,7 +7954,7 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-pine"
             },
             {
               "prototypeId": "bw-wall"
@@ -7992,7 +7992,7 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-birch"
+              "prototypeId": "bw-pine"
             },
             {
               "prototypeId": "bw-wall"
@@ -8007,7 +8007,7 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-pine"
             },
             {
               "prototypeId": "bw-wall"
@@ -8151,7 +8151,7 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-oak"
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -8177,127 +8177,127 @@
               "prototypeId": "bw-floor"
             },
             {
+              "prototypeId": "bw-pine"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-oak"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
               "prototypeId": "bw-birch"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-floor"
@@ -8339,13 +8339,13 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-oak"
+              "prototypeId": "bw-pine"
             },
             {
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-pine"
             },
             {
               "prototypeId": "bw-wall"
@@ -8359,28 +8359,13 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-pine"
-            },
-            {
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-birch"
             },
             {
               "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
             },
             {
               "prototypeId": "bw-wall"
@@ -8491,46 +8476,7 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-oak"
-            },
-            {
               "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
             },
             {
               "prototypeId": "bw-wall"
@@ -8546,6 +8492,60 @@
             },
             {
               "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-pine"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-birch"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
             }
           ],
           [
@@ -8559,114 +8559,6 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-pine"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
               "prototypeId": "bw-wall"
             },
             {
@@ -8680,6 +8572,114 @@
             },
             {
               "prototypeId": "bw-pine"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -8712,16 +8712,13 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-pine"
+              "prototypeId": "bw-birch"
             },
             {
               "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-oak"
@@ -8730,10 +8727,13 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-pine"
             },
             {
               "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-birch"
             },
             {
               "prototypeId": "bw-wall"
@@ -10303,8 +10303,7 @@
               "Status": 1
             },
             {
-              "Status": 1,
-              "BottomRight": true
+              "Status": 1
             },
             {
               "Status": 0
@@ -10499,8 +10498,8 @@
               "Status": 1
             },
             {
-              "Status": 0,
-              "TopLeft": true
+              "Status": 1,
+              "BottomRight": true
             },
             {
               "Status": 0
@@ -10696,7 +10695,8 @@
               "BottomRight": true
             },
             {
-              "Status": 0
+              "Status": 0,
+              "TopLeft": true
             },
             {
               "Status": 0
@@ -18137,7 +18137,11 @@
           "destY": 12,
           "destX": 8,
           "confirmation": false,
-          "rejectInteractable": true
+          "rejectInteractable": true,
+          "allowedTeams": [
+            "fuchsia"
+          ],
+          "deniedMessage": "Relay camp \u00b7 Fuchsia crew only."
         },
         {
           "sourceY": 21,
@@ -18145,6 +18149,15 @@
           "destStage": "labor-woods:0-1",
           "destY": 12,
           "destX": 8,
+          "confirmation": false,
+          "rejectInteractable": true
+        },
+        {
+          "sourceY": 6,
+          "sourceX": 61,
+          "destStage": "woods-trident:0-0",
+          "destY": 24,
+          "destX": 2,
           "confirmation": false,
           "rejectInteractable": true
         }

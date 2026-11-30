@@ -22,6 +22,7 @@ type NPCDefinition struct {
 	Lifetime   int       `json:"lifetimeSeconds"`
 	Program    []NPCStep `json:"program"`
 	Ambient    bool      `json:"ambient,omitempty"` // decorative: walks and waits only, allowed in safe stages
+	Hazard     bool      `json:"hazard,omitempty"`  // environmental hazard: cannot be harmed, collects nothing, single-tile hazard damage
 }
 
 type NPCStep struct {
@@ -93,7 +94,7 @@ func validateWorldRules(manifest WorldManifest, areas map[string]Area) error {
 		}
 		for _, step := range npc.Program {
 			switch step.Action {
-			case "wait", "north", "south", "east", "west", "wander", "chase", "attack":
+			case "wait", "north", "south", "east", "west", "wander", "chase", "attack", "despawn":
 			default:
 				return fmt.Errorf("NPC %q: unknown action %q", npc.ID, step.Action)
 			}
@@ -103,11 +104,14 @@ func validateWorldRules(manifest WorldManifest, areas map[string]Area) error {
 			if step.Ticks < 1 || step.Ticks > 100 || step.Radius < 0 || step.Radius > 8 || step.Damage < 0 || step.Damage > 1000 {
 				return fmt.Errorf("NPC %q: invalid step limits", npc.ID)
 			}
-			if step.Action == "attack" && (step.Radius < 1 || step.Damage < 1) {
-				return fmt.Errorf("NPC %q: attack requires radius and damage", npc.ID)
+			if step.Action == "attack" && (step.Radius < 0 || step.Damage < 1) {
+				return fmt.Errorf("NPC %q: attack requires non-negative radius and damage", npc.ID)
 			}
 			if npc.Ambient && (step.Action == "attack" || step.Action == "chase" || npc.Money != 0) {
 				return fmt.Errorf("NPC %q: ambient NPCs only walk and wait and carry no money", npc.ID)
+			}
+			if npc.Hazard && (npc.Ambient || npc.Money != 0) {
+				return fmt.Errorf("NPC %q: hazard NPCs cannot be ambient or carry money", npc.ID)
 			}
 		}
 	}
@@ -535,6 +539,12 @@ func spawnProgrammedNPC(world *World, tile *Tile, definition NPCDefinition) *Non
 	npc, ctx := createNewNPC(world, definition.Team)
 	npc.icon, npc.iconLow = definition.Appearance, definition.Appearance
 	npc.ambient = definition.Ambient
+	npc.hazard = definition.Hazard
+	for _, step := range definition.Program {
+		if step.Damage > npc.hazardDamage {
+			npc.hazardDamage = step.Damage
+		}
+	}
 	npc.health.Store(int64(definition.Health))
 	npc.money.Store(int64(definition.Money))
 	addNPCAndNotifyOthers(npc, tile)
@@ -563,7 +573,9 @@ func runNPCProgram(ctx context.Context, npc *NonPlayer, definition NPCDefinition
 				return
 			}
 			step := definition.Program[index]
-			runNPCStep(npc, definition.Health, step)
+			if runNPCStep(npc, definition.Health, step) {
+				return
+			}
 			ticks++
 			if ticks >= step.Ticks {
 				ticks = 0
@@ -573,19 +585,21 @@ func runNPCProgram(ctx context.Context, npc *NonPlayer, definition NPCDefinition
 	}
 }
 
-func runNPCStep(npc *NonPlayer, initialHealth int, step NPCStep) {
+func runNPCStep(npc *NonPlayer, initialHealth int, step NPCStep) bool {
 	if step.Condition == "hurt" && npc.health.Load()*2 >= int64(initialHealth) {
-		return
+		return false
 	}
 	origin := npc.getTileSync()
 	if origin == nil {
-		return
+		return false
 	}
 	target := nearestNPCPlayer(npc, origin, max(1, step.Radius))
 	if step.Condition == "player-nearby" && target == nil {
-		return
+		return false
 	}
 	switch step.Action {
+	case "despawn":
+		return true
 	case "north":
 		moveNorth(npc)
 	case "south":
@@ -596,9 +610,14 @@ func runNPCStep(npc *NonPlayer, initialHealth int, step NPCStep) {
 		moveWest(npc)
 	case "wander":
 		moveRandomly(npc)
+		if npc.hazard && step.Damage > 0 {
+			if dest := npc.getTileSync(); dest != nil {
+				hazardDamageRegion([]*Tile{dest}, npc, step.Damage)
+			}
+		}
 	case "chase":
 		if target == nil {
-			return
+			return false
 		}
 		if target.y < origin.y {
 			moveNorth(npc)
@@ -611,8 +630,13 @@ func runNPCStep(npc *NonPlayer, initialHealth int, step NPCStep) {
 		}
 	case "attack":
 		tiles := getOrderedRegion(origin.stage, origin.y-step.Radius, origin.x-step.Radius, 2*step.Radius+1, 2*step.Radius+1)
-		damageAndIndicate(tiles, npc, step.Damage)
+		if npc.hazard {
+			hazardDamageRegion(tiles, npc, step.Damage)
+		} else {
+			damageAndIndicate(tiles, npc, step.Damage)
+		}
 	}
+	return false
 }
 
 func nearestNPCPlayer(npc *NonPlayer, origin *Tile, radius int) *Tile {

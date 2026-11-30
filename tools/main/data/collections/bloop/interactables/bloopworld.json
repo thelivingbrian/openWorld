@@ -3,10 +3,65 @@
     "id": "bw-ore-cart",
     "name": "ore-cart",
     "setName": "bloopworld",
-    "cssClass": "labor-ore r0 labor-rail-b thick",
+    "state": "empty",
+    "defaultState": "empty",
+    "states": {
+      "empty": {
+        "cssClass": "labor-plate r0 labor-rail-b thick",
+        "pushable": true,
+        "walkable": false,
+        "fragile": false,
+        "reactionRules": [
+          {
+            "reactsWith": "interactableHasName",
+            "reactsWithArgs": [
+              "fragile-block"
+            ],
+            "reaction": "loadOreCart"
+          }
+        ]
+      },
+      "loaded": {
+        "cssClass": "labor-seam r0 labor-rail-b thick",
+        "pushable": true,
+        "walkable": false,
+        "fragile": true
+      }
+    },
+    "cssClass": "labor-plate r0 labor-rail-b thick",
     "pushable": true,
     "walkable": false,
     "fragile": false,
+    "reactions": ""
+  },
+  {
+    "id": "bw-fragile-block",
+    "name": "fragile-block",
+    "setName": "bloopworld",
+    "cssClass": "labor-seam r1 labor-amber-b thick",
+    "pushable": true,
+    "walkable": false,
+    "fragile": true,
+    "reactions": ""
+  },
+  {
+    "id": "bw-cavern-rubble",
+    "name": "cavern-rubble",
+    "setName": "bloopworld",
+    "cssClass": "rubble-rock r0 labor-rail-b thick",
+    "pushable": false,
+    "walkable": false,
+    "fragile": true,
+    "reactions": ""
+  },
+  {
+    "id": "bw-cavern-boulder",
+    "name": "cavern-boulder",
+    "setName": "bloopworld",
+    "cssClass": "labor-rock r1 labor-rail-b med",
+    "pushable": true,
+    "walkable": false,
+    "fragile": true,
     "reactions": ""
   },
   {

@@ -540,9 +540,6 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-wall"
-            },
-            {
               "prototypeId": "bw-floor"
             },
             {
@@ -552,7 +549,10 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
             },
             {
               "prototypeId": "bw-wall"
@@ -1128,8 +1128,7 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-rail",
-              "interactableId": "bw-ore-cart"
+              "prototypeId": "bw-floor"
             },
             {
               "prototypeId": "bw-floor"
@@ -1317,16 +1316,22 @@
               "prototypeId": "bw-wall"
             },
             {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
               "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-rail"
-            },
-            {
-              "prototypeId": "bw-floor"
             },
             {
               "prototypeId": "bw-wall"
@@ -1363,12 +1368,6 @@
             },
             {
               "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
             }
           ],
           [
@@ -1517,201 +1516,7 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-rail"
-            },
-            {
               "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            }
-          ],
-          [
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-rail"
             },
             {
               "prototypeId": "bw-floor"
@@ -1905,7 +1710,7 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-rail"
+              "prototypeId": "bw-floor"
             },
             {
               "prototypeId": "bw-floor"
@@ -2099,7 +1904,201 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-rail"
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            }
+          ],
+          [
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
             },
             {
               "prototypeId": "bw-floor"
@@ -2293,7 +2292,7 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-rail"
+              "prototypeId": "bw-floor"
             },
             {
               "prototypeId": "bw-floor"
@@ -2487,7 +2486,7 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-rail"
+              "prototypeId": "bw-floor"
             },
             {
               "prototypeId": "bw-floor"
@@ -2681,7 +2680,7 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-rail"
+              "prototypeId": "bw-floor"
             },
             {
               "prototypeId": "bw-floor"
@@ -2875,16 +2874,16 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-hoist-plate"
-            },
-            {
               "prototypeId": "bw-floor"
             },
             {
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-hoist"
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
             },
             {
               "prototypeId": "bw-floor"
@@ -3493,7 +3492,7 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-floor"
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -3675,7 +3674,7 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-floor"
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-floor"
@@ -3687,10 +3686,10 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-floor"
+              "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-floor"
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -3749,7 +3748,7 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-rock"
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-floor"
@@ -4081,7 +4080,7 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-floor"
+              "prototypeId": "bw-cavern-door"
             },
             {
               "prototypeId": "bw-wall"
@@ -4155,13 +4154,13 @@
               "prototypeId": "bw-floor"
             },
             {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
               "prototypeId": "bw-crate"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -4185,13 +4184,13 @@
               "prototypeId": "bw-wall"
             },
             {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
               "prototypeId": "bw-rock"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -4394,7 +4393,7 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-crate"
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -4457,16 +4456,16 @@
               "prototypeId": "bw-floor"
             },
             {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-crate"
+            },
+            {
               "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
             },
             {
               "prototypeId": "bw-wall"
@@ -4594,7 +4593,7 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-crate"
             },
             {
               "prototypeId": "bw-wall"
@@ -4657,782 +4656,6 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            }
-          ],
-          [
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            }
-          ],
-          [
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            }
-          ],
-          [
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            }
-          ],
-          [
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
               "prototypeId": "bw-wall"
             },
             {
@@ -5570,6 +4793,388 @@
               "prototypeId": "bw-wall"
             },
             {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            }
+          ],
+          [
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            }
+          ],
+          [
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
               "prototypeId": "bw-wall"
             },
             {
@@ -5606,10 +5211,210 @@
               "prototypeId": "bw-floor"
             },
             {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-rock"
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            }
+          ],
+          [
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
             },
             {
               "prototypeId": "bw-wall"
@@ -5722,7 +5527,201 @@
               "prototypeId": "bw-wall"
             },
             {
+              "prototypeId": "bw-floor"
+            },
+            {
               "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-crate"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            }
+          ],
+          [
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-rock"
             },
             {
               "prototypeId": "bw-wall"
@@ -7340,7 +7339,7 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-crate"
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -7507,7 +7506,7 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-crate"
             },
             {
               "prototypeId": "bw-wall"
@@ -7519,7 +7518,7 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-rock"
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -8303,15 +8302,18 @@
               "Status": 0
             },
             {
-              "Status": 0
-            },
-            {
               "Status": 0,
               "BottomRight": true
             },
             {
               "Status": 1,
               "TopLeft": true
+            },
+            {
+              "Status": 1
+            },
+            {
+              "Status": 1
             },
             {
               "Status": 1
@@ -8359,9 +8361,6 @@
             },
             {
               "Status": 0
-            },
-            {
-              "Status": 0
             }
           ],
           [
@@ -9087,27 +9086,29 @@
               "Status": 0
             },
             {
-              "Status": 0
-            },
-            {
               "Status": 0,
               "TopRight": true
             },
             {
-              "Status": 1
+              "Status": 1,
+              "BottomLeft": true
             },
             {
               "Status": 1
             },
             {
               "Status": 1
+            },
+            {
+              "Status": 1
+            },
+            {
+              "Status": 1,
+              "BottomRight": true
             },
             {
               "Status": 0,
               "TopLeft": true
-            },
-            {
-              "Status": 0
             },
             {
               "Status": 0
@@ -9286,7 +9287,8 @@
               "Status": 0
             },
             {
-              "Status": 0
+              "Status": 0,
+              "TopRight": true
             },
             {
               "Status": 1
@@ -9298,7 +9300,8 @@
               "Status": 1
             },
             {
-              "Status": 0
+              "Status": 0,
+              "TopLeft": true
             },
             {
               "Status": 0
@@ -11315,17 +11318,13 @@
               "Status": 0
             },
             {
-              "Status": 0,
-              "BottomRight": true
+              "Status": 0
             },
             {
-              "Status": 1,
-              "TopLeft": true,
-              "TopRight": true
+              "Status": 0
             },
             {
-              "Status": 0,
-              "BottomLeft": true
+              "Status": 0
             },
             {
               "Status": 0
@@ -11511,21 +11510,15 @@
             },
             {
               "Status": 0,
-              "BottomLeft": true,
+              "BottomLeft": true
+            },
+            {
+              "Status": 0,
               "BottomRight": true
             },
             {
               "Status": 1,
               "TopLeft": true
-            },
-            {
-              "Status": 1
-            },
-            {
-              "Status": 1
-            },
-            {
-              "Status": 1
             },
             {
               "Status": 1
@@ -11537,6 +11530,12 @@
             {
               "Status": 0,
               "BottomLeft": true
+            },
+            {
+              "Status": 0
+            },
+            {
+              "Status": 0
             },
             {
               "Status": 0
@@ -12325,17 +12324,7 @@
               "Status": 1
             },
             {
-              "Status": 1,
-              "BottomRight": true
-            },
-            {
-              "Status": 0,
-              "TopLeft": true,
-              "TopRight": true
-            },
-            {
-              "Status": 1,
-              "BottomLeft": true
+              "Status": 1
             },
             {
               "Status": 1
@@ -12347,6 +12336,12 @@
             {
               "Status": 0,
               "TopLeft": true
+            },
+            {
+              "Status": 0
+            },
+            {
+              "Status": 0
             },
             {
               "Status": 0
@@ -12537,17 +12532,13 @@
               "Status": 0
             },
             {
-              "Status": 0,
-              "TopRight": true
+              "Status": 0
             },
             {
-              "Status": 1,
-              "BottomLeft": true,
-              "BottomRight": true
+              "Status": 0
             },
             {
-              "Status": 0,
-              "TopLeft": true
+              "Status": 0
             },
             {
               "Status": 0
@@ -15732,7 +15723,11 @@
           "destY": 12,
           "destX": 8,
           "confirmation": false,
-          "rejectInteractable": true
+          "rejectInteractable": true,
+          "allowedTeams": [
+            "sky-blue"
+          ],
+          "deniedMessage": "Colony shelter \u00b7 Sky Blue crew only."
         },
         {
           "sourceY": 22,
@@ -15740,6 +15735,15 @@
           "destStage": "labor-mines:0-1",
           "destY": 12,
           "destX": 8,
+          "confirmation": false,
+          "rejectInteractable": true
+        },
+        {
+          "sourceY": 20,
+          "sourceX": 62,
+          "destStage": "mines-caverns:0-0",
+          "destY": 16,
+          "destX": 2,
           "confirmation": false,
           "rejectInteractable": true
         }

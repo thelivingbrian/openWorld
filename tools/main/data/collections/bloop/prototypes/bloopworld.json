@@ -599,7 +599,7 @@
     "ceiling2css": "",
     "mapColor": "labor-warm",
     "editorColor": "",
-    "displayText": "COLONY SHELTER \u00b7 Sort ore in the bay and sell it at the assay shop. The long drift outside leads to the drop-off and the deep seam."
+    "displayText": "COLONY SHELTER \u00b7 Sort ore in the bay and sell it at the assay shop. The long drift outside leads to the drop-off and the east caverns."
   },
   {
     "id": "bw-mine-exit",
@@ -627,7 +627,7 @@
     "ceiling2css": "",
     "mapColor": "labor-steel",
     "editorColor": "",
-    "displayText": "COLONY DROP-OFF \u00b7 Welcome to the mines. The deep seam is north of the plaza; the shelter is west, along the long drift."
+    "displayText": "COLONY DROP-OFF \u00b7 Welcome to the mines. The east caverns hold the seam crystal; the shelter west is for Sky Blue crew."
   },
   {
     "id": "bw-mine-drop-exit",
@@ -669,7 +669,7 @@
     "ceiling2css": "",
     "mapColor": "woods-brass",
     "editorColor": "",
-    "displayText": "RELAY CAMP \u00b7 Sort salvage on the shelf and sell it at the buyer. The trail outside winds to the relay hut and the dead mast."
+    "displayText": "RELAY CAMP \u00b7 Sort salvage on the shelf and sell it at the buyer. The trail outside winds to the relay hut and the deep thicket."
   },
   {
     "id": "bw-camp-exit",
@@ -697,7 +697,7 @@
     "ceiling2css": "",
     "mapColor": "woods-cabin",
     "editorColor": "",
-    "displayText": "RELAY HUT \u00b7 Welcome to the woods. The dead relay mast is north-east; the camp is down the winding trail."
+    "displayText": "RELAY HUT \u00b7 Welcome to the woods. The deep thicket is north-east; the camp down the trail is for Fuchsia crew."
   },
   {
     "id": "bw-camp-drop-exit",
@@ -882,6 +882,20 @@
     "displayText": ""
   },
   {
+    "id": "bw-rail-ew",
+    "commonName": "Rail Ew",
+    "setName": "bloopworld",
+    "cssColor": "",
+    "walkable": true,
+    "layer1css": "labor-rail-b thin no-lr",
+    "layer2css": "",
+    "ceiling1css": "",
+    "ceiling2css": "",
+    "mapColor": "",
+    "editorColor": "",
+    "displayText": ""
+  },
+  {
     "id": "bw-hoist-plate",
     "commonName": "Hoist Plate",
     "setName": "bloopworld",
@@ -893,7 +907,7 @@
     "ceiling2css": "",
     "mapColor": "",
     "editorColor": "",
-    "displayText": "HOIST PLATE \u00b7 Push the ore cart onto this plate, then work the hoist."
+    "displayText": "HOIST PLATE \u00b7 Push the loaded ore cart onto this plate, then work the hoist."
   },
   {
     "id": "bw-hoist",
@@ -921,7 +935,7 @@
     "ceiling2css": "",
     "mapColor": "",
     "editorColor": "",
-    "displayText": "DROP-OFF \u00b7 Inside: cheap service to Central Station."
+    "displayText": "DROP-OFF \u00b7 Inside: buyer counter and cheap service to Central Station."
   },
   {
     "id": "bw-shelter-door",
@@ -935,7 +949,49 @@
     "ceiling2css": "",
     "mapColor": "",
     "editorColor": "",
-    "displayText": "COLONY SHELTER \u00b7 Safe inside. Respawn office and assay shop."
+    "displayText": "COLONY SHELTER \u00b7 Sky Blue crew only."
+  },
+  {
+    "id": "bw-cavern-door",
+    "commonName": "Cavern Door",
+    "setName": "bloopworld",
+    "cssColor": "",
+    "walkable": true,
+    "layer1css": "labor-amber-b thick r0",
+    "layer2css": "",
+    "ceiling1css": "",
+    "ceiling2css": "",
+    "mapColor": "",
+    "editorColor": "",
+    "displayText": "EAST CAVERNS \u00b7 Cave gas drifts through the east seam. Bring powers to clear the track."
+  },
+  {
+    "id": "bw-cavern-exit",
+    "commonName": "Cavern Exit",
+    "setName": "bloopworld",
+    "cssColor": "",
+    "walkable": true,
+    "layer1css": "labor-amber-b thick r0",
+    "layer2css": "",
+    "ceiling1css": "",
+    "ceiling2css": "",
+    "mapColor": "",
+    "editorColor": "",
+    "displayText": "MINING COLONY \u00b7 Return west to the east drift."
+  },
+  {
+    "id": "bw-cavern-landing",
+    "commonName": "Cavern Landing",
+    "setName": "bloopworld",
+    "cssColor": "",
+    "walkable": true,
+    "layer1css": "",
+    "layer2css": "",
+    "ceiling1css": "",
+    "ceiling2css": "",
+    "mapColor": "",
+    "editorColor": "",
+    "displayText": "DEEP CAVERNS \u00b7 Load the fragile block into the mine cart, clear track obstructions, and roll it back onto the hoist plate."
   },
   {
     "id": "bw-drift-landing",
@@ -963,7 +1019,7 @@
     "ceiling2css": "",
     "mapColor": "",
     "editorColor": "",
-    "displayText": "DEEP SEAM \u00b7 Push the ore cart south along the rails onto the hoist plate. Rock crawlers nest here."
+    "displayText": "NORTH SEAM \u00b7 Rich ore and geodes. Rock crawlers nest here."
   },
   {
     "id": "bw-plaza-landing",
@@ -977,7 +1033,7 @@
     "ceiling2css": "",
     "mapColor": "",
     "editorColor": "",
-    "displayText": "THE PLAZA \u00b7 The drop-off is in the middle; the deep seam north; the geode gallery south."
+    "displayText": "THE PLAZA \u00b7 The drop-off is in the middle; the east caverns hold the seam crystal."
   },
   {
     "id": "bw-oak",
@@ -1061,7 +1117,7 @@
     "ceiling2css": "",
     "mapColor": "",
     "editorColor": "",
-    "displayText": "DEAD RELAY MAST \u00b7 Bring salvage to bring it back online."
+    "displayText": "LOST RELAY MAST \u00b7 Claim the relay tag and return\u2014on foot, or via the return pad."
   },
   {
     "id": "bw-camp-door",
@@ -1075,7 +1131,63 @@
     "ceiling2css": "",
     "mapColor": "",
     "editorColor": "",
-    "displayText": "RELAY CAMP \u00b7 Safe inside. Respawn office and salvage buyer."
+    "displayText": "RELAY CAMP \u00b7 Fuchsia crew only."
+  },
+  {
+    "id": "bw-trident-door",
+    "commonName": "Trident Door",
+    "setName": "bloopworld",
+    "cssColor": "",
+    "walkable": true,
+    "layer1css": "woods-brass-b thick r0",
+    "layer2css": "",
+    "ceiling1css": "",
+    "ceiling2css": "",
+    "mapColor": "",
+    "editorColor": "",
+    "displayText": "DEEP THICKET \u00b7 Three overgrown prongs ahead. Dangerous wild bloops patrol inside."
+  },
+  {
+    "id": "bw-trident-exit",
+    "commonName": "Trident Exit",
+    "setName": "bloopworld",
+    "cssColor": "",
+    "walkable": true,
+    "layer1css": "woods-brass-b thick r0",
+    "layer2css": "",
+    "ceiling1css": "",
+    "ceiling2css": "",
+    "mapColor": "",
+    "editorColor": "",
+    "displayText": "RELAY WOODS \u00b7 Return west to the clearing trail."
+  },
+  {
+    "id": "bw-trident-landing",
+    "commonName": "Trident Landing",
+    "setName": "bloopworld",
+    "cssColor": "",
+    "walkable": true,
+    "layer1css": "",
+    "layer2css": "",
+    "ceiling1css": "",
+    "ceiling2css": "",
+    "mapColor": "",
+    "editorColor": "",
+    "displayText": "DEEP THICKET \u00b7 Three paths branch ahead. One holds the relay relic; each has a return pad at the end."
+  },
+  {
+    "id": "bw-trident-return-pad",
+    "commonName": "Trident Return Pad",
+    "setName": "bloopworld",
+    "cssColor": "",
+    "walkable": true,
+    "layer1css": "transit-pad r1 woods-brass-b thick",
+    "layer2css": "",
+    "ceiling1css": "",
+    "ceiling2css": "",
+    "mapColor": "",
+    "editorColor": "",
+    "displayText": "RETURN PAD \u00b7 Instant warp back to the thicket entrance, or walk back."
   },
   {
     "id": "bw-trail-landing",
@@ -1103,7 +1215,7 @@
     "ceiling2css": "",
     "mapColor": "",
     "editorColor": "",
-    "displayText": "THE CLEARING \u00b7 Relay hut in the middle. Trails wind to the dead mast (north-east) and the wreck field (south)."
+    "displayText": "THE CLEARING \u00b7 Relay hut in the middle. Trails wind to the deep thicket (north-east) and the wreck field (south)."
   },
   {
     "id": "bw-kelp",
@@ -1453,7 +1565,7 @@
     "ceiling2css": "",
     "mapColor": "",
     "editorColor": "",
-    "displayText": "CENTRAL STATION \u00b7 Line booths (north) sell cheap service to the work regions. Continuity Transit sells standard service to the Homeworld Terminal."
+    "displayText": "CENTRAL STATION \u00b7 Line booths (north) sell cheap and standard service to the work regions. Continuity Transit serves the Homeworld Terminal."
   },
   {
     "id": "bw-t-glass",
@@ -1677,7 +1789,7 @@
     "ceiling2css": "",
     "mapColor": "",
     "editorColor": "",
-    "displayText": "CONTINUITY TRANSIT \u00b7 Standard service lounge. Please take a number and sign the service agreement. Your belongings have gone ahead."
+    "displayText": "CONTINUITY TRANSIT \u00b7 Standard service lounge. Your number was issued at check-in and your belongings have gone ahead. Please sign the agreement, then check in at the booth."
   },
   {
     "id": "bw-w-entry-2",

@@ -271,7 +271,7 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-coral"
             },
             {
               "prototypeId": "bw-wall"
@@ -468,7 +468,16 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-kelp"
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
             },
             {
               "prototypeId": "bw-floor"
@@ -505,985 +514,6 @@
             },
             {
               "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            }
-          ],
-          [
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-crown"
-            },
-            {
-              "prototypeId": "bw-crown"
-            },
-            {
-              "prototypeId": "bw-crown"
-            },
-            {
-              "prototypeId": "bw-crown"
-            },
-            {
-              "prototypeId": "bw-crown"
-            },
-            {
-              "prototypeId": "bw-crown"
-            },
-            {
-              "prototypeId": "bw-crown"
-            },
-            {
-              "prototypeId": "bw-crown"
-            },
-            {
-              "prototypeId": "bw-crown"
-            },
-            {
-              "prototypeId": "bw-crown"
-            },
-            {
-              "prototypeId": "bw-crown"
-            },
-            {
-              "prototypeId": "bw-crown"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            }
-          ],
-          [
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-crown"
-            },
-            {
-              "prototypeId": "bw-crown"
-            },
-            {
-              "prototypeId": "bw-crown"
-            },
-            {
-              "prototypeId": "bw-crown"
-            },
-            {
-              "prototypeId": "bw-crown"
-            },
-            {
-              "prototypeId": "bw-crown"
-            },
-            {
-              "prototypeId": "bw-crown"
-            },
-            {
-              "prototypeId": "bw-crown"
-            },
-            {
-              "prototypeId": "bw-crown"
-            },
-            {
-              "prototypeId": "bw-crown"
-            },
-            {
-              "prototypeId": "bw-crown"
-            },
-            {
-              "prototypeId": "bw-crown"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-kelp"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            }
-          ],
-          [
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-kelp"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            }
-          ],
-          [
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            }
-          ],
-          [
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-window"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-window"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-window"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-window"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-window"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-window"
-            },
-            {
-              "prototypeId": "bw-shell"
             },
             {
               "prototypeId": "bw-floor"
@@ -1644,40 +674,40 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-shell"
+              "prototypeId": "bw-crown"
             },
             {
-              "prototypeId": "bw-shell"
+              "prototypeId": "bw-crown"
             },
             {
-              "prototypeId": "bw-shell"
+              "prototypeId": "bw-crown"
             },
             {
-              "prototypeId": "bw-shell"
+              "prototypeId": "bw-crown"
             },
             {
-              "prototypeId": "bw-shell"
+              "prototypeId": "bw-crown"
             },
             {
-              "prototypeId": "bw-shell"
+              "prototypeId": "bw-crown"
             },
             {
-              "prototypeId": "bw-shell"
+              "prototypeId": "bw-crown"
             },
             {
-              "prototypeId": "bw-shell"
+              "prototypeId": "bw-crown"
             },
             {
-              "prototypeId": "bw-shell"
+              "prototypeId": "bw-crown"
             },
             {
-              "prototypeId": "bw-shell"
+              "prototypeId": "bw-crown"
             },
             {
-              "prototypeId": "bw-shell"
+              "prototypeId": "bw-crown"
             },
             {
-              "prototypeId": "bw-shell"
+              "prototypeId": "bw-crown"
             },
             {
               "prototypeId": "bw-floor"
@@ -1815,87 +845,6 @@
             },
             {
               "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-kelp"
             },
             {
               "prototypeId": "bw-wall"
@@ -1910,10 +859,252 @@
               "prototypeId": "bw-wall"
             },
             {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-crown"
+            },
+            {
+              "prototypeId": "bw-crown"
+            },
+            {
+              "prototypeId": "bw-crown"
+            },
+            {
+              "prototypeId": "bw-crown"
+            },
+            {
+              "prototypeId": "bw-crown"
+            },
+            {
+              "prototypeId": "bw-crown"
+            },
+            {
+              "prototypeId": "bw-crown"
+            },
+            {
+              "prototypeId": "bw-crown"
+            },
+            {
+              "prototypeId": "bw-crown"
+            },
+            {
+              "prototypeId": "bw-crown"
+            },
+            {
+              "prototypeId": "bw-crown"
+            },
+            {
+              "prototypeId": "bw-crown"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
               "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            }
+          ],
+          [
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
             },
             {
               "prototypeId": "bw-coral"
@@ -1950,6 +1141,815 @@
             },
             {
               "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            }
+          ],
+          [
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            }
+          ],
+          [
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-window"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-window"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-window"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-window"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-window"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-window"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            }
+          ],
+          [
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            }
+          ],
+          [
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-kelp"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-kelp"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
             }
           ],
           [
@@ -2077,34 +2077,34 @@
               "prototypeId": "bw-floor"
             },
             {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-coral"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
               "prototypeId": "bw-kelp"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -2600,206 +2600,12 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-kelp"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-window"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-window"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-window"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-window"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-window"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-window"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
               "prototypeId": "bw-coral"
             },
             {
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            }
-          ],
-          [
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
               "prototypeId": "bw-floor"
             },
             {
@@ -2809,37 +2615,37 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-shell"
+              "prototypeId": "bw-window"
             },
             {
               "prototypeId": "bw-shell"
             },
             {
-              "prototypeId": "bw-shell"
+              "prototypeId": "bw-window"
             },
             {
               "prototypeId": "bw-shell"
             },
             {
-              "prototypeId": "bw-shell"
+              "prototypeId": "bw-window"
             },
             {
               "prototypeId": "bw-shell"
             },
             {
-              "prototypeId": "bw-shell"
+              "prototypeId": "bw-window"
             },
             {
               "prototypeId": "bw-shell"
             },
             {
-              "prototypeId": "bw-shell"
+              "prototypeId": "bw-window"
             },
             {
               "prototypeId": "bw-shell"
             },
             {
-              "prototypeId": "bw-shell"
+              "prototypeId": "bw-window"
             },
             {
               "prototypeId": "bw-shell"
@@ -2854,37 +2660,37 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-coral"
+              "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-kelp"
+              "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-floor"
             },
             {
               "prototypeId": "bw-wall"
@@ -3069,7 +2875,7 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-kelp"
             },
             {
               "prototypeId": "bw-wall"
@@ -3168,200 +2974,6 @@
             },
             {
               "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-window"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-window"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-window"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-window"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-window"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-window"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            }
-          ],
-          [
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-kelp"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-kelp"
             },
             {
               "prototypeId": "bw-wall"
@@ -3519,7 +3131,425 @@
               "prototypeId": "bw-wall"
             },
             {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-coral"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-window"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-window"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-window"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-window"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-window"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-window"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            }
+          ],
+          [
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-coral"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
               "prototypeId": "bw-kelp"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-kelp"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            }
+          ],
+          [
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-kelp"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -3546,36 +3576,6 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-coral"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
               "prototypeId": "bw-floor"
             },
             {
@@ -3633,7 +3633,7 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-kelp"
             },
             {
               "prototypeId": "bw-wall"
@@ -4018,200 +4018,6 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-kelp"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            }
-          ],
-          [
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
               "prototypeId": "bw-wall"
             },
             {
@@ -4286,7 +4092,124 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-kelp"
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
             },
             {
               "prototypeId": "bw-wall"
@@ -4313,7 +4236,54 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-coral"
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            }
+          ],
+          [
+            {
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -4352,373 +4322,6 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-window"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-window"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-window"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-window"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-window"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-window"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            }
-          ],
-          [
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            }
-          ],
-          [
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
               "prototypeId": "bw-wall"
             },
             {
@@ -4726,72 +4329,6 @@
             },
             {
               "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-kelp"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
             },
             {
               "prototypeId": "bw-wall"
@@ -4809,126 +4346,7 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            }
-          ],
-          [
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-kelp"
             },
             {
               "prototypeId": "bw-wall"
@@ -5304,7 +4722,589 @@
               "prototypeId": "bw-wall"
             },
             {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            }
+          ],
+          [
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-coral"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-window"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-window"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-window"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-window"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-window"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-window"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            }
+          ],
+          [
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
               "prototypeId": "bw-kelp"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-kelp"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-kelp"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            }
+          ],
+          [
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-coral"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -5570,7 +5570,7 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-kelp"
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -5765,394 +5765,6 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            }
-          ],
-          [
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            }
-          ],
-          [
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-kelp"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-kelp"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-window"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-window"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-window"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-window"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-window"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-window"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
               "prototypeId": "bw-kelp"
             },
             {
@@ -6254,6 +5866,212 @@
               "prototypeId": "bw-wall"
             },
             {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            }
+          ],
+          [
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
               "prototypeId": "bw-kelp"
             },
             {
@@ -6281,18 +6099,6 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
               "prototypeId": "bw-floor"
             },
             {
@@ -6302,37 +6108,37 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-shell"
+              "prototypeId": "bw-window"
             },
             {
               "prototypeId": "bw-shell"
             },
             {
-              "prototypeId": "bw-shell"
+              "prototypeId": "bw-window"
             },
             {
               "prototypeId": "bw-shell"
             },
             {
-              "prototypeId": "bw-shell"
+              "prototypeId": "bw-window"
             },
             {
               "prototypeId": "bw-shell"
             },
             {
-              "prototypeId": "bw-shell"
+              "prototypeId": "bw-window"
             },
             {
               "prototypeId": "bw-shell"
             },
             {
-              "prototypeId": "bw-shell"
+              "prototypeId": "bw-window"
             },
             {
               "prototypeId": "bw-shell"
             },
             {
-              "prototypeId": "bw-shell"
+              "prototypeId": "bw-window"
             },
             {
               "prototypeId": "bw-shell"
@@ -6469,7 +6275,7 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-kelp"
             },
             {
               "prototypeId": "bw-wall"
@@ -6527,200 +6333,6 @@
             },
             {
               "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            }
-          ],
-          [
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-floor"
-            },
-            {
-              "prototypeId": "bw-window"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-window"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-window"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-window"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-window"
-            },
-            {
-              "prototypeId": "bw-shell"
-            },
-            {
-              "prototypeId": "bw-window"
             },
             {
               "prototypeId": "bw-shell"
@@ -6872,7 +6484,7 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-kelp"
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-floor"
@@ -7063,7 +6675,7 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-kelp"
             },
             {
               "prototypeId": "bw-wall"
@@ -7078,7 +6690,40 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-floor"
+              "prototypeId": "bw-window"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-window"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-window"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-window"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-window"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-window"
+            },
+            {
+              "prototypeId": "bw-shell"
             },
             {
               "prototypeId": "bw-floor"
@@ -7090,7 +6735,144 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-floor"
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            }
+          ],
+          [
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-floor"
@@ -7102,16 +6884,40 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-floor"
+              "prototypeId": "bw-shell"
             },
             {
-              "prototypeId": "bw-floor"
+              "prototypeId": "bw-shell"
             },
             {
-              "prototypeId": "bw-floor"
+              "prototypeId": "bw-shell"
             },
             {
-              "prototypeId": "bw-floor"
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
+            },
+            {
+              "prototypeId": "bw-shell"
             },
             {
               "prototypeId": "bw-floor"
@@ -7648,13 +7454,207 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
               "prototypeId": "bw-kelp"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-floor"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            }
+          ],
+          [
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -7854,7 +7854,7 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-coral"
             },
             {
               "prototypeId": "bw-floor"
@@ -7899,7 +7899,7 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-wall"
+              "prototypeId": "bw-coral"
             },
             {
               "prototypeId": "bw-wall"
@@ -8081,7 +8081,7 @@
               "prototypeId": "bw-floor"
             },
             {
-              "prototypeId": "bw-coral"
+              "prototypeId": "bw-kelp"
             },
             {
               "prototypeId": "bw-wall"
@@ -8239,7 +8239,7 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-coral"
+              "prototypeId": "bw-wall"
             },
             {
               "prototypeId": "bw-wall"
@@ -8639,6 +8639,18 @@
               "prototypeId": "bw-wall"
             },
             {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-kelp"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
+              "prototypeId": "bw-wall"
+            },
+            {
               "prototypeId": "bw-kelp"
             },
             {
@@ -8648,19 +8660,7 @@
               "prototypeId": "bw-wall"
             },
             {
-              "prototypeId": "bw-coral"
-            },
-            {
               "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-wall"
-            },
-            {
-              "prototypeId": "bw-kelp"
             },
             {
               "prototypeId": "bw-wall"

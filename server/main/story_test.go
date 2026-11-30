@@ -313,28 +313,33 @@ func TestDyingWithOnlyTheGrantCannotMintCredits(t *testing.T) {
 func TestRespawnPurchaseIsAllOrNothingAndSurvivesReconnect(t *testing.T) {
 	world, store := storyWorld(t)
 	p := storyJoin(t, world, store, "Saver", "fuchsia")
+	p.money.Store(60)
+	if _, err := p.purchaseFallback("mines"); err != errInvalidService || p.money.Load() != 60 || p.testProfile().Fallback != "" {
+		t.Fatal("team-exclusive shelter respawn should be rejected for another team")
+	}
+	if _, err := p.purchaseFallback("cyber-city"); err != errInvalidService || p.money.Load() != 60 {
+		t.Fatal("invalid destination changed something")
+	}
+	if _, err := p.purchaseFallback("woods"); err != errAlreadySelected || p.money.Load() != 60 {
+		t.Fatal("re-selecting the team default charged")
+	}
 	p.money.Store(40)
 	if _, err := p.purchaseFallback("underwater"); err != errInsufficientFunds || p.money.Load() != 40 || p.testProfile().Fallback != "" {
 		t.Fatal("unaffordable purchase changed something")
 	}
-	if _, err := p.purchaseFallback("cyber-city"); err != errInvalidService || p.money.Load() != 40 {
-		t.Fatal("invalid destination changed something")
-	}
-	if _, err := p.purchaseFallback("woods"); err != errAlreadySelected || p.money.Load() != 40 {
-		t.Fatal("re-selecting the team default charged")
-	}
-	mines, _ := storyOf(world).service("mines")
-	if _, err := p.purchaseFallback("mines"); err != nil || p.money.Load() != 40-int64(mines.Price) || p.testProfile().Fallback != "mines" {
+	underwater, _ := storyOf(world).service("underwater")
+	p.money.Store(int64(underwater.Price) + 15)
+	if _, err := p.purchaseFallback("underwater"); err != nil || p.money.Load() != 15 || p.testProfile().Fallback != "underwater" {
 		t.Fatal("affordable purchase did not commit payment and destination together")
 	}
 	storyLogout(t, world, p)
 	p = storyJoin(t, world, store, "Saver", "fuchsia")
 	defer storyLogout(t, world, p)
-	if p.testProfile().Fallback != "mines" || p.money.Load() != 40-int64(mines.Price) {
+	if p.testProfile().Fallback != "underwater" || p.money.Load() != 15 {
 		t.Fatal("reconnect lost the selection")
 	}
 	handleDeath(p)
-	if p.getTileSync().stage.name != mines.Location.Stage {
+	if p.getTileSync().stage.name != underwater.Location.Stage {
 		t.Fatal("fallback ignored the purchased service")
 	}
 }

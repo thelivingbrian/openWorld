@@ -39,6 +39,10 @@ type Teleport struct {
 	sourceStage        string
 	confirmation       bool
 	rejectInteractable bool
+	allowedTeams       []string
+	deniedMessage      string
+	countTeleport      bool
+	countDeath         bool
 }
 
 func newTile(mat Material, y int, x int) *Tile {
@@ -117,14 +121,29 @@ func (tile *Tile) addLockedPlayerToTile(player *Player) {
 	tile.characterMap[player.id] = player
 	player.tile = tile
 
+	for _, ch := range tile.characterMap {
+		if npc, ok := ch.(*NonPlayer); ok && npc.hazard && npc.hazardDamage > 0 {
+			go applyHazardContact(player, tile, npc, npc.hazardDamage)
+			break
+		}
+	}
+
 	if point, ok := player.world.servicePointAt(tile); ok {
 		go openServicePoint(player, point)
 	}
 
 	if tile.teleport != nil {
 		if tile.teleport.confirmation {
-			player.setMenu("teleport", continueTeleporting(tile.teleport))
-			turnMenuOnByName(player, "teleport")
+			if teleportAllowed(player, tile.teleport) {
+				player.setMenu("teleport", continueTeleporting(tile.teleport))
+				turnMenuOnByName(player, "teleport")
+			} else {
+				msg := tile.teleport.deniedMessage
+				if msg == "" {
+					msg = "Crew only."
+				}
+				go notifyIfTangible(player, msg, false)
+			}
 		} else {
 			// new routine prevents deadlock
 			go player.applyTeleport(tile.teleport)
@@ -189,7 +208,7 @@ func addLockedNPCToTile(npc *NonPlayer, tile *Tile) {
 
 func collectItemNPC(tile *Tile, npc *NonPlayer) bool {
 	itemChange := false
-	if npc.ambient {
+	if npc.ambient || npc.hazard {
 		return false
 	}
 
@@ -306,11 +325,14 @@ func (tile *Tile) copyOfCharacters() []Character {
 }
 
 func damagePlayerAndHandleDeath(player *Player, dmg int) bool {
+	if player.dying.Load() {
+		return false
+	}
 	flashBackgroundColorIfTangible(player, "twilight")
 	fatal := reduceHealthAndCheckFatal(player, dmg)
 	if fatal {
 		handleDeath(player)
-	} else {
+	} else if !player.dying.Load() && player.health.Load() > 0 {
 		updateHudIfTangible(player)
 	}
 	return fatal
@@ -331,12 +353,64 @@ func updateHudIfTangible(player *Player) {
 }
 
 func reduceHealthAndCheckFatal(player *Player, dmg int) bool {
-	newHealth := player.health.Add(-int64(dmg))
-	oldHealth := newHealth + int64(dmg)
+	for {
+		oldHealth := player.health.Load()
+		if oldHealth <= 0 {
+			return false
+		}
+		newHealth := oldHealth - int64(dmg)
+		if player.health.CompareAndSwap(oldHealth, newHealth) {
+			return newHealth <= 0
+		}
+	}
+}
 
-	// negative health is invincibility, alternative is killstreak for killing a zombie
-	fatal := oldHealth > 0 && newHealth <= 0
-	return fatal
+func hazardDamageRegion(tiles []*Tile, initiator *NonPlayer, damage int) {
+	if damage <= 0 || len(tiles) == 0 {
+		return
+	}
+	for _, tile := range tiles {
+		if tile == nil || safeFromDamage(tile) {
+			continue
+		}
+		hit := false
+		for _, ch := range tile.copyOfCharacters() {
+			p, ok := ch.(*Player)
+			if !ok {
+				continue
+			}
+			if tryDamageHazardPlayer(p, initiator, damage) {
+				hit = true
+			}
+		}
+		if hit {
+			tile.updateAll(characterBox(tile))
+		}
+		tile.eventsInFlight.Add(1)
+		tile.updateAll(weatherBox(tile, "cave-gas trsp40"))
+		go tile.tryToNotifyAfter(140)
+	}
+}
+
+func applyHazardContact(player *Player, tile *Tile, initiator *NonPlayer, damage int) {
+	if player == nil || tile == nil || player.getTileSync() != tile || safeFromDamage(tile) {
+		return
+	}
+	if tryDamageHazardPlayer(player, initiator, damage) {
+		tile.updateAll(characterBox(tile))
+	}
+}
+
+func tryDamageHazardPlayer(player *Player, initiator *NonPlayer, damage int) bool {
+	if player.dying.Load() || time.Now().UnixNano() < player.arrivalProtection.Load() {
+		return false
+	}
+	now := time.Now().UnixNano()
+	cooldownUntil := player.hazardCooldown.Load()
+	if now < cooldownUntil || !player.hazardCooldown.CompareAndSwap(cooldownUntil, now+int64(450*time.Millisecond)) {
+		return false
+	}
+	return player.takeDamageFrom(initiator, damage)
 }
 
 func updateStreakIfTangible(player *Player) {

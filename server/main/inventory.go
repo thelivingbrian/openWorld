@@ -292,16 +292,20 @@ func (p *Player) sellItem(itemID string, quantity int, point StoryServicePoint) 
 	return result
 }
 
+func serviceAllowed(service StoryService, team string) bool {
+	return len(service.Teams) == 0 || containsString(service.Teams, team)
+}
+
 // purchaseFallback commits payment and destination together. Insufficient
 // credits, an unknown or removed destination, or the current selection
 // change nothing.
 func (p *Player) purchaseFallback(serviceID string) (StoryService, error) {
 	story := storyOf(p.world)
 	service, ok := story.service(serviceID)
-	if !ok || !p.world.validLocation(service.Location) {
+	team := p.getTeamNameSync()
+	if !ok || !p.world.validLocation(service.Location) || !serviceAllowed(service, team) {
 		return StoryService{}, errInvalidService
 	}
-	team := p.getTeamNameSync()
 	p.profileMu.Lock()
 	if p.currentFallbackLocked(story, team) == service.ID {
 		p.profileMu.Unlock()
@@ -406,7 +410,7 @@ func respawnDeskMenu(p *Player, point StoryServicePoint, notice string) Menu {
 	info.WriteString(`<table class="service-table"><tr><th>Service area</th><th>Fee</th></tr>`)
 	links := []MenuLink{}
 	for _, service := range story.Services {
-		if !p.world.validLocation(service.Location) {
+		if !p.world.validLocation(service.Location) || !serviceAllowed(service, team) {
 			continue
 		}
 		mark := ""

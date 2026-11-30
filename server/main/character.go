@@ -56,7 +56,7 @@ func move(character Character, yOffset int, xOffset int) {
 
 // Push
 func pushTeleport(character Character, tile *Tile, incoming *Interactable, yOff, xOff int) bool {
-	if tile.teleport.rejectInteractable {
+	if tile.teleport.rejectInteractable || !teleportAllowed(character, tile.teleport) {
 		return false
 	}
 	if canBeTeleported(incoming) {
@@ -76,15 +76,39 @@ func canBeTeleported(interactable *Interactable) bool {
 	return !interactable.rejectTeleport
 }
 
+func teleportAllowed(character Character, teleport *Teleport) bool {
+	if teleport == nil || len(teleport.allowedTeams) == 0 {
+		return true
+	}
+	team := character.getTeamNameSync()
+	for _, allowed := range teleport.allowedTeams {
+		if allowed == team {
+			return true
+		}
+	}
+	return false
+}
+
 // Teleport
-func applyTeleport(character Character, teleport *Teleport) {
+func applyTeleport(character Character, teleport *Teleport) bool {
+	if !teleportAllowed(character, teleport) {
+		if p, ok := character.(*Player); ok {
+			msg := teleport.deniedMessage
+			if msg == "" {
+				msg = "Crew only."
+			}
+			notifyIfTangible(p, msg, false)
+		}
+		return false
+	}
 	stage := character.fetchStageSync(teleport.destStage)
 	if !validCoordinate(teleport.destY, teleport.destX, stage) {
 		logger.Error().Msg(fmt.Sprint("Fatal: Invalid coords from teleport: ", teleport.destStage, teleport.destY, teleport.destX))
-		return
+		return false
 	}
 	// Is using getTileSync a risk with the menu teleport authorizer?
 	character.transferBetween(character.getTileSync(), stage.tiles[teleport.destY][teleport.destX])
+	return true
 }
 
 // Juke
@@ -201,6 +225,7 @@ func (player *Player) fetchStageSync(stagename string) *Stage {
 		player.world.worldStages[teamStageName] = stage
 	}
 	if area.LoadStrategy == "Personal" {
+		player.world.preparePersonalStage(player, stage)
 		player.playerStages[stagename] = stage
 	}
 	if area.LoadStrategy == "Individual" {
@@ -362,6 +387,8 @@ type NonPlayer struct {
 	killCountNpc atomic.Int64
 	killStreak   atomic.Int64
 	ambient      bool // decorative: cannot be harmed and collects nothing
+	hazard       bool // environmental hazard: cannot be harmed, collects nothing, single-tile damage
+	hazardDamage int
 }
 
 func (npc *NonPlayer) getName() string {
@@ -692,7 +719,7 @@ func pushNoReactionLockedTile(character Character, tile *Tile, incoming *Interac
 }
 
 func (npc *NonPlayer) takeDamageFrom(initiator Character, dmg int) bool {
-	if npc.ambient || safe(npc.getTileSync(), npc, initiator) {
+	if npc.ambient || npc.hazard || safe(npc.getTileSync(), npc, initiator) {
 		return false
 	}
 	currentHealth := npc.health.Add(-int64(dmg))

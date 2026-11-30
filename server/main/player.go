@@ -48,13 +48,14 @@ type Player struct {
 	SyncMenuList
 	camera *Camera
 
-	profileMu   sync.Mutex
-	profile     ProfileRecord // every body; the active body's live values are the atomics above
-	revision    int64
-	placedBody  string
-	dying       atomic.Bool
-	traveling   atomic.Bool
-	bagNoticeAt atomic.Int64
+	profileMu      sync.Mutex
+	profile        ProfileRecord // every body; the active body's live values are the atomics above
+	revision       int64
+	placedBody     string
+	dying          atomic.Bool
+	traveling      atomic.Bool
+	bagNoticeAt    atomic.Int64
+	hazardCooldown atomic.Int64
 }
 
 type PlayerStats struct {
@@ -98,7 +99,13 @@ func (player *Player) moveBoost(yOffset int, xOffset int) {
 }
 
 func (player *Player) applyTeleport(teleport *Teleport) {
-	applyTeleport(player, teleport)
+	if !applyTeleport(player, teleport) {
+		return
+	}
+	if teleport.countTeleport || teleport.countDeath {
+		player.recordTeleportReturn(teleport)
+		updateHudIfTangible(player)
+	}
 	sendSoundToPlayer(player, "teleport")
 }
 

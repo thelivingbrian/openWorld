@@ -238,7 +238,7 @@
               "prototypeId": "bw-depth-floor"
             },
             {
-              "prototypeId": "bw-depth-board"
+              "prototypeId": "bw-depth-floor"
             },
             {
               "prototypeId": "bw-depth-floor"
@@ -1021,13 +1021,13 @@
               "prototypeId": "bw-footprint"
             },
             {
-              "prototypeId": "bw-depth-floor"
+              "prototypeId": "bw-footprint"
             },
             {
-              "prototypeId": "bw-depth-floor"
+              "prototypeId": "bw-footprint"
             },
             {
-              "prototypeId": "bw-depth-crate"
+              "prototypeId": "bw-footprint"
             },
             {
               "prototypeId": "bw-depth-wall"
@@ -1071,13 +1071,13 @@
               "prototypeId": "bw-footprint"
             },
             {
-              "prototypeId": "bw-depth-floor"
+              "prototypeId": "bw-footprint"
             },
             {
-              "prototypeId": "bw-depth-floor"
+              "prototypeId": "bw-depth-shop"
             },
             {
-              "prototypeId": "bw-depth-floor"
+              "prototypeId": "bw-footprint"
             },
             {
               "prototypeId": "bw-depth-wall"
@@ -1477,7 +1477,7 @@
               "prototypeId": "bw-depth-floor"
             },
             {
-              "prototypeId": "bw-depth-floor"
+              "prototypeId": "bw-depth-crate"
             },
             {
               "prototypeId": "bw-depth-wall"

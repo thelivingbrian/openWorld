@@ -109,20 +109,22 @@ func spanMoney(quantity int64) string {
 }
 
 func getHeartsFromHealth(i int64) string {
-	i = (i - (i % 50)) / 50
-	if i == 0 {
+	if i <= 0 {
 		return ""
 	}
-	if i == 1 {
-		return "❤️"
+	full := i / 50
+	partial := i%50 > 0
+	if full > 3 {
+		if partial {
+			return fmt.Sprintf("❤️x%d💔", full)
+		}
+		return fmt.Sprintf("❤️x%d", full)
 	}
-	if i == 2 {
-		return "❤️❤️"
+	out := strings.Repeat("❤️", int(full))
+	if partial {
+		out += "💔"
 	}
-	if i == 3 {
-		return "❤️❤️❤️"
-	}
-	return fmt.Sprintf("❤️x%d", i)
+	return out
 }
 
 /////////////////////////////////////////////

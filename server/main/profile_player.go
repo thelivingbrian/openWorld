@@ -92,6 +92,9 @@ func (p *Player) loadProfile(record PlayerRecord) {
 	p.profile = cloneProfile(*record.Profile)
 	p.revision = record.Revision
 	active := p.profile.active()
+	if active.Health <= 0 {
+		active.Health = reprintHealth
+	}
 	p.health.Store(active.Health)
 	p.money.Store(active.Credits)
 }
@@ -215,6 +218,33 @@ func (p *Player) placementFor(location WorldLocation) (*Stage, int, int) {
 	}
 	stage := getStageByNameOrGetDefault(p, location.Stage)
 	return stage, 2, 2
+}
+
+func (p *Player) recordTeleportReturn(teleport *Teleport) {
+	if teleport == nil {
+		return
+	}
+	now := time.Now().UTC()
+	tile := p.getTileSync()
+	here := locationOf(tile)
+	p.profileMu.Lock()
+	p.ensureProfileLocked(here)
+	if teleport.countTeleport {
+		p.profile.Teleports++
+	}
+	if teleport.countDeath {
+		p.profile.Deaths++
+		activeID := p.profile.ActiveBloop
+		p.profile.DeathLog = append(p.profile.DeathLog, DeathEvent{At: now, Bloop: activeID, Location: here, Continuation: sourceConsumed})
+		if extra := len(p.profile.DeathLog) - keepDeathEvents; extra > 0 {
+			p.profile.DeathLog = p.profile.DeathLog[extra:]
+		}
+	}
+	p.profileMu.Unlock()
+	if teleport.countDeath {
+		p.incrementDeathCount()
+	}
+	p.persist(tile)
 }
 
 func deathMessage(result deathResult) string {

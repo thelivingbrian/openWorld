@@ -99,6 +99,7 @@ type JourneyRecord struct {
 	ID          string     `bson:"id"`
 	Route       string     `bson:"route,omitempty"`
 	Class       string     `bson:"class,omitempty"`
+	Ticket      string     `bson:"ticket,omitempty"`
 	Source      string     `bson:"source"`
 	Destination string     `bson:"destination"`
 	Retained    bool       `bson:"retained,omitempty"`

@@ -230,6 +230,9 @@ func init() {
 		"armConnectedAirlockCloseSwitches": func(_ []string) func(*Interactable, *Player, *Tile) (*Interactable, bool) {
 			return armConnectedAirlockCloseSwitches
 		},
+		"loadOreCart": func(_ []string) func(*Interactable, *Player, *Tile) (*Interactable, bool) {
+			return loadOreCart
+		},
 	}
 
 	reactionWithOffsetRegistry = map[string]func(args []string) func(*Interactable, *Player, *Tile, int, int) (*Interactable, bool){
@@ -458,6 +461,27 @@ func PlayerAndTeamMatchButDifferentBall(team string) func(*Interactable, *Player
 // Basic
 func eat(*Interactable, *Player, *Tile) (*Interactable, bool) {
 	// incoming interactable is discarded
+	return nil, false
+}
+
+func loadOreCart(incoming *Interactable, p *Player, t *Tile) (*Interactable, bool) {
+	if t == nil || t.interactable == nil || incoming == nil || incoming.name != "fragile-block" {
+		return nil, false
+	}
+	if !t.interactable.applyState("loaded") {
+		return nil, false
+	}
+	t.updateAll(interactableBoxSpecific(t.y, t.x, t.interactable))
+	if p != nil {
+		go func() {
+			notifyIfTangible(p, "Fragile block loaded into the mine cart! Roll it west onto the hoist plate.", false)
+			p.tangibilityLock.Lock()
+			if p.tangible {
+				sendSoundToPlayer(p, "clink")
+			}
+			p.tangibilityLock.Unlock()
+		}()
+	}
 	return nil, false
 }
 

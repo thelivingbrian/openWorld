@@ -118,7 +118,18 @@ func createStageFromArea(area Area) *Stage {
 		}
 	}
 	for _, transport := range area.Transports {
-		outputStage.tiles[transport.SourceY][transport.SourceX].teleport = &Teleport{transport.DestStage, transport.DestY, transport.DestX, area.Name, transport.Confirmation, transport.RejectInteractable}
+		outputStage.tiles[transport.SourceY][transport.SourceX].teleport = &Teleport{
+			destStage:          transport.DestStage,
+			destY:              transport.DestY,
+			destX:              transport.DestX,
+			sourceStage:        area.Name,
+			confirmation:       transport.Confirmation,
+			rejectInteractable: transport.RejectInteractable,
+			allowedTeams:       append([]string(nil), transport.AllowedTeams...),
+			deniedMessage:      transport.DeniedMessage,
+			countTeleport:      transport.CountTeleport,
+			countDeath:         transport.CountDeath,
+		}
 
 		// Preserve authored entrances and scenery; use the legacy marker only for unstyled transports.
 		mat := outputStage.tiles[transport.SourceY][transport.SourceX].material

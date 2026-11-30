@@ -371,13 +371,21 @@ func createAccomplishmentsHtmlForPlayer(p *Player) template.HTML {
 // Player Menues
 
 func continueTeleporting(teleport *Teleport) Menu {
+	info := "<h2>Continue?</h2>"
+	yesLabel := "Yes"
+	noLabel := "No"
+	if teleport != nil && (teleport.countTeleport || teleport.countDeath) {
+		info = "<h2>Return teleporter</h2><p>Instant return to the thicket entrance. Your carried items travel with you.</p>"
+		yesLabel = "Use return teleporter"
+		noLabel = "Walk back"
+	}
 	return Menu{
 		Name:     "teleport",
 		CssClass: "",
-		InfoHtml: "<h2>Continue?</h2>",
+		InfoHtml: template.HTML(info),
 		Links: []MenuLink{
-			{Text: "Yes", eventHandler: teleportEventHandler(teleport), auth: sourceStageAuthorizerAffirmative(teleport.sourceStage)},
-			{Text: "No", eventHandler: turnMenuOff, auth: nil},
+			{Text: yesLabel, eventHandler: teleportEventHandler(teleport), auth: sourceStageAuthorizerAffirmative(teleport.sourceStage)},
+			{Text: noLabel, eventHandler: turnMenuOff, auth: nil},
 		},
 	}
 }

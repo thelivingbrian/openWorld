@@ -63,17 +63,25 @@ type StoryRoute struct {
 // A job awards one protected item to a body that does the work at its job
 // point: delivering carried items, and/or leaving interactables in place.
 type StoryJob struct {
-	ID      string      `json:"id"`
-	Label   string      `json:"label"`
-	Brief   string      `json:"brief"`
-	Item    string      `json:"item"`
-	Deliver []ItemStack `json:"deliver,omitempty"`
-	Placed  []JobTile   `json:"placed,omitempty"`
-	Reset   []JobTile   `json:"reset,omitempty"` // returned to their authored tile after an award or on request
+	ID           string           `json:"id"`
+	Label        string           `json:"label"`
+	Brief        string           `json:"brief"`
+	Item         string           `json:"item"`
+	Deliver      []ItemStack      `json:"deliver,omitempty"`
+	Placed       []JobTile        `json:"placed,omitempty"`
+	Reset        []JobTile        `json:"reset,omitempty"` // returned to their authored tile after an award or on request
+	Obstructions *JobObstructions `json:"obstructions,omitempty"`
+}
+
+type JobObstructions struct {
+	Stage string        `json:"stage"`
+	Keep  int           `json:"keep"`
+	Spots []PuzzlePoint `json:"spots"`
 }
 
 type JobTile struct {
 	Name  string `json:"name"`
+	State string `json:"state,omitempty"`
 	Stage string `json:"stage"`
 	Y     int    `json:"y"`
 	X     int    `json:"x"`
@@ -601,8 +609,8 @@ func validateStoryPlaces(story *StoryConfig, areas map[string]Area, checkID func
 		if item, ok := story.item(job.Item); !ok || !item.Protected {
 			return fmt.Errorf("story: job %q must award a protected item", job.ID)
 		}
-		if len(job.Brief) > 600 || len(job.Deliver)+len(job.Placed) == 0 || len(job.Deliver) > 8 || len(job.Placed) > 8 || len(job.Reset) > 8 {
-			return fmt.Errorf("story: job %q needs a brief of at most 600 characters and 1–8 deliveries or placements", job.ID)
+		if len(job.Brief) > 600 || len(job.Deliver) > 8 || len(job.Placed) > 8 || len(job.Reset) > 8 {
+			return fmt.Errorf("story: job %q needs a brief of at most 600 characters and at most 8 deliveries, placements or resets", job.ID)
 		}
 		for _, stack := range job.Deliver {
 			if item, ok := story.item(stack.Item); !ok || item.Protected || stack.Quantity < 1 || stack.Quantity > item.Stack*story.bagSlots() {
@@ -621,6 +629,17 @@ func validateStoryPlaces(story *StoryConfig, areas map[string]Area, checkID func
 			area := areas[t.Stage]
 			if t.Y >= len(area.Interactables) || t.X >= len(area.Interactables[t.Y]) || area.Interactables[t.Y][t.X] == nil || area.Interactables[t.Y][t.X].Name != t.Name {
 				return fmt.Errorf("story: job %q resets %q, which is not authored at %s (%d, %d)", job.ID, t.Name, t.Stage, t.X, t.Y)
+			}
+		}
+		if obs := job.Obstructions; obs != nil {
+			area, ok := areas[obs.Stage]
+			if !ok || obs.Keep < 0 || obs.Keep > len(obs.Spots) || len(obs.Spots) > 32 {
+				return fmt.Errorf("story: job %q obstructions invalid", job.ID)
+			}
+			for _, spot := range obs.Spots {
+				if spot.Y < 0 || spot.Y >= len(area.Tiles) || spot.X < 0 || spot.X >= len(area.Tiles[spot.Y]) {
+					return fmt.Errorf("story: job %q obstruction (%d, %d) out of bounds", job.ID, spot.X, spot.Y)
+				}
 			}
 		}
 	}

@@ -77,6 +77,9 @@ func (p *Player) bookRoute(routeID string) (StoryRoute, error) {
 		active.Location, p.placedBody = place, ""
 	}
 	p.profile.journey(journeyID).Route = route.ID
+	if class == journeyStandard {
+		p.profile.journey(journeyID).Ticket = fmt.Sprintf("%04d", 416+len(p.profile.Journeys))
+	}
 	p.profile.discover(true, route.ID, discoveryVisited)
 	p.profile.discover(false, route.To, discoveryHeard)
 	if class == journeyOrdinary {
@@ -154,6 +157,19 @@ func (p *Player) waitingAt(stage string) (*JourneyRecord, bool) {
 	return &copy, route.WaitingRoom != nil && route.WaitingRoom.Stage == stage
 }
 
+func (p *Player) pendingTicket() string {
+	p.profileMu.Lock()
+	defer p.profileMu.Unlock()
+	active := p.profile.active()
+	if active == nil {
+		return ""
+	}
+	if journey := p.profile.pendingJourney(active.ID); journey != nil {
+		return journey.Ticket
+	}
+	return ""
+}
+
 func containsString(list []string, value string) bool {
 	for _, item := range list {
 		if item == value {
@@ -218,7 +234,11 @@ func departureMenu(p *Player, point StoryServicePoint, notice string) Menu {
 			case nil:
 				turnMenuOff(p)
 				if chosen.Class == routeStandard {
-					p.updateBottomText("Checked in · standard service. Your belongings have gone ahead with your transfer. Please follow the waiting-room procedure.")
+					msg := "Checked in · standard service. Your belongings have gone ahead with your transfer. Please follow the waiting-room procedure."
+					if ticket := p.pendingTicket(); ticket != "" {
+						msg = fmt.Sprintf("Checked in · Ticket #%s. Your belongings have gone ahead. Please follow the waiting-room procedure.", ticket)
+					}
+					p.updateBottomText(msg)
 				} else {
 					p.updateBottomText("Transmission complete · Mind the gap as you arrive.")
 				}
@@ -296,6 +316,9 @@ func transferMenu(p *Player, point StoryServicePoint, notice string) Menu {
 	if !here {
 		info.WriteString(`<p>No transfer is booked for you at this booth.</p>`)
 	} else {
+		if journey.Ticket != "" && point.Stage == "transit-wait:0-0" {
+			fmt.Fprintf(&info, `<p><strong>Now serving #%s.</strong></p>`, template.HTMLEscapeString(journey.Ticket))
+		}
 		route, _ := story.route(journey.Route)
 		to, _ := story.region(route.To)
 		fmt.Fprintf(&info, `<p>Transfer to <strong>%s</strong>. Your arrival is being prepared.</p><ul class="bag-list">`, template.HTMLEscapeString(to.Name))

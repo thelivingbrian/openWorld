@@ -1000,6 +1000,18 @@ function sceneryCoversPosition(object, position) {
 function drawBloop(ctx,item,x,y) {
     const style = getDrawingStyle(item.classes,performance.now(),item.y,item.x);
     if (!style.fillColor && !style.strokeColor) return;
+    if (item.classes.includes('cave-gas')) {
+        ctx.save(); ctx.globalAlpha = style.alpha;
+        const fill = style.fillColor || style.strokeColor;
+        ctx.fillStyle = fill;
+        for (const [ox, oy, rx, ry] of [[-.14, -.32, .24, .2], [.14, -.36, .22, .19], [0, -.54, .26, .22]]) {
+            ctx.beginPath(); ctx.ellipse(x+ox*cellSize, y+oy*cellSize, rx*cellSize, ry*cellSize, 0, 0, Math.PI*2); ctx.fill();
+        }
+        ctx.fillStyle = '#f3f9c455';
+        ctx.beginPath(); ctx.ellipse(x-.04*cellSize, y-.58*cellSize, .12*cellSize, .08*cellSize, 0, 0, Math.PI*2); ctx.fill();
+        ctx.restore();
+        return;
+    }
     ctx.save(); ctx.globalAlpha = style.alpha;
     ctx.fillStyle='#203f3940'; ctx.beginPath(); ctx.ellipse(x,y-cellSize*.08,cellSize*.36,cellSize*.13,0,0,Math.PI*2); ctx.fill();
     ctx.fillStyle=style.fillColor || style.strokeColor;

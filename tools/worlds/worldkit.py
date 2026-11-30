@@ -74,17 +74,26 @@ def blueprint(tiles, ground=None, primary='', secondary=''):
     return result
 
 
-def area(name, bp, transports=None, safe=True, group='bloopworld'):
+def area(name, bp, transports=None, safe=True, group='bloopworld', load_strategy=''):
     return {'name': name, 'safe': safe, 'blueprint': bp,
-            'transports': transports or [], 'loadStrategy': '',
+            'transports': transports or [], 'loadStrategy': load_strategy,
             'spawnStrategy': 'none', 'mapId': '', 'weather': '',
             'broadcastGroup': group}
 
 
-def transport(source, stage, dest):
-    return {'sourceY': source[0], 'sourceX': source[1], 'destStage': stage,
-            'destY': dest[0], 'destX': dest[1],
-            'confirmation': False, 'rejectInteractable': True}
+def transport(source, stage, dest, *, confirmation=False, allowed_teams=None, denied_message='', count_teleport=False, count_death=False):
+    value = {'sourceY': source[0], 'sourceX': source[1], 'destStage': stage,
+             'destY': dest[0], 'destX': dest[1],
+             'confirmation': confirmation, 'rejectInteractable': True}
+    if allowed_teams:
+        value['allowedTeams'] = list(allowed_teams)
+    if denied_message:
+        value['deniedMessage'] = denied_message
+    if count_teleport:
+        value['countTeleport'] = True
+    if count_death:
+        value['countDeath'] = True
+    return value
 
 
 def space(name, areas, height, width=None, topology='disconnected'):

@@ -271,13 +271,17 @@ type Material struct {
 
 // add color
 type Transport struct {
-	SourceY            int    `json:"sourceY"`
-	SourceX            int    `json:"sourceX"`
-	DestY              int    `json:"destY"`
-	DestX              int    `json:"destX"`
-	DestStage          string `json:"destStage"`
-	Confirmation       bool   `json:"confirmation"`
-	RejectInteractable bool   `json:"rejectInteractable"`
+	SourceY            int      `json:"sourceY"`
+	SourceX            int      `json:"sourceX"`
+	DestY              int      `json:"destY"`
+	DestX              int      `json:"destX"`
+	DestStage          string   `json:"destStage"`
+	Confirmation       bool     `json:"confirmation"`
+	RejectInteractable bool     `json:"rejectInteractable"`
+	AllowedTeams       []string `json:"allowedTeams,omitempty"`
+	DeniedMessage      string   `json:"deniedMessage,omitempty"`
+	CountTeleport      bool     `json:"countTeleport,omitempty"`
+	CountDeath         bool     `json:"countDeath,omitempty"`
 }
 
 type Area struct {

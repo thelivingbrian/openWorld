@@ -238,7 +238,7 @@
               "prototypeId": "bw-mine-floor"
             },
             {
-              "prototypeId": "bw-mine-board"
+              "prototypeId": "bw-mine-floor"
             },
             {
               "prototypeId": "bw-mine-floor"
@@ -1021,13 +1021,13 @@
               "prototypeId": "bw-footprint"
             },
             {
-              "prototypeId": "bw-mine-floor"
+              "prototypeId": "bw-footprint"
             },
             {
-              "prototypeId": "bw-mine-floor"
+              "prototypeId": "bw-footprint"
             },
             {
-              "prototypeId": "bw-mine-crate"
+              "prototypeId": "bw-footprint"
             },
             {
               "prototypeId": "bw-mine-wall"
@@ -1071,13 +1071,13 @@
               "prototypeId": "bw-footprint"
             },
             {
-              "prototypeId": "bw-mine-floor"
+              "prototypeId": "bw-footprint"
             },
             {
-              "prototypeId": "bw-mine-floor"
+              "prototypeId": "bw-mine-shop"
             },
             {
-              "prototypeId": "bw-mine-floor"
+              "prototypeId": "bw-footprint"
             },
             {
               "prototypeId": "bw-mine-wall"
@@ -1477,7 +1477,7 @@
               "prototypeId": "bw-mine-floor"
             },
             {
-              "prototypeId": "bw-mine-floor"
+              "prototypeId": "bw-mine-crate"
             },
             {
               "prototypeId": "bw-mine-wall"

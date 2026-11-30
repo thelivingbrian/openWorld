@@ -3,6 +3,7 @@ package main
 import (
 	"errors"
 	"fmt"
+	"hash/fnv"
 	"html/template"
 	"strings"
 	"time"
@@ -62,13 +63,49 @@ func (world *World) missingPlacements(p *Player, job StoryJob) []JobTile {
 		}
 		tile := stage.tiles[want.Y][want.X]
 		tile.interactableMutex.Lock()
-		ok := tile.interactable != nil && tile.interactable.name == want.Name
+		ok := tile.interactable != nil && tile.interactable.name == want.Name && (want.State == "" || tile.interactable.state == want.State)
 		tile.interactableMutex.Unlock()
 		if !ok {
 			missing = append(missing, want)
 		}
 	}
 	return missing
+}
+
+// preparePersonalStage selects a deterministic subset of track obstructions
+// per player on newly created Personal stages.
+func (world *World) preparePersonalStage(p *Player, stage *Stage) {
+	story := storyOf(world)
+	if story == nil || stage == nil || p == nil {
+		return
+	}
+	for _, job := range story.Jobs {
+		obs := job.Obstructions
+		if obs == nil || obs.Stage != stage.name || len(obs.Spots) == 0 || obs.Keep >= len(obs.Spots) {
+			continue
+		}
+		h := fnv.New64a()
+		h.Write([]byte(p.username + "\x00" + job.ID))
+		seed := h.Sum64()
+		order := make([]int, len(obs.Spots))
+		for i := range order {
+			order[i] = i
+		}
+		for i := len(order) - 1; i > 0; i-- {
+			seed = seed*6364136223846793005 + 1442695040888963407
+			j := int((seed >> 32) % uint64(i+1))
+			order[i], order[j] = order[j], order[i]
+		}
+		keep := map[int]bool{}
+		for i := 0; i < obs.Keep; i++ {
+			keep[order[i]] = true
+		}
+		for i, spot := range obs.Spots {
+			if !keep[i] && validCoordinate(spot.Y, spot.X, stage) {
+				stage.tiles[spot.Y][spot.X].interactable = nil
+			}
+		}
+	}
 }
 
 // resetJobTiles returns each reset interactable to its authored tile: copies
@@ -131,7 +168,11 @@ func jobMenu(p *Player, point StoryServicePoint, notice string) Menu {
 				mark = "◻"
 			}
 		}
-		fmt.Fprintf(&info, `<li>%s %s in place</li>`, mark, template.HTMLEscapeString(strings.ReplaceAll(want.Name, "-", " ")))
+		label := strings.ReplaceAll(want.Name, "-", " ")
+		if want.State != "" {
+			label += " (" + want.State + ")"
+		}
+		fmt.Fprintf(&info, `<li>%s %s in place</li>`, mark, template.HTMLEscapeString(label))
 	}
 	fmt.Fprintf(&info, `</ul><p>Reward: <strong>%s</strong>. %s</p>`, template.HTMLEscapeString(item.Name), template.HTMLEscapeString(item.Description))
 	links := []MenuLink{{Text: "Finish the job", auth: atServicePoint(point), eventHandler: func(p *Player) {

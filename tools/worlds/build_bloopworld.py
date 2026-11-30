@@ -27,9 +27,11 @@ COLORS = {
     'labor-rail': '#2c353d', 'labor-amber': '#e8a85a', 'labor-warm': '#a8714f', 'labor-ore': '#c98b5a',
     'labor-geode': '#9b7fd1', 'labor-salvage': '#8fb0a4', 'labor-filter': '#7fd3e0', 'labor-seam': '#c6a3ff',
     'labor-crawler': '#b8643c', 'labor-deep': '#24577a', 'labor-glass': '#3f8fb0', 'labor-abyss': '#0d2436',
+    'cave-gas': '#a6d854', 'rubble-rock': '#5d534a',
     # Woods: layered greens around sandy trails; relay brass.
     'woods-cabin': '#b68d61', 'woods-plank': '#8f6b47', 'woods-brass': '#d9b45a', 'woods-thorn': '#7a4a6b',
-    'woods-bark': '#5b4632', 'woods-lamp': '#f2d38f',
+    'woods-bark': '#5b4632', 'woods-lamp': '#f2d38f', 'prowler-red': '#d9483b', 'prowler-trim': '#6b1919',
+    'trident-pad': '#7fd9b8',
     # Underwater: blue depths, glowing life, and the hotel's warm windows.
     'depth-sea': '#123247', 'depth-tube': '#3d7f9b', 'depth-glow': '#7fe3d6', 'depth-eel': '#4fb39a',
     'depth-badge': '#58c4f0', 'hotel-shell': '#1c4863', 'hotel-window': '#f3d27a', 'hotel-glass': '#5fa9c6',
@@ -49,7 +51,7 @@ T = K.tile
 
 # Story economy. Every number is a playtest parameter, not canon.
 START_CREDITS, RESPAWN_FEE, DEPTHS_FEE = 5, 30, 45
-CHEAP_FARE, DEPTHS_FARE, STANDARD_FARE, HOMEWORLD_FARE = 6, 8, 40, 25000
+CHEAP_FARE, DEPTHS_FARE, STANDARD_WORK_FARE, STANDARD_FARE, HOMEWORLD_FARE = 6, 8, 20, 40, 25000
 
 ################################################################
 # Prototypes
@@ -75,14 +77,14 @@ for prefix, floor, wall, void, lamp, rug in [
     P(f'{prefix}-board', color=floor, scenery='scenery-board')
     P(f'{prefix}-booth', color=floor, scenery='scenery-booth', text='DEPARTURES · Cheap service to Central Station.')
 P('mine-bay', color='labor-plate', floor='labor-rail-b thin r0', text='SORTING BAY · Loose ore from the night shift. Safe work, small pay.')
-P('mine-arrival', color='labor-warm', text='COLONY SHELTER · Sort ore in the bay and sell it at the assay shop. The long drift outside leads to the drop-off and the deep seam.')
+P('mine-arrival', color='labor-warm', text='COLONY SHELTER · Sort ore in the bay and sell it at the assay shop. The long drift outside leads to the drop-off and the east caverns.')
 P('mine-exit', color='labor-steel', floor='labor-amber-b thick r0', text='THE LONG DRIFT · Open ground beyond this door: rival crews and rock crawlers.')
-P('mine-drop-arrival', color='labor-steel', floor='transit-pad r1 transit-blue-b thin', text='COLONY DROP-OFF · Welcome to the mines. The deep seam is north of the plaza; the shelter is west, along the long drift.')
+P('mine-drop-arrival', color='labor-steel', floor='transit-pad r1 transit-blue-b thin', text='COLONY DROP-OFF · Welcome to the mines. The east caverns hold the seam crystal; the shelter west is for Sky Blue crew.')
 P('mine-drop-exit', color='labor-steel', floor='labor-amber-b thick r0', text='THE PLAZA · Open ground. Mind the crawlers.')
 P('camp-bay', color='woods-plank', floor='woods-brass-b thin r0', text='PARTS SHELF · Salvage from old relays. Safe work, small pay.')
-P('camp-arrival', color='woods-brass', text='RELAY CAMP · Sort salvage on the shelf and sell it at the buyer. The trail outside winds to the relay hut and the dead mast.')
+P('camp-arrival', color='woods-brass', text='RELAY CAMP · Sort salvage on the shelf and sell it at the buyer. The trail outside winds to the relay hut and the deep thicket.')
 P('camp-exit', color='woods-cabin', floor='woods-brass-b thick r0', text='THE WINDING TRAIL · Thornbacks hunt the woods. Rival crews too.')
-P('camp-drop-arrival', color='woods-cabin', floor='transit-pad r1 transit-blue-b thin', text='RELAY HUT · Welcome to the woods. The dead relay mast is north-east; the camp is down the winding trail.')
+P('camp-drop-arrival', color='woods-cabin', floor='transit-pad r1 transit-blue-b thin', text='RELAY HUT · Welcome to the woods. The deep thicket is north-east; the camp down the trail is for Fuchsia crew.')
 P('camp-drop-exit', color='woods-cabin', floor='woods-brass-b thick r0', text='THE CLEARING · Open ground.')
 P('depth-bay', color='labor-deep', floor='labor-filter-b thin r0', text='FILTER BAY · Swap the spent cartridges. Somebody upstairs breathes easier.')
 P('depth-arrival', color='labor-deep', text='PRESSURE STATION · Underwater crews keep the deep rooms breathing. Spent filters sell at the exchange.')
@@ -99,22 +101,30 @@ P('support', scenery='scenery-support', walkable=False)
 P('lantern', scenery='scenery-lantern', walkable=False)
 P('rock', scenery='scenery-rock', walkable=False)
 P('rail', floor='labor-rail-b thin no-tb')
-P('hoist-plate', floor='labor-amber-b med r0', text='HOIST PLATE · Push the ore cart onto this plate, then work the hoist.')
+P('rail-ew', floor='labor-rail-b thin no-lr')
+P('hoist-plate', floor='labor-amber-b med r0', text='HOIST PLATE · Push the loaded ore cart onto this plate, then work the hoist.')
 P('hoist', scenery='scenery-hoist')
-P('depot', scenery='scenery-depot', text='DROP-OFF · Inside: cheap service to Central Station.')
-P('shelter-door', floor='labor-amber-b thick r0', text='COLONY SHELTER · Safe inside. Respawn office and assay shop.')
+P('depot', scenery='scenery-depot', text='DROP-OFF · Inside: buyer counter and cheap service to Central Station.')
+P('shelter-door', floor='labor-amber-b thick r0', text='COLONY SHELTER · Sky Blue crew only.')
+P('cavern-door', floor='labor-amber-b thick r0', text='EAST CAVERNS · Cave gas drifts through the east seam. Bring powers to clear the track.')
+P('cavern-exit', floor='labor-amber-b thick r0', text='MINING COLONY · Return west to the east drift.')
+P('cavern-landing', text='DEEP CAVERNS · Load the fragile block into the mine cart, clear track obstructions, and roll it back onto the hoist plate.')
 P('drift-landing', text='THE LONG DRIFT · Contested ground. If you die you lose everything you carry; your next print starts with $%d.' % START_CREDITS)
-P('seam-landing', text='DEEP SEAM · Push the ore cart south along the rails onto the hoist plate. Rock crawlers nest here.')
-P('plaza-landing', text='THE PLAZA · The drop-off is in the middle; the deep seam north; the geode gallery south.')
+P('seam-landing', text='NORTH SEAM · Rich ore and geodes. Rock crawlers nest here.')
+P('plaza-landing', text='THE PLAZA · The drop-off is in the middle; the east caverns hold the seam crystal.')
 P('oak', scenery='scenery-oak', walkable=False)
 P('pine', scenery='scenery-pine', walkable=False)
 P('birch', scenery='scenery-birch', walkable=False)
 P('flower', scenery='scenery-flower')
 P('wreck', scenery='scenery-crate', walkable=False)
-P('mast', scenery='scenery-mast', text='DEAD RELAY MAST · Bring salvage to bring it back online.')
-P('camp-door', floor='woods-brass-b thick r0', text='RELAY CAMP · Safe inside. Respawn office and salvage buyer.')
+P('mast', scenery='scenery-mast', text='LOST RELAY MAST · Claim the relay tag and return—on foot, or via the return pad.')
+P('camp-door', floor='woods-brass-b thick r0', text='RELAY CAMP · Fuchsia crew only.')
+P('trident-door', floor='woods-brass-b thick r0', text='DEEP THICKET · Three overgrown prongs ahead. Dangerous wild bloops patrol inside.')
+P('trident-exit', floor='woods-brass-b thick r0', text='RELAY WOODS · Return west to the clearing trail.')
+P('trident-landing', text='DEEP THICKET · Three paths branch ahead. One holds the relay relic; each has a return pad at the end.')
+P('trident-return-pad', floor='transit-pad r1 woods-brass-b thick', text='RETURN PAD · Instant warp back to the thicket entrance, or walk back.')
 P('trail-landing', text='THE WINDING TRAIL · Contested woods. Thornbacks and rival crews. Death costs everything you carry.')
-P('clearing-landing', text='THE CLEARING · Relay hut in the middle. Trails wind to the dead mast (north-east) and the wreck field (south).')
+P('clearing-landing', text='THE CLEARING · Relay hut in the middle. Trails wind to the deep thicket (north-east) and the wreck field (south).')
 P('kelp', scenery='scenery-kelp', walkable=False)
 P('coral', scenery='scenery-coral', walkable=False)
 P('shell', color='hotel-shell', walkable=False)
@@ -141,7 +151,7 @@ P('t-cargo', floor='transit-cargo-b thin no-lr')
 P('t-booth', scenery='scenery-booth')
 P('t-office', scenery='scenery-office')
 P('t-board', scenery='scenery-board')
-P('t-welcome', text='CENTRAL STATION · Line booths (north) sell cheap service to the work regions. Continuity Transit sells standard service to the Homeworld Terminal.')
+P('t-welcome', text='CENTRAL STATION · Line booths (north) sell cheap and standard service to the work regions. Continuity Transit serves the Homeworld Terminal.')
 P('t-glass', color='terminal-glass', floor='terminal-gold-b thin no-lr', walkable=False)
 P('t-lounge', color='terminal-runner', walkable=False)
 P('t-lounge-seat', color='terminal-runner', scenery='scenery-bench', walkable=False)
@@ -157,7 +167,7 @@ P('w-booth', scenery='scenery-booth')
 P('w-door', color='transit-wall', floor='transit-cargo-b thick no-tb', walkable=False)
 P('w-door-front-b', text='SERVICE CORRIDOR B · Staff only. The door is locked.')
 P('w-door-front-r', text='SERVICE CORRIDOR R · Staff only. The door is locked.')
-P('w-entry-1', text='CONTINUITY TRANSIT · Standard service lounge. Please take a number and sign the service agreement. Your belongings have gone ahead.')
+P('w-entry-1', text='CONTINUITY TRANSIT · Standard service lounge. Your number was issued at check-in and your belongings have gone ahead. Please sign the agreement, then check in at the booth.')
 P('w-entry-2', text='MERIDIAN TRANSFER · Return lounge. Please scan in and collect your cohort slip. Your belongings have gone ahead.')
 
 
@@ -199,7 +209,6 @@ def shelter(prefix):
             r[y][x] = T(f'{prefix}-rug')
     storefront(r, (4, 4), f'{prefix}-office')
     storefront(r, (4, 11), f'{prefix}-shop')
-    r[4][8] = T(f'{prefix}-board')
     r[12][11] = T(f'{prefix}-bench')
     r[6][12] = T(f'{prefix}-planter')
     r[ARRIVAL[0]][ARRIVAL[1]] = T(f'{prefix}-arrival')
@@ -210,11 +219,12 @@ def shelter(prefix):
 def dropoff(prefix):
     r = room(prefix)
     storefront(r, (4, 8), f'{prefix}-booth')
+    storefront(r, (4, 11), f'{prefix}-shop')
     r[PAD[0]][PAD[1]] = T(f'{prefix}-drop-arrival')
     r[6][4] = T(f'{prefix}-board')
     for y, x in [(11, 4), (11, 11)]:
         r[y][x] = T(f'{prefix}-bench')
-    for y, x in [(3, 3), (3, 12), (12, 3)]:
+    for y, x in [(3, 3), (12, 3), (12, 12)]:
         r[y][x] = T(f'{prefix}-crate')
     r[ROOM_EXIT[0]][ROOM_EXIT[1]] = T(f'{prefix}-drop-exit')
     return r
@@ -257,8 +267,9 @@ def decorate(tiles, cells, protos, chance, spacing, taken):
 
 ################################################################
 # Mining field: "--+". The shelter sits at the west edge; one long dangerous
-# drift runs east to a plaza whose centre is the drop-off. The plaza's north
-# arm is the deep seam (cart job), south the geode gallery, east the ore face.
+# drift runs east to a plaza whose centre is the drop-off. The north arm is a
+# rich seam, the south arm the geode gallery, and the east tunnel leads into the
+# gas-filled caverns that hold the seam crystal.
 
 MH, MW = 40, 64
 HUB_X = 48
@@ -273,25 +284,21 @@ MINE_NOOKS = [(15, 14), (26, 27), (15, 39)]
 for (cy, cx) in MINE_NOOKS:
     mine_floor |= ellipse_cells((cy, cx), 2, 3) | line_cells([(cy, cx), (drift_y(cx), cx)], 0)
 mine_floor |= ellipse_cells((22, HUB_X), 7, 8.5, wobble=0.15, seed=1) | rect_cells(13, HUB_X - 3, 16, HUB_X + 4)
-mine_floor |= rect_cells(3, HUB_X - 1, 15, HUB_X + 1) | ellipse_cells((4, HUB_X), 2.2, 4.5)
+mine_floor |= rect_cells(3, HUB_X - 1, 15, HUB_X + 1) | ellipse_cells((4, HUB_X), 2.5, 4.5)
 mine_floor |= line_cells(curve([(28, HUB_X), (31, HUB_X + 2), (33, HUB_X - 2)]), 1) | ellipse_cells((34, HUB_X - 6), 3.5, 7.5, wobble=0.2, seed=2)
-mine_floor |= line_cells(curve([(22, HUB_X + 7), (19, HUB_X + 10), (21, HUB_X + 12)]), 1) | ellipse_cells((20, HUB_X + 12), 3, 2.6)
+mine_floor |= line_cells([(22, HUB_X + 7), (20, 56), (20, 62)], 1) | ellipse_cells((20, 58), 2.5, 3)
 mine_tiles, mine_status, mine_floor = field_tiles(MH, MW, mine_floor)
 MINE_DOOR, MINE_LANDING = (drift_y(1), 1), (drift_y(3), 3)
-CART_HOME, CART_PUSH, HOIST_PLATE, HOIST_JOB = (5, HUB_X), (4, HUB_X), (14, HUB_X), (14, HUB_X + 3)
+CAVERN_DOOR, CAVERN_RETURN = (20, 62), (20, 60)
 MINE_DEPOT, MINE_DEPOT_LANDING = (22, HUB_X), (23, HUB_X)
-for y in range(CART_HOME[0] + 1, HOIST_PLATE[0]):
-    mine_tiles[y][HUB_X] = T('rail')
-mine_tiles[HOIST_PLATE[0]][HOIST_PLATE[1]] = T('hoist-plate')
-mine_tiles[HOIST_JOB[0]][HOIST_JOB[1]] = T('hoist')
-mine_tiles[CART_HOME[0]][CART_HOME[1]] = T('rail', 'bw-ore-cart')
-mine_tiles[CART_PUSH[0]][CART_PUSH[1]] = T('seam-landing')
+mine_tiles[4][HUB_X] = T('seam-landing')
 depot(mine_tiles, MINE_DEPOT)
 mine_tiles[MINE_DOOR[0]][MINE_DOOR[1]] = T('shelter-door')
 mine_tiles[MINE_LANDING[0]][MINE_LANDING[1]] = T('drift-landing')
 mine_tiles[MINE_DEPOT_LANDING[0]][MINE_DEPOT_LANDING[1]] = T('plaza-landing')
-mine_reserved = {CART_HOME, CART_PUSH, HOIST_PLATE, HOIST_JOB, MINE_DOOR, MINE_LANDING, MINE_DEPOT_LANDING}
-mine_reserved |= {(y, HUB_X) for y in range(3, 16)} | rect_cells(20, HUB_X - 2, 22, HUB_X + 2)
+mine_tiles[CAVERN_DOOR[0]][CAVERN_DOOR[1]] = T('cavern-door')
+mine_reserved = {MINE_DOOR, MINE_LANDING, MINE_DEPOT_LANDING, CAVERN_DOOR, CAVERN_RETURN, (4, HUB_X)}
+mine_reserved |= rect_cells(20, HUB_X - 2, 22, HUB_X + 2)
 for x in range(6, 42, 7):  # timber supports along the drift's north wall
     y = drift_y(x) - 2
     if (y, x) not in mine_floor:
@@ -300,38 +307,100 @@ for y, x in [(15, HUB_X - 4), (15, HUB_X + 5), (29, HUB_X - 7), (29, HUB_X + 7)]
     if (y, x) not in mine_floor:
         mine_tiles[y][x] = T('lantern')
 decorate(mine_tiles, edge_walls(mine_tiles, mine_floor, 1), ['rock', 'crate'], 0.08, 5, mine_reserved)
-MINE_SUPPLIES = [(drift_y(20), 20), (drift_y(36), 36), (25, HUB_X - 6), (34, HUB_X - 9)]
+MINE_SUPPLIES = [(drift_y(20), 20), (drift_y(36), 36), (25, HUB_X - 6), (34, HUB_X - 9), (20, 57)]
 
 ################################################################
-# Woods field: the same network idea, grown organically. A long winding trail
-# from the camp (south-west edge) to a clearing with the relay hut; curving
-# branches reach the dead relay mast (job) and the wreck field.
+# Mining caverns (Personal stage): gas-filled caverns east of the colony.
+# Load the fragile block south into the empty mine cart, clear player-unique
+# track obstructions, and roll the cart west onto the hoist plate.
+
+MCH, MCW = 32, 56
+MINES_CAVERNS = 'mines-caverns:0-0'
+cavern_floor = rect_cells(15, 1, 17, 10) | rect_cells(12, 5, 20, 10) | rect_cells(13, 10, 19, 51)
+cavern_floor |= ellipse_cells((16, 20), 9, 9, wobble=0.15, seed=7)
+cavern_floor |= ellipse_cells((16, 33), 9, 9, wobble=0.15, seed=8)
+cavern_floor |= ellipse_cells((16, 46), 9, 7, wobble=0.15, seed=9)
+cavern_floor |= rect_cells(10, 45, 15, 51)  # room behind fragile block to push south into cart
+cavern_tiles, cavern_status, cavern_floor = field_tiles(MCH, MCW, cavern_floor)
+CAVERN_EXIT, CAVERN_ENTRY = (16, 1), (16, 2)
+CAVERN_HOIST_PLATE, CAVERN_HOIST_JOB = (16, 8), (13, 8)
+CAVERN_CART_HOME, CAVERN_BLOCK_HOME = (16, 48), (13, 48)
+CAVERN_OBSTRUCTION_XS = [13, 16, 20, 23, 27, 30, 34, 37, 41, 44]
+for x in range(CAVERN_HOIST_PLATE[1] + 1, CAVERN_CART_HOME[1] + 1):
+    cavern_tiles[16][x] = T('rail-ew')
+cavern_tiles[CAVERN_EXIT[0]][CAVERN_EXIT[1]] = T('cavern-exit')
+cavern_tiles[16][3] = T('cavern-landing')
+cavern_tiles[CAVERN_HOIST_PLATE[0]][CAVERN_HOIST_PLATE[1]] = T('hoist-plate')
+cavern_tiles[CAVERN_HOIST_JOB[0]][CAVERN_HOIST_JOB[1]] = T('hoist')
+cavern_tiles[CAVERN_CART_HOME[0]][CAVERN_CART_HOME[1]] = T('rail-ew', 'bw-ore-cart')
+cavern_tiles[CAVERN_BLOCK_HOME[0]][CAVERN_BLOCK_HOME[1]] = T('floor', 'bw-fragile-block')
+for idx, ox in enumerate(CAVERN_OBSTRUCTION_XS):
+    kind = 'bw-cavern-rubble' if idx % 2 == 0 else 'bw-cavern-boulder'
+    cavern_tiles[16][ox] = T('rail-ew', kind)
+cavern_reserved = {CAVERN_EXIT, CAVERN_ENTRY, (16, 3), CAVERN_HOIST_PLATE, CAVERN_HOIST_JOB, CAVERN_CART_HOME, CAVERN_BLOCK_HOME}
+cavern_reserved |= {(y, x) for y in range(11, 19) for x in range(46, 51)} | {(16, x) for x in range(8, 49)}
+decorate(cavern_tiles, edge_walls(cavern_tiles, cavern_floor, 1), ['rock', 'support', 'lantern'], 0.08, 5, cavern_reserved)
+CAVERN_SUPPLIES = [(14, 5), (18, 5), (10, 20), (22, 33)]
+
+################################################################
+# Woods field: a long winding trail from the camp (south-west edge) to a
+# clearing with the relay hut; curving branches reach the wreck field and the
+# entrance to the deep trident thicket.
 
 WH, WW = 46, 64
 woods_floor = line_cells(curve([(41, 2), (38, 9), (33, 13), (31, 20), (35, 26), (33, 32), (27, 36), (23, 38), (21, 42)]), 1)
 woods_floor |= ellipse_cells((21, 44), 6, 7.5, wobble=0.3, seed=3)
 woods_floor |= line_cells(curve([(17, 48), (12, 51), (8, 55), (7, 58)]), 1) | ellipse_cells((6, 58), 3.5, 4.5, wobble=0.25, seed=4)
+woods_floor |= line_cells([(6, 58), (6, 61)], 1)
 woods_floor |= line_cells(curve([(26, 45), (31, 48), (36, 49), (39, 52)]), 1) | ellipse_cells((40, 53), 4, 6.5, wobble=0.3, seed=5)
 woods_floor |= line_cells(curve([(22, 51), (25, 55), (23, 59)]), 1) | ellipse_cells((23, 60), 3, 2.5, wobble=0.2, seed=6)
 woods_floor |= line_cells(curve([(31, 20), (24, 16), (15, 19), (12, 26), (17, 32), (27, 36)]), 1)
 woods_tiles, woods_status, woods_floor = field_tiles(WH, WW, woods_floor)
 WOODS_DOOR, WOODS_LANDING = (41, 1), (41, 3)
-WOODS_DEPOT, WOODS_DEPOT_LANDING, MAST_JOB = (21, 44), (22, 44), (6, 58)
+WOODS_DEPOT, WOODS_DEPOT_LANDING = (21, 44), (22, 44)
+TRIDENT_DOOR, TRIDENT_BACK = (6, 61), (6, 58)
 depot(woods_tiles, WOODS_DEPOT)
 woods_tiles[WOODS_DOOR[0]][WOODS_DOOR[1]] = T('camp-door')
 woods_tiles[WOODS_LANDING[0]][WOODS_LANDING[1]] = T('trail-landing')
 woods_tiles[WOODS_DEPOT_LANDING[0]][WOODS_DEPOT_LANDING[1]] = T('clearing-landing')
-woods_tiles[MAST_JOB[0]][MAST_JOB[1]] = T('mast')
-woods_reserved = {WOODS_DOOR, WOODS_LANDING, WOODS_DEPOT_LANDING, MAST_JOB} | rect_cells(19, 42, 21, 46)
+woods_tiles[TRIDENT_DOOR[0]][TRIDENT_DOOR[1]] = T('trident-door')
+woods_reserved = {WOODS_DOOR, WOODS_LANDING, WOODS_DEPOT_LANDING, TRIDENT_DOOR, TRIDENT_BACK} | rect_cells(19, 42, 21, 46)
 trees = edge_walls(woods_tiles, woods_floor, 3)
 decorate(woods_tiles, trees, ['oak', 'pine', 'birch', 'pine'], 0.55, 2, woods_reserved)
 for (y, x) in [(39, 50), (41, 55), (38, 56), (42, 51)]:
     if (y, x) in woods_floor:
         woods_tiles[y][x] = T('wreck')
-for (y, x) in [(20, 40), (24, 46), (5, 56), (8, 60), (33, 18)]:
+for (y, x) in [(20, 40), (24, 46), (5, 56), (8, 59), (33, 18)]:
     if (y, x) in woods_floor and (y, x) not in woods_reserved:
         woods_tiles[y][x] = T('flower')
 WOODS_SUPPLIES = [(33, 13), (23, 38), (12, 26), (36, 49)]
+
+################################################################
+# Woods trident zone (separate dangerous stage): three parallel prongs guarded
+# by fast old-Bloopworld style prowlers. One prong holds the relay relic; each
+# prong ends with a return teleporter back to the start (or walk back).
+
+WTH, WTW = 48, 64
+WOODS_TRIDENT = 'woods-trident:0-0'
+trident_floor = rect_cells(22, 1, 26, 16) | ellipse_cells((24, 5), 4, 4)
+trident_floor |= rect_cells(6, 13, 42, 17)
+for py in (8, 24, 40):
+    trident_floor |= rect_cells(py - 2, 15, py + 2, 60) | ellipse_cells((py, 57), 3.5, 4.5)
+trident_tiles, trident_status, trident_floor = field_tiles(WTH, WTW, trident_floor)
+TRIDENT_EXIT, TRIDENT_ENTRY, TRIDENT_RETURN_LANDING = (24, 1), (24, 2), (24, 3)
+MAST_JOB = (40, 57)
+TRIDENT_RETURNS = [(8, 60), (24, 60), (40, 60)]
+trident_tiles[TRIDENT_EXIT[0]][TRIDENT_EXIT[1]] = T('trident-exit')
+trident_tiles[TRIDENT_RETURN_LANDING[0]][TRIDENT_RETURN_LANDING[1]] = T('trident-landing')
+trident_tiles[MAST_JOB[0]][MAST_JOB[1]] = T('mast')
+for pad in TRIDENT_RETURNS:
+    trident_tiles[pad[0]][pad[1]] = T('trident-return-pad')
+trident_reserved = {TRIDENT_EXIT, TRIDENT_ENTRY, TRIDENT_RETURN_LANDING, MAST_JOB, *TRIDENT_RETURNS}
+decorate(trident_tiles, edge_walls(trident_tiles, trident_floor, 2), ['oak', 'pine', 'birch', 'pine'], 0.6, 2, trident_reserved)
+for (y, x) in [(7, 56), (23, 56), (39, 55), (24, 14)]:
+    if (y, x) in trident_floor and (y, x) not in trident_reserved:
+        trident_tiles[y][x] = T('flower')
+TRIDENT_SUPPLIES = [(22, 6), (26, 6), (8, 34), (24, 34), (40, 34)]
 
 ################################################################
 # Underwater: the work region is the outside of Aquatic Hotel Blue. Service
@@ -512,8 +581,9 @@ def waiting_room(steps, staff_door, front):
     return r
 
 
-WAIT1_STEPS, WAIT2_STEPS = [(10, 4), (10, 12)], [(9, 4), (9, 12)]
+WAIT1_STEPS, WAIT2_STEPS = [(10, 12)], [(9, 4), (9, 12)]
 wait1 = waiting_room(WAIT1_STEPS, (6, 13), (6, 12, 'w-door-front-b'))
+wait1[10][4] = T('w-seat')
 wait1[WAIT_ENTRY[0]][WAIT_ENTRY[1]] = T('w-entry-1')
 wait2 = waiting_room(WAIT2_STEPS, (6, 2), (6, 3, 'w-door-front-r'))
 wait2[WAIT_ENTRY[0]][WAIT_ENTRY[1]] = T('w-entry-2')
@@ -544,9 +614,20 @@ area_list = [
          [transport(ROOM_EXIT, DEPTHS_FIELD, DEPTHS['dock_landing'])]),
 ]
 mines_field = area(MINES_FIELD, blueprint(mine_tiles, rounded_ground(mine_status), 'labor-rock', 'labor-tunnel'),
-                   [transport(MINE_DOOR, f'{MINES}:0-0', (12, 8)), transport(MINE_DEPOT, f'{MINES}:0-1', (12, 8))], safe=False)
+                   [transport(MINE_DOOR, f'{MINES}:0-0', (12, 8), allowed_teams=['sky-blue'], denied_message='Colony shelter · Sky Blue crew only.'),
+                    transport(MINE_DEPOT, f'{MINES}:0-1', (12, 8)),
+                    transport(CAVERN_DOOR, MINES_CAVERNS, CAVERN_ENTRY)], safe=False)
+mines_caverns = area(MINES_CAVERNS, blueprint(cavern_tiles, rounded_ground(cavern_status), 'labor-rock', 'labor-tunnel'),
+                     [transport(CAVERN_EXIT, MINES_FIELD, CAVERN_RETURN)], safe=False, load_strategy='Personal')
 woods_field = area(WOODS_FIELD, blueprint(woods_tiles, rounded_ground(woods_status), 'willow-moss', 'willow-path'),
-                   [transport(WOODS_DOOR, f'{WOODS}:0-0', (12, 8)), transport(WOODS_DEPOT, f'{WOODS}:0-1', (12, 8))], safe=False)
+                   [transport(WOODS_DOOR, f'{WOODS}:0-0', (12, 8), allowed_teams=['fuchsia'], denied_message='Relay camp · Fuchsia crew only.'),
+                    transport(WOODS_DEPOT, f'{WOODS}:0-1', (12, 8)),
+                    transport(TRIDENT_DOOR, WOODS_TRIDENT, TRIDENT_ENTRY)], safe=False)
+woods_trident = area(WOODS_TRIDENT, blueprint(trident_tiles, rounded_ground(trident_status), 'willow-moss', 'willow-path'),
+                     [transport(TRIDENT_EXIT, WOODS_FIELD, TRIDENT_BACK)]
+                     + [transport(pad, WOODS_TRIDENT, TRIDENT_RETURN_LANDING, confirmation=True, count_teleport=True, count_death=True)
+                        for pad in TRIDENT_RETURNS],
+                     safe=False)
 
 
 def depths_area(name, layout):
@@ -559,7 +640,7 @@ prototype_fields = [depths_area(f'depths-proto-{shape}:0-0', layout) for shape, 
 central_area = area(CENTRAL, blueprint(central, rounded_ground(central_status), 'transit-floor', 'transit-lane'))
 terminal_area = area(TERMINAL, blueprint(terminal, rounded_ground(terminal_status), 'terminal-carpet', 'terminal-runner'))
 wait_areas = [area(WAIT1, blueprint(wait1, primary='wait-carpet')), area(WAIT2, blueprint(wait2, primary='wait-floor'))]
-fields = [mines_field, woods_field, depths_field, *prototype_fields]
+fields = [mines_field, mines_caverns, woods_field, woods_trident, depths_field, *prototype_fields]
 
 ################################################################
 # Population
@@ -576,12 +657,18 @@ def region(y, x, height, width):
     return {'y': y, 'x': x, 'height': height, 'width': width}
 
 
-def hostile(id, name, appearance, health, interval, radius, damage):
+def hostile(id, name, appearance, health, interval, radius, damage, attack_radius=1):
     return {'id': id, 'name': name, 'team': 'wild', 'appearance': appearance, 'health': health, 'money': 0,
             'intervalMs': interval, 'lifetimeSeconds': 120,
             'program': [{'action': 'chase', 'ticks': 3, 'condition': 'player-nearby', 'radius': radius},
-                        {'action': 'attack', 'ticks': 1, 'condition': 'player-nearby', 'radius': 1, 'damage': damage},
+                        {'action': 'attack', 'ticks': 1, 'condition': 'player-nearby', 'radius': attack_radius, 'damage': damage},
                         {'action': 'wander', 'ticks': 1, 'condition': 'always'}]}
+
+
+def gas_hazard(id, name, appearance, interval, damage):
+    return {'id': id, 'name': name, 'team': 'wild', 'appearance': appearance, 'health': 100, 'money': 0,
+            'intervalMs': interval, 'lifetimeSeconds': 60, 'hazard': True,
+            'program': [{'action': 'wander', 'ticks': 1, 'condition': 'always', 'damage': damage}]}
 
 
 def ambient(id, name, appearance, interval, lifetime, program):
@@ -594,14 +681,19 @@ npcs = [
     willow['WILD_BLOOP'],
     hostile('rock-crawler', 'Rock crawler', 'labor-crawler r0 labor-rail-b thick', 60, 750, 5, 25),
     hostile('thornback', 'Thornback', 'woods-thorn r1 woods-bark-b thick', 50, 600, 6, 20),
+    hostile('thicket-prowler', 'Thicket prowler', 'prowler-red r1 prowler-trim-b thick', 100, 280, 8, 50, attack_radius=2),
     hostile('eel', 'Tube eel', 'depth-eel r1 depth-glow-b thin', 35, 380, 6, 15),
-    ambient('queuer', 'Traveller', 'transit-coat r1 transit-trim-b thin', 900, 10, [('north', 3), ('wait', 8)]),
-    ambient('arrival', 'Arriving traveller', 'transit-coat2 r1 transit-trim-b thin', 800, 14, [('north', 6), ('wander', 4)]),
-    ambient('sitter', 'Waiting traveller', 'transit-coat3 r1 transit-trim-b thin', 2000, 240, [('wait', 50)]),
-    ambient('cargo-drone', 'Cargo drone', 'transit-cargo r0 transit-trim-b med', 700, 600, [('east', 32), ('wait', 3), ('west', 32), ('wait', 3)]),
-    ambient('cleaner', 'Cleaning drone', 'transit-clean r1 transit-trim-b thin', 1300, 180, [('wander', 1)]),
-    ambient('attendant', 'Terminal attendant', 'terminal-suit r1 terminal-gold-b thin', 1500, 200, [('wander', 1), ('wait', 2)]),
-    ambient('patron', 'Homeworld traveller', 'terminal-gold r1 terminal-suit-b med', 1100, 16, [('east', 6), ('wait', 4), ('west', 6)]),
+    gas_hazard('cave-gas', 'Cave gas', 'cave-gas trsp60 r1', 240, 20),
+    ambient('queuer', 'Traveller', 'transit-coat r1 transit-trim-b thin', 850, 60, [('north', 16), ('wait', 5), ('north', 2), ('despawn', 1)]),
+    ambient('arrival-mines', 'Arriving traveller', 'transit-coat2 r1 transit-trim-b thin', 750, 60, [('north', 9), ('east', 8), ('north', 9), ('despawn', 1)]),
+    ambient('arrival-woods', 'Arriving traveller', 'transit-coat2 r1 transit-trim-b thin', 750, 60, [('north', 9), ('east', 18), ('north', 9), ('despawn', 1)]),
+    ambient('arrival-depths', 'Arriving traveller', 'transit-coat2 r1 transit-trim-b thin', 750, 60, [('north', 9), ('west', 16), ('north', 9), ('despawn', 1)]),
+    ambient('arrival-terminal', 'Arriving traveller', 'transit-coat2 r1 transit-trim-b thin', 750, 60, [('north', 9), ('west', 10), ('north', 9), ('despawn', 1)]),
+    ambient('sitter', 'Waiting traveller', 'transit-coat3 r1 transit-trim-b thin', 2000, 3600, [('wait', 50)]),
+    ambient('cargo-drone', 'Cargo drone', 'transit-cargo r0 transit-trim-b med', 700, 3600, [('east', 32), ('wait', 3), ('west', 32), ('wait', 3)]),
+    ambient('cleaner', 'Cleaning drone', 'transit-clean r1 transit-trim-b thin', 1300, 3600, [('wander', 1)]),
+    ambient('attendant', 'Terminal attendant', 'terminal-suit r1 terminal-gold-b thin', 1500, 3600, [('wander', 1), ('wait', 2)]),
+    ambient('patron', 'Homeworld traveller', 'terminal-gold r1 terminal-suit-b med', 900, 60, [('north', 9), ('east', 6), ('north', 4), ('despawn', 1)]),
 ]
 
 spawns = list(willow['spawns'])
@@ -616,38 +708,64 @@ for stage, label, supplies in [(MINES_FIELD, 'mines', MINE_SUPPLIES), (WOODS_FIE
     for i, point in enumerate(supplies):
         kind = 'powerup' if i % 2 == 0 else 'boost'
         spawns.append(spawn(f'{label}-supply-{i}', stage, kind, point, interval=35, amount=2))
+for i, point in enumerate(CAVERN_SUPPLIES):
+    kind = 'boost' if i == 1 else 'powerup'
+    spawns.append(spawn(f'caverns-supply-{i}', MINES_CAVERNS, kind, point, interval=16 if kind == 'powerup' else 22, amount=2))
+for i, point in enumerate(TRIDENT_SUPPLIES):
+    kind = 'boost' if i % 2 == 1 else 'powerup'
+    spawns.append(spawn(f'trident-supply-{i}', WOODS_TRIDENT, kind, point, interval=18, amount=2))
 spawns += [spawn(f'mines-nook-ore-{i}', MINES_FIELD, 'item', nook, interval=50, amount=2, item='ore') for i, nook in enumerate(MINE_NOOKS)]
 spawns += [
+    spawn('mines-north-geode', MINES_FIELD, 'item', (4, HUB_X + 2), interval=60, item='geode'),
     spawn('mines-gallery-geodes', MINES_FIELD, 'item', interval=75, item='geode', randomPosition=True, region=region(30, HUB_X - 14, 9, 16), minPlayerDistance=3, maxAlive=2),
     spawn('mines-seam-crawlers', MINES_FIELD, 'npc', interval=20, npc='rock-crawler', randomPosition=True, region=region(1, HUB_X - 4, 13, 9), minPlayerDistance=4, maxAlive=2),
     spawn('mines-drift-crawlers', MINES_FIELD, 'npc', interval=30, npc='rock-crawler', randomPosition=True, region=region(14, 8, 12, 30), minPlayerDistance=5, maxAlive=2),
     spawn('mines-gallery-crawlers', MINES_FIELD, 'npc', interval=30, npc='rock-crawler', randomPosition=True, region=region(29, HUB_X - 14, 10, 18), minPlayerDistance=5, maxAlive=2),
+    spawn('caverns-gas-west', MINES_CAVERNS, 'npc', interval=10, npc='cave-gas', randomPosition=True, region=region(8, 13, 17, 11), minPlayerDistance=4, count=2, maxAlive=4, lifetimeSeconds=60),
+    spawn('caverns-gas-mid', MINES_CAVERNS, 'npc', interval=10, npc='cave-gas', randomPosition=True, region=region(8, 25, 17, 12), minPlayerDistance=4, count=2, maxAlive=4, lifetimeSeconds=60),
+    spawn('caverns-gas-east', MINES_CAVERNS, 'npc', interval=10, npc='cave-gas', randomPosition=True, region=region(8, 38, 17, 12), minPlayerDistance=4, count=2, maxAlive=4, lifetimeSeconds=60),
     spawn('woods-wreck-salvage', WOODS_FIELD, 'item', interval=35, item='salvage', randomPosition=True, region=region(35, 46, 10, 14), minPlayerDistance=3, maxAlive=3),
     spawn('woods-loop-salvage', WOODS_FIELD, 'item', interval=60, item='salvage', randomPosition=True, region=region(11, 10, 22, 10), minPlayerDistance=3, maxAlive=1),
     spawn('woods-trail-thornbacks', WOODS_FIELD, 'npc', interval=28, npc='thornback', randomPosition=True, region=region(24, 8, 20, 36), minPlayerDistance=5, maxAlive=2),
     spawn('woods-wreck-thornbacks', WOODS_FIELD, 'npc', interval=25, npc='thornback', randomPosition=True, region=region(33, 44, 12, 16), minPlayerDistance=5, maxAlive=2),
     spawn('woods-mast-thornbacks', WOODS_FIELD, 'npc', interval=30, npc='thornback', randomPosition=True, region=region(2, 50, 12, 13), minPlayerDistance=4, maxAlive=1),
+    spawn('trident-prowlers-north', WOODS_TRIDENT, 'npc', interval=18, npc='thicket-prowler', randomPosition=True, region=region(5, 20, 7, 36), minPlayerDistance=6, count=2, maxAlive=3),
+    spawn('trident-prowlers-mid', WOODS_TRIDENT, 'npc', interval=18, npc='thicket-prowler', randomPosition=True, region=region(21, 20, 7, 36), minPlayerDistance=6, count=2, maxAlive=3),
+    spawn('trident-prowlers-south', WOODS_TRIDENT, 'npc', interval=18, npc='thicket-prowler', randomPosition=True, region=region(37, 20, 7, 36), minPlayerDistance=6, count=2, maxAlive=3),
+    spawn('trident-north-salvage', WOODS_TRIDENT, 'item', (7, 56), interval=45, item='salvage', amount=2),
+    spawn('trident-mid-salvage', WOODS_TRIDENT, 'item', (23, 56), interval=45, item='salvage', amount=2),
     spawn('depths-filters', DEPTHS_FIELD, 'item', interval=45, item='filter', randomPosition=True, region=region(1, 1, DH - 2, DW - 2), minPlayerDistance=4, maxAlive=3),
     spawn('depths-eels', DEPTHS_FIELD, 'npc', interval=18, npc='eel', randomPosition=True, region=region(1, 1, DH - 2, DW - 2), minPlayerDistance=5, count=2, maxAlive=4),
 ]
-for i, door in enumerate(LINE_BOOTHS.values()):
-    spawns.append(spawn(f'central-queue-{i}', CENTRAL, 'npc', (door[0] + 4, door[1]), interval=12, npc='queuer', lifetimeSeconds=10))
-spawns.append(spawn('central-queue-continuity', CENTRAL, 'npc', (CONTINUITY_DESK[0] + 4, CONTINUITY_DESK[1]), interval=14, npc='queuer', lifetimeSeconds=10))
+AMBIENT_WALKERS = [
+    (CENTRAL, CENTRAL_PADS['mines'], 'queuer', (5, 8)),
+    (CENTRAL, CENTRAL_PADS['woods'], 'queuer', (5, 16)),
+    (CENTRAL, CENTRAL_PADS['underwater'], 'queuer', (5, 24)),
+    (CENTRAL, CENTRAL_PADS['terminal'], 'queuer', (5, 34)),
+    (CENTRAL, CENTRAL_PADS['mines'], 'arrival-mines', (5, 16)),
+    (CENTRAL, CENTRAL_PADS['woods'], 'arrival-woods', (5, 34)),
+    (CENTRAL, CENTRAL_PADS['underwater'], 'arrival-depths', (5, 8)),
+    (CENTRAL, CENTRAL_PADS['terminal'], 'arrival-terminal', (5, 24)),
+    (TERMINAL, TERMINAL_PAD, 'patron', (5, 16)),
+]
 for i, pad in enumerate(CENTRAL_PADS.values()):
-    spawns.append(spawn(f'central-arrival-{i}', CENTRAL, 'npc', pad, interval=16 + 3 * i, npc='arrival', lifetimeSeconds=14))
+    spawns.append(spawn(f'central-queue-{i}', CENTRAL, 'npc', pad, interval=22 + 3 * i, npc='queuer', lifetimeSeconds=60))
+for i, (pad, npc_id) in enumerate([(CENTRAL_PADS['mines'], 'arrival-mines'), (CENTRAL_PADS['woods'], 'arrival-woods'),
+                                    (CENTRAL_PADS['underwater'], 'arrival-depths'), (CENTRAL_PADS['terminal'], 'arrival-terminal')]):
+    spawns.append(spawn(f'central-arrival-{i}', CENTRAL, 'npc', pad, interval=18 + 3 * i, npc=npc_id, lifetimeSeconds=60))
 for i, seat in enumerate(CENTRAL_SEATS[:5]):
-    spawns.append(spawn(f'central-seat-{i}', CENTRAL, 'npc', seat, interval=45, npc='sitter', lifetimeSeconds=240))
+    spawns.append(spawn(f'central-seat-{i}', CENTRAL, 'npc', seat, interval=60, npc='sitter', lifetimeSeconds=3600))
 spawns += [
-    spawn('central-cargo', CENTRAL, 'npc', CARGO_START, interval=30, npc='cargo-drone', lifetimeSeconds=600),
-    spawn('central-cleaners', CENTRAL, 'npc', interval=60, npc='cleaner', randomPosition=True, region=region(12, 4, 6, 36), maxAlive=2, lifetimeSeconds=180),
-    spawn('terminal-attendants', TERMINAL, 'npc', interval=50, npc='attendant', randomPosition=True, region=region(6, 4, 15, 16), maxAlive=2, lifetimeSeconds=200),
-    spawn('terminal-patrons', TERMINAL, 'npc', (18, 6), interval=20, npc='patron', lifetimeSeconds=16),
+    spawn('central-cargo', CENTRAL, 'npc', CARGO_START, interval=60, npc='cargo-drone', lifetimeSeconds=3600),
+    spawn('central-cleaners', CENTRAL, 'npc', interval=60, npc='cleaner', randomPosition=True, region=region(12, 4, 6, 36), maxAlive=2, lifetimeSeconds=3600),
+    spawn('terminal-attendants', TERMINAL, 'npc', interval=60, npc='attendant', randomPosition=True, region=region(6, 4, 15, 16), maxAlive=2, lifetimeSeconds=3600),
+    spawn('terminal-patrons', TERMINAL, 'npc', TERMINAL_PAD, interval=24, npc='patron', lifetimeSeconds=60),
 ]
 for i, seat in enumerate(TERMINAL_SEATS[:2]):
-    spawns.append(spawn(f'terminal-seat-{i}', TERMINAL, 'npc', seat, interval=60, npc='sitter', lifetimeSeconds=240))
+    spawns.append(spawn(f'terminal-seat-{i}', TERMINAL, 'npc', seat, interval=60, npc='sitter', lifetimeSeconds=3600))
 for stage in [WAIT1, WAIT2]:
     for i, seat in enumerate(WAIT_SEATS[:3]):
-        spawns.append(spawn(f'{stage.replace(":", "-")}-seat-{i}', stage, 'npc', seat, interval=40, npc='sitter', lifetimeSeconds=240))
+        spawns.append(spawn(f'{stage.replace(":", "-")}-seat-{i}', stage, 'npc', seat, interval=60, npc='sitter', lifetimeSeconds=3600))
 
 ################################################################
 # Story: items, services, travel, regions, jobs
@@ -683,13 +801,20 @@ def route(id, label, frm, to, cls, price, dest=None, wait=None, operator='', req
 
 
 routes = [
-    # Lines into the work regions are free (no worker is ever stranded at the
-    # station); leaving work costs a fare.
+    # Lines into the work regions offer free instant cheap service (no worker is
+    # ever stranded at the station) alongside paid standard waiting-room service;
+    # leaving work costs a fare.
     route('central-mines', 'Colony line', 'central', 'mines', 'cheap', 0, at(f'{MINES}:0-1', PAD)),
+    route('central-mines-standard', 'Colony line · standard service', 'central', 'mines', 'standard', STANDARD_WORK_FARE,
+          at(f'{MINES}:0-1', PAD), at(WAIT1, WAIT_ENTRY), operator='Continuity Transit'),
     route('mines-central', 'Colony line to Central', 'mines', 'central', 'cheap', CHEAP_FARE, at(CENTRAL, CENTRAL_PADS['mines'])),
     route('central-woods', 'Relay line', 'central', 'woods', 'cheap', 0, at(f'{WOODS}:0-1', PAD)),
+    route('central-woods-standard', 'Relay line · standard service', 'central', 'woods', 'standard', STANDARD_WORK_FARE,
+          at(f'{WOODS}:0-1', PAD), at(WAIT1, WAIT_ENTRY), operator='Continuity Transit'),
     route('woods-central', 'Relay line to Central', 'woods', 'central', 'cheap', CHEAP_FARE, at(CENTRAL, CENTRAL_PADS['woods'])),
     route('central-underwater', 'Pressure line', 'central', 'underwater', 'cheap', 0, at(f'{DEPTH_ROOMS}:0-1', PAD)),
+    route('central-underwater-standard', 'Pressure line · standard service', 'central', 'underwater', 'standard', STANDARD_WORK_FARE,
+          at(f'{DEPTH_ROOMS}:0-1', PAD), at(WAIT1, WAIT_ENTRY), operator='Continuity Transit'),
     route('underwater-central', 'Pressure line to Central', 'underwater', 'central', 'cheap', DEPTHS_FARE, at(CENTRAL, CENTRAL_PADS['underwater'])),
     route('central-terminal', 'Standard service to the Homeworld Terminal', 'central', 'terminal', 'standard', STANDARD_FARE,
           at(TERMINAL, TERMINAL_PAD), at(WAIT1, WAIT_ENTRY), operator='Continuity Transit'),
@@ -702,21 +827,21 @@ routes = [
 ]
 regions = [
     {'id': 'mines', 'name': 'Mining colony', 'safety': 'mixed', 'x': 16, 'y': 28,
-     'stages': [f'{MINES}:0-0', f'{MINES}:0-1', MINES_FIELD],
-     'description': 'Cold drifts and warm shelters. The long drift links the colony shelter to the drop-off; the deep seam and geode gallery branch from the plaza.',
-     'services': ['Respawn office', 'Assay shop', 'Drop-off departures']},
+     'stages': [f'{MINES}:0-0', f'{MINES}:0-1', MINES_FIELD, MINES_CAVERNS],
+     'description': 'Cold drifts and warm shelters. The long drift links the colony shelter to the drop-off; gas-filled caverns lie east.',
+     'services': ['Respawn office', 'Assay shop', 'Drop-off departures & buyer']},
     {'id': 'woods', 'name': 'Relay woods', 'safety': 'mixed', 'x': 16, 'y': 74,
-     'stages': [f'{WOODS}:0-0', f'{WOODS}:0-1', WOODS_FIELD],
-     'description': 'Dense woods around winding trails. Old relays keep the network talking; thornbacks keep the trails honest.',
-     'services': ['Respawn office', 'Salvage buyer', 'Relay hut departures']},
+     'stages': [f'{WOODS}:0-0', f'{WOODS}:0-1', WOODS_FIELD, WOODS_TRIDENT],
+     'description': 'Dense woods around winding trails. The deep trident thicket holds the lost relay beyond fierce prowlers.',
+     'services': ['Respawn office', 'Salvage buyer', 'Relay hut departures & buyer']},
     {'id': 'underwater', 'name': 'Pressure depths', 'safety': 'mixed', 'x': 46, 'y': 90,
      'stages': [f'{DEPTH_ROOMS}:0-0', f'{DEPTH_ROOMS}:0-1', DEPTHS_FIELD, *[f['name'] for f in prototype_fields]],
      'description': 'Service tubes wrapped around something large and warmly lit. The crews keep its air and pressure right.',
-     'services': ['Respawn office (purchase)', 'Parts exchange', 'Maintenance dock departures']},
+     'services': ['Respawn office (purchase)', 'Parts exchange', 'Maintenance dock departures & buyer']},
     {'id': 'central', 'name': 'Central Station', 'safety': 'safe', 'x': 48, 'y': 56,
      'stages': [CENTRAL, WAIT1],
-     'description': 'The busy hub. Line booths sell cheap service to the work regions; Continuity Transit sells standard service onward.',
-     'services': ['Cheap service to the work regions', 'Standard service to the Homeworld Terminal']},
+     'description': 'The busy hub. Line booths offer free cheap service and paid standard service to work regions; Continuity Transit serves the Terminal.',
+     'services': ['Cheap & standard service to work regions', 'Standard service to the Homeworld Terminal']},
     {'id': 'terminal', 'name': 'Homeworld Terminal', 'safety': 'safe', 'x': 84, 'y': 38,
      'stages': [TERMINAL, WAIT2],
      'description': 'Quiet carpet, gold trim and a lounge you can only look into. Homeworld passage boards here, by reservation.',
@@ -729,13 +854,14 @@ regions = [
      'description': 'A homeworld of soft snow and heated rooms.'},
 ]
 jobs = [
-    {'id': 'hoist-load', 'label': 'Deep seam hoist', 'item': 'seam-crystal',
-     'brief': 'The deep seam has a loaded ore cart. Push it south along the rails onto the hoist plate, then send the load up. The foreman pays in crystal.',
-     'placed': [{'name': 'ore-cart', 'stage': MINES_FIELD, 'y': HOIST_PLATE[0], 'x': HOIST_PLATE[1]}],
-     'reset': [{'name': 'ore-cart', 'stage': MINES_FIELD, 'y': CART_HOME[0], 'x': CART_HOME[1]}]},
-    {'id': 'relay-repair', 'label': 'Dead relay mast', 'item': 'relay-tag',
-     'brief': 'This relay went dark in the last storm. Bring five pieces of relay salvage from the woods and wire it back up.',
-     'deliver': [{'item': 'salvage', 'quantity': 5}]},
+    {'id': 'hoist-load', 'label': 'Deep cavern hoist', 'item': 'seam-crystal',
+     'brief': 'Push the fragile block south into the empty mine cart, clear the track ahead, and roll the loaded cart west onto the hoist plate. Keep blasts clear of the fragile load.',
+     'placed': [{'name': 'ore-cart', 'state': 'loaded', 'stage': MINES_CAVERNS, 'y': CAVERN_HOIST_PLATE[0], 'x': CAVERN_HOIST_PLATE[1]}],
+     'reset': [{'name': 'ore-cart', 'stage': MINES_CAVERNS, 'y': CAVERN_CART_HOME[0], 'x': CAVERN_CART_HOME[1]},
+               {'name': 'fragile-block', 'stage': MINES_CAVERNS, 'y': CAVERN_BLOCK_HOME[0], 'x': CAVERN_BLOCK_HOME[1]}],
+     'obstructions': {'stage': MINES_CAVERNS, 'keep': 5, 'spots': [{'y': 16, 'x': x} for x in CAVERN_OBSTRUCTION_XS]}},
+    {'id': 'relay-repair', 'label': 'Deep thicket relay', 'item': 'relay-tag',
+     'brief': 'You reached the lost relay mast at the end of the thicket prong. Claim the brass tag and return—on foot, or via the return pad.'},
     {'id': 'pressure-restore', 'label': 'Pressure board', 'item': 'service-badge',
      'brief': 'Guest-level pressure is low. Push both valve wheels onto their sockets, then restore pressure from this board. Hotel Blue issues a service badge to crews who do.',
      'placed': [{'name': n, 'stage': DEPTHS_FIELD, 'y': v[2][0], 'x': v[2][1]} for n, v in zip(DEPTHS['names'], DEPTHS['valves'])],
@@ -749,33 +875,33 @@ def point(id, kind, label, stage, p, **extra):
     return value
 
 
-SHELTER_BOARD = 'Cheap service from your drop-off reaches Central Station. Standard service, homeworld passage and more depart from there.'
+DROP_BOARD = 'Cheap service reaches Central Station. Standard service, homeworld passage and more depart from there.'
 service_points = []
 for prefix, stage, buyer, region_id in [('mines', f'{MINES}:0-0', 'Assay shop', 'mines'), ('woods', f'{WOODS}:0-0', 'Salvage buyer', 'woods'), ('depths', f'{DEPTH_ROOMS}:0-0', 'Parts exchange', 'underwater')]:
-    departure = next(r['id'] for r in routes if r['from'] == region_id)
     service_points += [
         point(f'{prefix}-office', 'respawn', 'Respawn office', stage, (4, 4)),
         point(f'{prefix}-buyer', 'buyer', buyer, stage, (4, 11), reward='first-shift'),
-        point(f'{prefix}-board', 'board', 'Transit board', stage, (4, 8), routes=[departure, 'central-terminal', 'terminal-paradise'],
-              reveals=['central'] + (['hotel'] if region_id == 'underwater' else []),
-              text=SHELTER_BOARD + ('\n\nAQUATIC HOTEL BLUE · Maintenance contract. Crews: keep guest-level pressure steady.' if region_id == 'underwater' else '')),
     ]
-for prefix, stage, region_id in [('mines', f'{MINES}:0-1', 'mines'), ('woods', f'{WOODS}:0-1', 'woods'), ('depths', f'{DEPTH_ROOMS}:0-1', 'underwater')]:
+for prefix, stage, buyer, region_id in [('mines', f'{MINES}:0-1', 'Assay counter', 'mines'), ('woods', f'{WOODS}:0-1', 'Salvage counter', 'woods'), ('depths', f'{DEPTH_ROOMS}:0-1', 'Dock exchange', 'underwater')]:
     departure = next(r['id'] for r in routes if r['from'] == region_id)
     service_points += [
         point(f'{prefix}-departures', 'departure', 'Departures · cheap service', stage, (4, 8), routes=[departure],
               text='Cheap service: instant, no waiting room. Your belongings travel with you.'),
-        point(f'{prefix}-drop-board', 'board', 'Transit board', stage, (6, 4), routes=[departure, 'central-terminal'], reveals=['central']),
+        point(f'{prefix}-drop-buyer', 'buyer', buyer, stage, (4, 11), reward='first-shift'),
+        point(f'{prefix}-drop-board', 'board', 'Transit board', stage, (6, 4), routes=[departure, 'central-terminal', 'terminal-paradise'],
+              reveals=['central'] + (['hotel'] if region_id == 'underwater' else []),
+              text=DROP_BOARD + ('\n\nAQUATIC HOTEL BLUE · Maintenance contract. Crews: keep guest-level pressure steady.' if region_id == 'underwater' else '')),
     ]
 service_points += [
-    point('mines-hoist', 'job', 'Deep seam hoist', MINES_FIELD, HOIST_JOB, job='hoist-load'),
-    point('woods-mast', 'job', 'Dead relay mast', WOODS_FIELD, MAST_JOB, job='relay-repair'),
+    point('mines-hoist', 'job', 'Deep cavern hoist', MINES_CAVERNS, CAVERN_HOIST_JOB, job='hoist-load'),
+    point('woods-mast', 'job', 'Lost relay mast', WOODS_TRIDENT, MAST_JOB, job='relay-repair'),
     point('depths-panel', 'job', 'Pressure board', DEPTHS_FIELD, DEPTHS['job'], job='pressure-restore'),
 ]
 for region_id, door in LINE_BOOTHS.items():
     name = {'mines': 'Colony line', 'woods': 'Relay line', 'underwater': 'Pressure line'}[region_id]
-    service_points.append(point(f'central-{region_id}-line', 'departure', name, CENTRAL, door, routes=[f'central-{region_id}'],
-                                text='Crew service: instant, no waiting room, and free. The work will not do itself.'))
+    service_points.append(point(f'central-{region_id}-line', 'departure', name, CENTRAL, door,
+                                routes=[f'central-{region_id}', f'central-{region_id}-standard'],
+                                text='Crew service: cheap instant service is free; standard waiting-room service is $20.'))
 service_points += [
     point('central-continuity', 'departure', 'Continuity Transit · Standard service', CENTRAL, CONTINUITY_DESK, routes=['central-terminal'],
           text='Standard service keeps you comfortable in our lounge until your arrival is confirmed. Return transfers from the terminal are complimentary.'),
@@ -787,12 +913,10 @@ service_points += [
     point('terminal-meridian', 'departure', 'Meridian Transfer · Returns', TERMINAL, MERIDIAN_DESK, routes=['terminal-central'],
           text='Your return to Central Station is included with your standard fare.'),
     point('terminal-board', 'board', 'Homeworld departures', TERMINAL, TERMINAL_BOARD, routes=['terminal-paradise', 'terminal-winter', 'terminal-central'], reveals=['paradise', 'winter']),
-    point('wait1-ticket', 'step', 'Take a number', WAIT1, WAIT1_STEPS[0], action='Take a number',
-          text='Your number is 0417. Please wait comfortably; you will be called to the transfer booth.'),
-    point('wait1-agreement', 'step', 'Standard service agreement', WAIT1, WAIT1_STEPS[1], action='Sign',
+    point('wait1-agreement', 'step', 'Standard service agreement', WAIT1, WAIT1_STEPS[0], action='Sign',
           text='Your belongings have been transmitted ahead and await you on arrival.\n\nYou will remain in this lounge until your arrival is confirmed. After confirmation, your lounge session ends in accordance with section 4(b).'),
-    point('wait1-booth', 'transfer', 'Transfer booth', WAIT1, WAIT_BOOTH, requires=['wait1-ticket', 'wait1-agreement'],
-          text='Now serving 0417.'),
+    point('wait1-booth', 'transfer', 'Transfer booth', WAIT1, WAIT_BOOTH, requires=['wait1-agreement'],
+          text='Please confirm once you have signed the agreement.'),
     point('wait2-scanner', 'step', 'Identity scanner', WAIT2, WAIT2_STEPS[0], action='Scan',
           text='Scan accepted. Your transfer has been routed.'),
     point('wait2-cohort', 'step', 'Cohort slips', WAIT2, WAIT2_STEPS[1], action='Collect slip',
@@ -888,9 +1012,31 @@ for a in all_areas:
 assert {team for s in services for team in s.get('teams', [])} == {'sky-blue', 'fuchsia'}
 assert not next(s for s in services if s['id'] == 'underwater').get('teams'), 'Underwater is never a default start'
 assert all(not by_stage[p['stage']]['safe'] for p in service_points if p['kind'] == 'job'), 'Jobs are dangerous work'
-# The cart travels in a straight line from its home to the hoist plate.
-for y in range(CART_PUSH[0], HOIST_PLATE[0] + 1):
-    assert walk(mine_tiles[y][HUB_X]), f'Cart route blocked at {y}'
+# The cart travels straight west along the cavern track from home to hoist plate,
+# and the fragile block can be pushed south from behind its home into the cart.
+for x in range(CAVERN_HOIST_PLATE[1], CAVERN_CART_HOME[1] + 1):
+    assert walk(cavern_tiles[16][x]), f'Cavern cart track blocked at x={x}'
+for y in range(CAVERN_BLOCK_HOME[0] - 1, CAVERN_CART_HOME[0] + 1):
+    assert walk(cavern_tiles[y][CAVERN_BLOCK_HOME[1]]), f'Block loading lane blocked at y={y}'
+for y in (14, 15, 17, 18):
+    for x in range(10, 51):
+        assert walk(cavern_tiles[y][x]), f'Cavern bypass corridor blocked at ({y},{x})'
+# Verify every ambient walker walks strictly walkable tiles and despawns on a door.
+npc_by_id = {n['id']: n for n in npcs}
+deltas = {'north': (-1, 0), 'south': (1, 0), 'east': (0, 1), 'west': (0, -1)}
+for stage_name, start, npc_id, door in AMBIENT_WALKERS:
+    y, x = start
+    assert walk(cell(stage_name, (y, x))), f'Walker {npc_id} starts on blocked tile {(y, x)}'
+    prog = npc_by_id[npc_id]['program']
+    assert prog[-1]['action'] == 'despawn', f'Walker {npc_id} must end by despawning'
+    for step in prog:
+        if step['action'] in deltas:
+            dy, dx = deltas[step['action']]
+            for _ in range(step['ticks']):
+                y += dy
+                x += dx
+                assert walk(cell(stage_name, (y, x))), f'Walker {npc_id} hit obstacle at {(y, x)} in {stage_name}'
+    assert (y, x) == door, f'Walker {npc_id} ended at {(y, x)}, expected door {door}'
 for layout in depths.values():
     seen = reachable(layout['tiles'], walk, layout['landing'])
     assert layout['dock_landing'] in seen and layout['job'] in seen
@@ -915,7 +1061,9 @@ write('spaces/labor-mines.json', space(MINES, area_list[0:2], 16))
 write('spaces/labor-woods.json', space(WOODS, area_list[2:4], 16))
 write('spaces/labor-depths.json', space(DEPTH_ROOMS, area_list[4:6], 16))
 write('spaces/mines-field.json', space('mines-field', [mines_field], MH, MW, 'plane'))
+write('spaces/mines-caverns.json', space('mines-caverns', [mines_caverns], MCH, MCW, 'plane'))
 write('spaces/woods-field.json', space('woods-field', [woods_field], WH, WW, 'plane'))
+write('spaces/woods-trident.json', space('woods-trident', [woods_trident], WTH, WTW, 'plane'))
 write('spaces/depths-field.json', space('depths-field', [depths_field], DH, DW, 'plane'))
 for f in prototype_fields:
     write(f'spaces/{f["name"].split(":")[0]}.json', space(f['name'].split(':')[0], [f], DH, DW, 'plane'))
@@ -923,8 +1071,21 @@ write('spaces/transit-central.json', space('transit-central', [central_area], CH
 write('spaces/transit-terminal.json', space('transit-terminal', [terminal_area], TH, TW, 'plane'))
 write('spaces/transit-wait.json', space('transit-wait', wait_areas, 16))
 write('interactables/bloopworld.json', [
-    {'id': 'bw-ore-cart', 'name': 'ore-cart', 'setName': 'bloopworld', 'cssClass': 'labor-ore r0 labor-rail-b thick',
+    {'id': 'bw-ore-cart', 'name': 'ore-cart', 'setName': 'bloopworld',
+     'state': 'empty', 'defaultState': 'empty',
+     'states': {
+         'empty': {'cssClass': 'labor-plate r0 labor-rail-b thick', 'pushable': True, 'walkable': False, 'fragile': False,
+                   'reactionRules': [{'reactsWith': 'interactableHasName', 'reactsWithArgs': ['fragile-block'], 'reaction': 'loadOreCart'}]},
+         'loaded': {'cssClass': 'labor-seam r0 labor-rail-b thick', 'pushable': True, 'walkable': False, 'fragile': True},
+     },
+     'cssClass': 'labor-plate r0 labor-rail-b thick',
      'pushable': True, 'walkable': False, 'fragile': False, 'reactions': ''},
+    {'id': 'bw-fragile-block', 'name': 'fragile-block', 'setName': 'bloopworld', 'cssClass': 'labor-seam r1 labor-amber-b thick',
+     'pushable': True, 'walkable': False, 'fragile': True, 'reactions': ''},
+    {'id': 'bw-cavern-rubble', 'name': 'cavern-rubble', 'setName': 'bloopworld', 'cssClass': 'rubble-rock r0 labor-rail-b thick',
+     'pushable': False, 'walkable': False, 'fragile': True, 'reactions': ''},
+    {'id': 'bw-cavern-boulder', 'name': 'cavern-boulder', 'setName': 'bloopworld', 'cssClass': 'labor-rock r1 labor-rail-b med',
+     'pushable': True, 'walkable': False, 'fragile': True, 'reactions': ''},
     {'id': 'bw-valve-wheel-west', 'name': 'valve-wheel-west', 'setName': 'bloopworld', 'cssClass': 'depth-glow r1 depth-badge-b thick',
      'pushable': True, 'walkable': False, 'fragile': False, 'reactions': ''},
     {'id': 'bw-valve-wheel-east', 'name': 'valve-wheel-east', 'setName': 'bloopworld', 'cssClass': 'depth-glow r1 depth-badge-b thick',

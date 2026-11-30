@@ -747,5 +747,40 @@
     "G": 127,
     "B": 143,
     "A": ""
+  },
+  {
+    "cssClassName": "cave-gas",
+    "R": 166,
+    "G": 216,
+    "B": 84,
+    "A": ""
+  },
+  {
+    "cssClassName": "rubble-rock",
+    "R": 93,
+    "G": 83,
+    "B": 74,
+    "A": ""
+  },
+  {
+    "cssClassName": "prowler-red",
+    "R": 217,
+    "G": 72,
+    "B": 59,
+    "A": ""
+  },
+  {
+    "cssClassName": "prowler-trim",
+    "R": 107,
+    "G": 25,
+    "B": 25,
+    "A": ""
+  },
+  {
+    "cssClassName": "trident-pad",
+    "R": 127,
+    "G": 217,
+    "B": 184,
+    "A": ""
   }
 ]
