@@ -31,6 +31,7 @@ High-level architecture reference for agents and contributors.
 ## Operational Notes
 - Keep design changes in tools and runtime behavior changes in server aligned.
 - Server is used by multiple players concurrently, changes must prioritize stability then performance.
+- Gameplay synchronization objects are stable for a player's lifetime: death clears `Actions` in place, interactable state is read under its tile lock, and asynchronous damage skips HUD writes once logout makes the player intangible.
 - Prefer focused tests near changed packages before broad test runs.
 - Droplet releases are activated by `/opt/openworld/bin/deploy-openworld.sh`, which restarts the configured systemd unit after updating `/opt/openworld/current`; changes to the repository copy must also be installed into `/opt/openworld/bin`.
 

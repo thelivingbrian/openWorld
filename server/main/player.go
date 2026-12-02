@@ -100,7 +100,7 @@ func handleDeath(player *Player) {
 	player.zeroKillStreak()
 	player.setHat("")
 	player.setIcon()
-	player.actions = createDefaultActions() // problematic, -> setDefaultActions(player)
+	player.actions.reset()
 
 	stage := player.fetchStageSync(infirmaryStagenameForPlayer(player))
 	y, x := infirmaryCoordsForPlayer(player)

@@ -285,9 +285,20 @@ func damagePlayerAndHandleDeath(player *Player, dmg int) bool {
 	if fatal {
 		handleDeath(player)
 	} else {
-		player.updatePlayerHud()
+		updateHudIfTangible(player)
 	}
 	return fatal
+}
+
+// Damage can arrive while logout is closing the player's update channel.
+func updateHudIfTangible(player *Player) {
+	if !player.tangibilityLock.TryLock() {
+		return
+	}
+	defer player.tangibilityLock.Unlock()
+	if player.tangible {
+		player.updatePlayerHud()
+	}
 }
 
 func reduceHealthAndCheckFatal(player *Player, dmg int) bool {
