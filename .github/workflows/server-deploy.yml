@@ -1,13 +1,9 @@
 name: Deploy Server
 
 on:
-  workflow_run:
-    workflows: ["Server - Build and Test"]
-    types: [completed]
-    branches: ["main"]
   workflow_dispatch:
     inputs:
-      go_run_id:
+      build_run_id:
         description: "GitHub Actions run ID from a successful Server - Build and Test workflow"
         required: true
         type: string
@@ -18,7 +14,6 @@ concurrency:
 
 jobs:
   deploy:
-    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main') }}
     runs-on: [self-hosted, linux, x64]
     environment: production
     permissions:
@@ -31,11 +26,7 @@ jobs:
     - name: Resolve artifact run id
       id: artifact-run
       run: |
-        if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-          echo "run_id=${{ inputs.go_run_id }}" >> "$GITHUB_OUTPUT"
-        else
-          echo "run_id=${{ github.event.workflow_run.id }}" >> "$GITHUB_OUTPUT"
-        fi
+        echo "run_id=${{ inputs.build_run_id }}" >> "$GITHUB_OUTPUT"
 
     - name: Download build artifact
       uses: actions/download-artifact@v4
