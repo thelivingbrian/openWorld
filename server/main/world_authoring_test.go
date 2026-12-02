@@ -14,6 +14,8 @@ import (
 	"github.com/google/uuid"
 	"github.com/gorilla/sessions"
 	"go.mongodb.org/mongo-driver/bson"
+	"go.mongodb.org/mongo-driver/mongo"
+	"go.mongodb.org/mongo-driver/mongo/options"
 )
 
 type retryTestLauncher struct {
@@ -159,6 +161,69 @@ func TestWorldAuthoringRequiresAdmin(t *testing.T) {
 	}
 	if canEdit(&WorldDocument{OwnerID: "owner"}, "owner", false) {
 		t.Fatal("ownership bypassed admin restriction")
+	}
+}
+
+func TestWorldStoreReplacesLegacyPlayerUsernameIndex(t *testing.T) {
+	testdb()
+	database := testClient.Database("bloop-index-migration-test-" + uuid.NewString())
+	t.Cleanup(func() { _ = database.Drop(context.Background()) })
+	db := &DB{database: database, worlds: database.Collection("worlds"), worldResources: database.Collection("worldResources"), worldReleases: database.Collection("worldReleases"), runtimeInstances: database.Collection("runtimeInstances"), users: database.Collection("users"), playerRecords: database.Collection("players"), events: database.Collection("events"), sessionData: database.Collection("sessions")}
+	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+	defer cancel()
+
+	if _, err := db.playerRecords.Indexes().CreateOne(ctx, mongo.IndexModel{Keys: bson.D{{Key: "username", Value: 1}}, Options: options.Index().SetUnique(true)}); err != nil {
+		t.Fatal(err)
+	}
+	if err := db.InsertPlayerRecord(PlayerRecord{Username: "player", WorldID: legacyWorldID}); err != nil {
+		t.Fatal(err)
+	}
+	worldStore, err := newWorldStore(db)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := worldStore.ensureIndexes(ctx); err != nil {
+		t.Fatal(err)
+	}
+
+	for _, record := range []PlayerRecord{
+		{Username: "player", UserID: "user", WorldID: "world-a"},
+		{Username: "player", UserID: "user", WorldID: "world-b"},
+	} {
+		if err := db.InsertPlayerRecord(record); err != nil {
+			t.Fatalf("insert profile for %s: %v", record.WorldID, err)
+		}
+	}
+	if err := db.InsertPlayerRecord(PlayerRecord{Username: "player", UserID: "other-user", WorldID: "world-a"}); err == nil {
+		t.Fatal("per-world username index allowed a duplicate profile")
+	}
+
+	cursor, err := db.playerRecords.Indexes().List(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer cursor.Close(ctx)
+	legacyFound, perWorldFound := false, false
+	for cursor.Next(ctx) {
+		var index struct {
+			Key    bson.D `bson:"key"`
+			Unique bool   `bson:"unique"`
+		}
+		if err := cursor.Decode(&index); err != nil {
+			t.Fatal(err)
+		}
+		if index.Unique && len(index.Key) == 1 && index.Key[0].Key == "username" {
+			legacyFound = true
+		}
+		if index.Unique && len(index.Key) == 2 && index.Key[0].Key == "worldId" && index.Key[1].Key == "username" {
+			perWorldFound = true
+		}
+	}
+	if err := cursor.Err(); err != nil {
+		t.Fatal(err)
+	}
+	if legacyFound || !perWorldFound {
+		t.Fatalf("legacy username index present=%t, per-world username index present=%t", legacyFound, perWorldFound)
 	}
 }
 
