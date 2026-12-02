@@ -62,6 +62,16 @@ jobs:
         DEPLOY_SCRIPT="${APP_DIR}/bin/deploy-openworld.sh"
 
         [[ -f "$DEPLOY_SCRIPT" ]] || { echo "Missing deploy script at $DEPLOY_SCRIPT"; exit 1; }
+        UNIT="${SERVICE_NAME}.service"
+        UNIT_CONFIG="$(systemctl cat "$UNIT")"
+        grep -Fq 'Environment=OPENWORLD_MODE=controller' <<<"$UNIT_CONFIG" || {
+          echo "$UNIT is not bootstrapped for controller mode; run deploy/droplet/install-openworld.sh once before deploying."
+          exit 1
+        }
+        grep -Fq 'Environment=WORLD_PLATFORM_ENABLED=TRUE' <<<"$UNIT_CONFIG" || {
+          echo "$UNIT does not enable the hosted world platform; refresh the systemd unit before deploying."
+          exit 1
+        }
 
         rm -rf "$RELEASE_DIR"
         mkdir -p "$RELEASE_DIR"
