@@ -57,6 +57,81 @@ func authoringSession(t *testing.T, actor string) *http.Cookie {
 	return response.Result().Cookies()[0]
 }
 
+func TestCSRFHandlerMigratesLegacyDomainSession(t *testing.T) {
+	previous := store
+	defer func() { store = previous }()
+
+	hashKey := []byte("01234567890123456789012345678901")
+	blockKey := []byte("abcdefghijklmnopqrstuvwxyzABCDEF")
+	legacyStore := sessions.NewCookieStore(hashKey, blockKey)
+	legacyStore.Options = &sessions.Options{
+		Domain:   ".bloopworld.co",
+		Path:     "/",
+		MaxAge:   86400,
+		HttpOnly: true,
+		Secure:   true,
+		SameSite: http.SameSiteNoneMode,
+	}
+	legacyRequest := httptest.NewRequest(http.MethodGet, "https://bloopworld.co/", nil)
+	legacySession, err := legacyStore.Get(legacyRequest, "user-session")
+	if err != nil {
+		t.Fatal(err)
+	}
+	legacySession.Values["identifier"] = "admin"
+	legacySession.Values["csrf"] = "legacy-csrf"
+	legacyResponse := httptest.NewRecorder()
+	if err := legacySession.Save(legacyRequest, legacyResponse); err != nil {
+		t.Fatal(err)
+	}
+	legacyCookie := legacyResponse.Result().Cookies()[0]
+
+	config := &Configuration{mode: "controller", rootDomain: "bloopworld.co", hashKey: hashKey, blockKey: blockKey}
+	store = config.createCookieStore()
+	request := httptest.NewRequest(http.MethodGet, "https://bloopworld.co/api/csrf", nil)
+	request.AddCookie(legacyCookie)
+	response := httptest.NewRecorder()
+	(&App{config: config}).csrfHandler(response, request)
+	if response.Code != http.StatusOK {
+		t.Fatalf("csrf response status = %d, want %d: %s", response.Code, http.StatusOK, response.Body.String())
+	}
+	var payload struct {
+		Token string `json:"token"`
+	}
+	if err := json.Unmarshal(response.Body.Bytes(), &payload); err != nil {
+		t.Fatal(err)
+	}
+	if payload.Token == "" {
+		t.Fatal("csrf response did not contain a token")
+	}
+
+	var hostCookie *http.Cookie
+	legacyExpired := false
+	for _, cookie := range response.Result().Cookies() {
+		if cookie.Name != "user-session" {
+			continue
+		}
+		if cookie.Domain == "" && cookie.MaxAge > 0 {
+			hostCookie = cookie
+		}
+		if strings.TrimPrefix(cookie.Domain, ".") == "bloopworld.co" && cookie.MaxAge < 0 {
+			legacyExpired = true
+		}
+	}
+	if hostCookie == nil {
+		t.Fatal("csrf response did not save a host-scoped session")
+	}
+	if !legacyExpired {
+		t.Fatal("csrf response did not expire the legacy domain-scoped session")
+	}
+
+	writeRequest := httptest.NewRequest(http.MethodPost, "https://bloopworld.co/api/design/worlds", nil)
+	writeRequest.AddCookie(hostCookie)
+	writeRequest.Header.Set("X-CSRF-Token", payload.Token)
+	if !requireCSRF(writeRequest) {
+		t.Fatal("migrated host-scoped session rejected its csrf token")
+	}
+}
+
 func TestWorldAuthoringRequiresAdmin(t *testing.T) {
 	previous := store
 	store = sessions.NewCookieStore([]byte("world-editor-test-key"))
