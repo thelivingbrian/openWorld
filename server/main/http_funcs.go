@@ -225,6 +225,7 @@ func (world *World) postPlay(w http.ResponseWriter, r *http.Request) {
 		}
 		record = world.initialPlayerRecord(id, userRecord.Username)
 		if err := world.db.InsertPlayerRecord(record); err != nil {
+			logger.Error().Err(err).Str("worldId", world.config.worldID).Msg("Failed to create world profile")
 			io.WriteString(w, "Unable to create world profile")
 			return
 		}
@@ -279,6 +280,7 @@ func (world *World) postPlayAsGuest(w http.ResponseWriter, r *http.Request) {
 		}
 		record = world.initialPlayerRecord(id, id)
 		if err := world.db.InsertPlayerRecord(record); err != nil {
+			logger.Error().Err(err).Str("worldId", world.config.worldID).Msg("Failed to create guest world profile")
 			io.WriteString(w, "Unable to create world profile")
 			return
 		}

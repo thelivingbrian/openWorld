@@ -159,12 +159,35 @@ func (app *App) csrfHandler(w http.ResponseWriter, r *http.Request) {
 		}
 		token = base64.RawURLEncoding.EncodeToString(raw)
 		session.Values["csrf"] = token
-		if err := session.Save(r, w); err != nil {
-			http.Error(w, "session error", 500)
-			return
-		}
 	}
+	// Always resave here so controller mode can migrate a legacy domain-scoped
+	// session even when that session already contains a CSRF token.
+	if err := session.Save(r, w); err != nil {
+		http.Error(w, "session error", 500)
+		return
+	}
+	app.expireLegacyDomainSession(w)
 	writePlatformJSON(w, 200, map[string]string{"token": token})
+}
+
+func (app *App) expireLegacyDomainSession(w http.ResponseWriter) {
+	if app.config.mode != "controller" {
+		return
+	}
+	domain := strings.TrimPrefix(strings.TrimSpace(app.config.rootDomain), ".")
+	if domain == "" {
+		return
+	}
+	http.SetCookie(w, &http.Cookie{
+		Name:     "user-session",
+		Path:     "/",
+		Domain:   "." + domain,
+		MaxAge:   -1,
+		Expires:  time.Unix(1, 0),
+		HttpOnly: true,
+		Secure:   true,
+		SameSite: http.SameSiteNoneMode,
+	})
 }
 
 func requireCSRF(r *http.Request) bool {

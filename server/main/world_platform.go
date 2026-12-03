@@ -272,6 +272,9 @@ func (s *WorldStore) ensureIndexes(ctx context.Context) error {
 	if _, err := s.db.worlds.UpdateMany(ctx, bson.M{"lifecycle": LifecyclePersistent, "deploymentEnabled": bson.M{"$exists": false}}, bson.M{"$set": bson.M{"deploymentEnabled": true}}); err != nil {
 		return err
 	}
+	if err := s.dropLegacyPlayerUsernameIndex(ctx); err != nil {
+		return err
+	}
 	if err := s.migrateLegacyProfiles(ctx); err != nil {
 		return err
 	}
@@ -291,8 +294,47 @@ func (s *WorldStore) ensureIndexes(ctx context.Context) error {
 	if _, err := s.db.playerRecords.Indexes().CreateOne(ctx, mongo.IndexModel{Keys: bson.D{{Key: "worldId", Value: 1}, {Key: "userId", Value: 1}}, Options: options.Index().SetUnique(true).SetPartialFilterExpression(bson.M{"worldId": bson.M{"$exists": true}, "userId": bson.M{"$gt": ""}})}); err != nil {
 		return err
 	}
+	if _, err := s.db.playerRecords.Indexes().CreateOne(ctx, mongo.IndexModel{Keys: bson.D{{Key: "worldId", Value: 1}, {Key: "username", Value: 1}}, Options: options.Index().SetUnique(true).SetPartialFilterExpression(bson.M{"worldId": bson.M{"$exists": true}, "username": bson.M{"$gt": ""}})}); err != nil {
+		return err
+	}
 	_, err := s.db.runtimeInstances.Indexes().CreateOne(ctx, mongo.IndexModel{Keys: bson.D{{Key: "expiresAt", Value: 1}}, Options: options.Index().SetExpireAfterSeconds(0)})
 	return err
+}
+
+func (s *WorldStore) dropLegacyPlayerUsernameIndex(ctx context.Context) error {
+	indexes := s.db.playerRecords.Indexes()
+	cursor, err := indexes.List(ctx)
+	if err != nil {
+		return err
+	}
+	legacyIndexes := []string{}
+	for cursor.Next(ctx) {
+		var index struct {
+			Name   string `bson:"name"`
+			Key    bson.D `bson:"key"`
+			Unique bool   `bson:"unique"`
+		}
+		if err := cursor.Decode(&index); err != nil {
+			_ = cursor.Close(ctx)
+			return err
+		}
+		if index.Unique && len(index.Key) == 1 && index.Key[0].Key == "username" {
+			legacyIndexes = append(legacyIndexes, index.Name)
+		}
+	}
+	if err := cursor.Err(); err != nil {
+		_ = cursor.Close(ctx)
+		return err
+	}
+	if err := cursor.Close(ctx); err != nil {
+		return err
+	}
+	for _, name := range legacyIndexes {
+		if _, err := indexes.DropOne(ctx, name); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 func (s *WorldStore) migrateLegacyProfiles(ctx context.Context) error {

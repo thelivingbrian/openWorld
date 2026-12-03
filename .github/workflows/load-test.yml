@@ -1,10 +1,14 @@
 name: Load Test
 
-run-name: Load test ${{ inputs.load_test_style }}
+run-name: Load test ${{ inputs.load_test_style }} on ${{ inputs.world_id }}
 
 on:
   workflow_dispatch:
     inputs:
+      world_id:
+        description: Hosted world UUID from the editor URL (?world=...)
+        required: true
+        type: string
       load_test_style:
         description: Player and stage distribution to run
         required: true
@@ -62,11 +66,12 @@ jobs:
       - name: Validate configuration
         shell: bash
         env:
-          BLOOP_HOST: ${{ vars.BLOOP_HOST }}
+          BLOOP_HOST_BASE: ${{ vars.BLOOP_HOST }}
           AUTO_PLAYER_PASSWORD: ${{ secrets.AUTO_PLAYER_PASSWORD }}
           TTL_SECONDS: ${{ inputs.ttl_seconds }}
+          WORLD_ID: ${{ inputs.world_id }}
         run: |
-          if [[ -z "$BLOOP_HOST" ]]; then
+          if [[ -z "$BLOOP_HOST_BASE" ]]; then
             echo "BLOOP_HOST must be configured as a production-load-test environment variable."
             exit 1
           fi
@@ -78,11 +83,15 @@ jobs:
             echo "ttl_seconds must be between 1 and 900."
             exit 1
           fi
+          if [[ ! "$WORLD_ID" =~ ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$ ]]; then
+            echo "world_id must be a hosted world UUID from the editor URL."
+            exit 1
+          fi
+          printf 'BLOOP_HOST=%s/w/%s\n' "${BLOOP_HOST_BASE%/}" "$WORLD_ID" >> "$GITHUB_ENV"
 
       - name: Run load test
         working-directory: integration
         env:
-          BLOOP_HOST: ${{ vars.BLOOP_HOST }}
           AUTO_PLAYER_PASSWORD: ${{ secrets.AUTO_PLAYER_PASSWORD }}
           LOAD_TEST_STYLE: ${{ inputs.load_test_style }}
           TTL_SECONDS: ${{ inputs.ttl_seconds }}
