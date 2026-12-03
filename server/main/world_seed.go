@@ -22,7 +22,10 @@ func (s *WorldStore) seedWorld(ctx context.Context, world *WorldDocument, seedRo
 		return err
 	}
 	palettePath := filepath.Join(filepath.Dir(seedRoot), "colors", "colors.json")
-	paletteJSON, err := os.ReadFile(palettePath)
+	paletteJSON, err := os.ReadFile(filepath.Join(seedRoot, seedName, "colors.json"))
+	if os.IsNotExist(err) {
+		paletteJSON, err = os.ReadFile(palettePath)
+	}
 	if err != nil {
 		return fmt.Errorf("read seed palette: %w", err)
 	}
@@ -205,6 +208,20 @@ func firstSeedLocation(collection SourceCollection) (WorldLocation, error) {
 	}
 	return WorldLocation{}, fmt.Errorf("seed has no walkable entry tile")
 }
+func availableWorldSeeds(root string) []string {
+	entries, _ := os.ReadDir(root)
+	var names []string
+	for _, entry := range entries {
+		if !entry.IsDir() || validateResourcePart(entry.Name()) != nil {
+			continue
+		}
+		if info, err := os.Stat(filepath.Join(root, entry.Name(), "spaces")); err == nil && info.IsDir() {
+			names = append(names, entry.Name())
+		}
+	}
+	return names
+}
+
 func seedRootFromEnvironment() string {
 	if value := strings.TrimSpace(os.Getenv("WORLD_SEED_DIR")); value != "" {
 		return value
