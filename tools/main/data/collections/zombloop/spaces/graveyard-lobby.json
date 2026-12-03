@@ -1,0 +1,37 @@
+{
+  "CollectionName": "zombloop",
+  "Name": "graveyard-lobby",
+  "Topology": "disconnected",
+  "Latitude": 1,
+  "Longitude": 1,
+  "AreaHeight": 14,
+  "AreaWidth": 14,
+  "Areas": [
+    {
+      "name": "graveyard-lobby:0-0",
+      "safe": true,
+      "blueprint": {
+        "tiles": [
+          [{"prototypeId":"zombloop-fence"},{"prototypeId":"zombloop-fence"},{"prototypeId":"zombloop-fence"},{"prototypeId":"zombloop-fence"},{"prototypeId":"zombloop-fence"},{"prototypeId":"zombloop-fence"},{"prototypeId":"zombloop-fence"},{"prototypeId":"zombloop-fence"},{"prototypeId":"zombloop-fence"},{"prototypeId":"zombloop-fence"},{"prototypeId":"zombloop-fence"},{"prototypeId":"zombloop-fence"},{"prototypeId":"zombloop-fence"},{"prototypeId":"zombloop-fence"}],
+          [{"prototypeId":"zombloop-fence"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-fence"}],
+          [{"prototypeId":"zombloop-fence"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-fence"}],
+          [{"prototypeId":"zombloop-fence"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-fence"}],
+          [{"prototypeId":"zombloop-fence"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-wall"},{"prototypeId":"zombloop-wall"},{"prototypeId":"zombloop-wall"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-fence"}],
+          [{"prototypeId":"zombloop-fence"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-wall"},{"prototypeId":"zombloop-crypt"},{"prototypeId":"zombloop-wall"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-fence"}],
+          [{"prototypeId":"zombloop-fence"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-brazier"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-brazier"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-fence"}],
+          [{"prototypeId":"zombloop-fence"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-grave"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-lobby"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-grave"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-fence"}],
+          [{"prototypeId":"zombloop-fence"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-fence"}],
+          [{"prototypeId":"zombloop-fence"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-fence"}],
+          [{"prototypeId":"zombloop-fence"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-fence"}],
+          [{"prototypeId":"zombloop-fence"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-pine"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-pine"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-fence"}],
+          [{"prototypeId":"zombloop-fence"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-path"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-sod"},{"prototypeId":"zombloop-fence"}],
+          [{"prototypeId":"zombloop-fence"},{"prototypeId":"zombloop-fence"},{"prototypeId":"zombloop-fence"},{"prototypeId":"zombloop-fence"},{"prototypeId":"zombloop-fence"},{"prototypeId":"zombloop-fence"},{"prototypeId":"zombloop-fence"},{"prototypeId":"zombloop-fence"},{"prototypeId":"zombloop-fence"},{"prototypeId":"zombloop-fence"},{"prototypeId":"zombloop-fence"},{"prototypeId":"zombloop-fence"},{"prototypeId":"zombloop-fence"},{"prototypeId":"zombloop-fence"}]
+        ],
+        "Instructions": [],
+        "DefaultTileColor": "grave-sod"
+      },
+      "transports": [],
+      "spawnStrategy": "none"
+    }
+  ]
+}

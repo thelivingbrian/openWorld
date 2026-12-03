@@ -1,0 +1,41 @@
+{
+  "name": "Zombloop",
+  "description": "Survive waves of undead bloops in a moonlit graveyard.",
+  "entry": {
+    "stage": "graveyard-lobby:0-0",
+    "y": 7,
+    "x": 7
+  },
+  "teams": [
+    {
+      "id": "survivors",
+      "label": "Survivors",
+      "color": "sky-blue",
+      "spawn": {
+        "stage": "graveyard-lobby:0-0",
+        "y": 7,
+        "x": 7
+      }
+    }
+  ],
+  "defaultTeam": "survivors",
+  "maxPlayers": 100,
+  "lifecycle": "until-empty",
+  "leaderboards": [
+    {
+      "id": "max-wave",
+      "label": "Max Wave",
+      "metric": "maxWave"
+    },
+    {
+      "id": "kill-streak",
+      "label": "Kill Streak",
+      "metric": "peakKillStreak"
+    },
+    {
+      "id": "peak-money",
+      "label": "Peak money",
+      "metric": "peakWealth"
+    }
+  ]
+}
