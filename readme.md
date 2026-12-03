@@ -67,7 +67,7 @@ The offline tools server listens on `127.0.0.1:4444`. NPCs, spawns and achieveme
 
 ## Willow Frontier review
 
-The Bloop seed now has a standalone multiplayer loop: **spawn, collect, explore/fight, extend a streak, die, and quickly return**. Health decreases through combat and hazards; only death restores it. There is no automatic drain, kill healing, or streak banking. Safe spaces preserve current health and inventory. Player and NPC kill counters remain separate; the existing streak includes hostile defeats of either type.
+The Bloop Story seed has a standalone multiplayer loop: **spawn, collect, explore/fight, extend a streak, die, and quickly return**. Health decreases through combat and hazards; only death restores it. There is no automatic drain, kill healing, or streak banking. Safe spaces preserve current health and inventory. Player and NPC kill counters remain separate; the existing streak includes hostile defeats of either type.
 
 Run the real compiler and game server locally without MongoDB or sign-in:
 
