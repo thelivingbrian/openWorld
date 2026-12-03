@@ -3,6 +3,8 @@
  * collision lives in the source fragment, never in the painted silhouette. */
 (function (root) {
     const catalog = {
+        grave: { width: 1.05, height: 1.35 }, crypt: { width: 3.8, height: 3.65 },
+        ironfence: { width: 1, height: 1.08 }, brazier: { width: 1.1, height: 1.5 },
         oak: { width: 2.8, height: 3.2 }, pine: { width: 2.4, height: 3.5 }, snowpine: { width: 2.4, height: 3.5 },
         birch: { width: 2.3, height: 3.1 }, cottage: { width: 5, height: 4 },
         lantern: { width: 1, height: 1.9 }, sign: { width: 1.5, height: 1.3 },
@@ -33,7 +35,36 @@
             ctx.fillStyle = color; ctx.beginPath(); points.forEach(([x,y],i) => i ? ctx.lineTo(x,y) : ctx.moveTo(x,y)); ctx.closePath(); ctx.fill();
         };
         const shadow = (w, h = .2) => ellipse(.2, -.08, w, h, '#203f392b');
-        if (type === 'oak' || type === 'birch') {
+        if (type === 'grave') {
+            shadow(.48, .2);
+            box(-.46, -.29, .92, .24, .05, '#3e4749');
+            box(-.32, -1.27, .64, 1.16, .22, '#7d8a87');
+            box(-.26, -1.18, .47, .94, .16, '#9ba5a0');
+            for (let i = 0; i < 2; i++) box(-.16, -.8 + i * .17, .31, .04, .02, '#5a6a67');
+            ellipse(-.23, -.13, .15, .07, '#667f63');
+        } else if (type === 'crypt') {
+            shadow(1.8, .32);
+            box(-1.65, -2.15, 3.3, 2, .1, '#626d72');
+            poly([[-1.9,-2.15],[0,-3.6],[1.9,-2.15]], '#4b535e');
+            poly([[-1.64,-2.15],[0,-3.37],[1.64,-2.15]], '#848e92');
+            box(-.48, -1.9, .96, 1.75, .38, '#222933');
+            for (const x of [-1.35, 1.12]) box(x, -2.14, .23, 1.9, .02, '#96a0a0');
+            box(-.9, -.18, 1.8, .17, .03, '#a6afa9');
+        } else if (type === 'ironfence') {
+            box(-.5, -.67, 1, .075, .02, '#26343b');
+            box(-.5, -.27, 1, .075, .02, '#26343b');
+            for (const x of [-.35, 0, .35]) {
+                box(x-.04, -.94, .08, .94, .02, '#344650');
+                poly([[x-.09,-.87],[x,-1.07],[x+.09,-.87]], '#576b71');
+            }
+        } else if (type === 'brazier') {
+            shadow(.5, .12);
+            box(-.09, -.85, .18, .8, .03, '#5b6b6f');
+            poly([[-.49,-.96],[-.3,-.65],[.3,-.65],[.49,-.96]], '#3d4c58');
+            ellipse(0, -.98, .48, .15, '#7a9391');
+            poly([[-.26,-.99],[-.32,-1.27],[-.12,-1.18],[.05,-1.48],[.22,-1.14],[.34,-1.25],[.26,-.99]], '#81ddad');
+            ellipse(0, -1.05, .18, .11, '#d4f3b2');
+        } else if (type === 'oak' || type === 'birch') {
             shadow(1.1, .28);
             const birch = type === 'birch';
             box(-.18, -1.55, .36, 1.5, .09, birch ? '#e7dcc0' : '#805c43');

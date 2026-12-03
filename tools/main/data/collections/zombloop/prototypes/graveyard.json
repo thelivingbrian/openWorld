@@ -1,0 +1,123 @@
+[
+  {
+    "id": "zombloop-sod",
+    "commonName": "Sod",
+    "setName": "graveyard",
+    "cssColor": "grave-sod",
+    "walkable": true,
+    "layer2css": "",
+    "layer1css": "",
+    "mapColor": "grave-sod",
+    "displayText": ""
+  },
+  {
+    "id": "zombloop-shade",
+    "commonName": "Shade",
+    "setName": "graveyard",
+    "cssColor": "grave-sod-dark",
+    "walkable": true,
+    "layer2css": "",
+    "layer1css": "",
+    "mapColor": "grave-sod-dark",
+    "displayText": ""
+  },
+  {
+    "id": "zombloop-path",
+    "commonName": "Path",
+    "setName": "graveyard",
+    "cssColor": "grave-path",
+    "walkable": true,
+    "layer2css": "",
+    "layer1css": "",
+    "mapColor": "grave-path",
+    "displayText": ""
+  },
+  {
+    "id": "zombloop-fence",
+    "commonName": "Fence",
+    "setName": "graveyard",
+    "cssColor": "grave-night",
+    "walkable": false,
+    "layer2css": "scenery-ironfence",
+    "layer1css": "",
+    "mapColor": "grave-night",
+    "displayText": ""
+  },
+  {
+    "id": "zombloop-grave",
+    "commonName": "Grave",
+    "setName": "graveyard",
+    "cssColor": "grave-sod-dark",
+    "walkable": false,
+    "layer2css": "scenery-grave",
+    "layer1css": "",
+    "mapColor": "grave-sod-dark",
+    "displayText": ""
+  },
+  {
+    "id": "zombloop-crypt",
+    "commonName": "Crypt",
+    "setName": "graveyard",
+    "cssColor": "grave-stone",
+    "walkable": false,
+    "layer2css": "scenery-crypt",
+    "layer1css": "",
+    "mapColor": "grave-stone",
+    "displayText": ""
+  },
+  {
+    "id": "zombloop-wall",
+    "commonName": "Wall",
+    "setName": "graveyard",
+    "cssColor": "grave-stone",
+    "walkable": false,
+    "layer2css": "",
+    "layer1css": "",
+    "mapColor": "grave-stone",
+    "displayText": ""
+  },
+  {
+    "id": "zombloop-brazier",
+    "commonName": "Brazier",
+    "setName": "graveyard",
+    "cssColor": "grave-stone",
+    "walkable": false,
+    "layer2css": "scenery-brazier",
+    "layer1css": "",
+    "mapColor": "grave-stone",
+    "displayText": ""
+  },
+  {
+    "id": "zombloop-pine",
+    "commonName": "Pine",
+    "setName": "graveyard",
+    "cssColor": "grave-sod-dark",
+    "walkable": false,
+    "layer2css": "scenery-pine",
+    "layer1css": "",
+    "mapColor": "grave-sod-dark",
+    "displayText": ""
+  },
+  {
+    "id": "zombloop-lobby",
+    "commonName": "Lobby",
+    "setName": "graveyard",
+    "cssColor": "grave-path",
+    "walkable": true,
+    "layer2css": "",
+    "layer1css": "",
+    "mapColor": "grave-path",
+    "displayText": "Zombloop \u00b7 Open Menu to join a run or choose your bloop color."
+  },
+  {
+    "id": "zombloop-rune",
+    "commonName": "Rune",
+    "setName": "graveyard",
+    "cssColor": "grave-path",
+    "walkable": true,
+    "layer2css": "",
+    "layer1css": "grave-flame-b thin r0",
+    "mapColor": "grave-path",
+    "displayText": ""
+  }
+]

@@ -117,9 +117,9 @@ export class EditorApiService {
     return firstValueFrom(this.http.put<void>('/api/interactable-set', { collectionName, setName, interactables }));
   }
 
-  saveColors(colors: Color[]): Promise<void> {
+  saveColors(colors: Color[], collection?: string): Promise<void> {
     if (this.hosted) return this.saveHosted('palette', 'colors', colors).then(() => undefined);
-    return firstValueFrom(this.http.put<void>('/api/colors', colors));
+    return firstValueFrom(this.http.put<void>('/api/colors', colors, { params: collection ? { collection } : {} }));
   }
 
   async compile(collectionName: string): Promise<void> {

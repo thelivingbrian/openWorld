@@ -137,6 +137,7 @@ export interface InteractableDescription {
 }
 
 export interface Collection {
+  Palette?: Color[];
   Manifest?: WorldManifest;
   Name: string;
   Spaces: Record<string, Space>;
