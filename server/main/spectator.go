@@ -36,6 +36,8 @@ type AdminWatchPageData struct {
 	SocketPath string
 	ShowHUD    bool
 	ShowMenu   bool
+	Spectator  bool
+	PaletteURL string
 }
 
 type playerWatcher struct {
@@ -199,6 +201,10 @@ func (world *World) watchStageConnection(conn *websocket.Conn, stageName string)
 		return
 	}
 
+	world.watchStageUntil(conn, stage, nil)
+}
+
+func (world *World) watchStageUntil(conn *websocket.Conn, stage *Stage, finished <-chan struct{}) {
 	updates := make(chan []byte, spectatorQueueSize)
 	var resyncRequired atomic.Bool
 	camera := &Camera{
@@ -267,6 +273,9 @@ func (world *World) watchStageConnection(conn *websocket.Conn, stageName string)
 			if !writeSpectatorPing(conn) {
 				return
 			}
+		case <-finished:
+			writeSpectatorMessage(conn, watchUnavailableState("This run has ended"))
+			return
 		case <-disconnected:
 			return
 		}

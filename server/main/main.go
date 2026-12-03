@@ -31,6 +31,12 @@ type App struct {
 }
 
 func main() {
+	if len(os.Args) == 2 && os.Args[1] == "--preview-zombloop" {
+		if err := runZombloopPreview(); err != nil {
+			logger.Fatal().Err(err).Msg("Zombloop preview failed")
+		}
+		return
+	}
 	logger.Info().Msg("Initializing...")
 	config := getConfiguration()
 	setGlobalLogLevel(config.logLevel)
@@ -79,7 +85,11 @@ func main() {
 				app.platform.worldHighscores(scores, w, r, id)
 				return
 			}
-			scores.serve(w, r, legacyWorldID, config.manifest, "/highscore")
+			worldID := legacyWorldID
+			if config.isServer() && config.mode != "controller" && config.worldID != "" {
+				worldID = config.worldID
+			}
+			scores.serve(w, r, worldID, config.manifest, "/highscore")
 		})
 
 		// Oauth
@@ -106,6 +116,9 @@ func main() {
 		} else {
 			loadFromJson()
 			config.manifest = loadWorldManifest("./data")
+		}
+		if config.manifest.Zombloop != nil && (config.worldID == "" || config.worldID == legacyWorldID) {
+			config.worldID = "zombloop-local"
 		}
 		world := createGameWorld(db, config)
 		activeWorld = world
@@ -153,6 +166,10 @@ func main() {
 		mux.HandleFunc("/admin/player/ban", world.adminBanPlayerHandler)
 		mux.HandleFunc("/admin/watch", world.adminWatchPageHandler)
 		mux.HandleFunc("/admin/watch/screen", world.adminWatchSocketHandler)
+		if world.zombloop != nil {
+			mux.HandleFunc("/zombloop/watch", world.zombloopWatch)
+			mux.HandleFunc("/zombloop/watch/screen", world.zombloopWatch)
+		}
 
 		// Websockets
 		logger.Info().Msg("Initiating Websockets...")

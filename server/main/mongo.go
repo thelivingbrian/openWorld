@@ -250,9 +250,7 @@ func (db *DB) updateRecordForPlayer(p *Player, pTile *Tile) error {
 	_, err := db.playerRecords.UpdateOne(
 		context.TODO(),
 		worldPlayerFilter(p.world.config.worldID, p.username),
-		bson.M{
-			"$set": createPlayerSnapShot(p, pTile),
-		},
+		playerSnapshotUpdate(p, createPlayerSnapShot(p, pTile)),
 	)
 	return err
 }
@@ -276,9 +274,7 @@ func (db *DB) updatePlayerRecordOnLogout(p *Player, pTile *Tile) error {
 	_, err := db.playerRecords.UpdateOne(
 		context.TODO(),
 		worldPlayerFilter(p.world.config.worldID, p.username),
-		bson.M{
-			"$set": snapshot,
-		},
+		playerSnapshotUpdate(p, snapshot),
 	)
 	return err
 }
@@ -305,6 +301,20 @@ func (db *DB) addAccomplishmentToPlayer(worldID, username string, key string, va
 	return err
 }
 
+func playerSnapshotUpdate(p *Player, snapshot bson.M) bson.M {
+	update := bson.M{"$set": snapshot}
+	if p.world != nil && p.world.zombloop != nil {
+		stats := snapshot["stats"].(PlayerStatsRecord)
+		delete(snapshot, "stats")
+		snapshot["stats.killCount"] = stats.KillCount
+		snapshot["stats.killCountNpc"] = stats.KillCountNpc
+		snapshot["stats.deathCount"] = stats.DeathCount
+		snapshot["stats.goalsScored"] = stats.GoalsScored
+		update["$max"] = bson.M{"stats.maxWave": stats.MaxWave, "stats.peakKillStreak": stats.PeakKillStreak, "stats.peakWealth": stats.PeakWealth}
+	}
+	return update
+}
+
 func createPlayerSnapShot(p *Player, pTile *Tile) bson.M {
 	return bson.M{
 		"x":         pTile.x,
@@ -324,6 +334,7 @@ func statsRecordFromPlayerStats(stats *PlayerStats) PlayerStatsRecord {
 		GoalsScored:    stats.goalsScored.Load(),
 		PeakKillStreak: stats.peakKillStreak.Load(),
 		PeakWealth:     stats.peakWealth.Load(),
+		MaxWave:        stats.maxWave.Load(),
 	}
 }
 

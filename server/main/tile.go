@@ -161,7 +161,7 @@ func addNPCAndNotifyOthers(npc *NonPlayer, tile *Tile) {
 func addLockedNPCToTile(npc *NonPlayer, tile *Tile) {
 	tile.CharacterMutex.Lock()
 	defer tile.CharacterMutex.Unlock()
-	if collectItemNPC(tile, npc) {
+	if npc.team != zombloopEnemyTeam && collectItemNPC(tile, npc) {
 		tile.updateAll(svgFromTile(tile))
 	}
 	tile.characterMap[npc.id] = npc

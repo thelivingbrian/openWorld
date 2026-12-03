@@ -19,6 +19,7 @@ type Menu struct {
 	CssClass      string
 	InfoHtml      template.HTML
 	HighscoresURL string
+	WatchURL      string
 	Links         []MenuLink
 	ScriptHtml    string
 }
@@ -139,7 +140,7 @@ func (m *Menu) attemptClick(p *Player, e PlayerSocketEvent) {
 		logger.Error().Err(err).Msg("attemptClick Error")
 		return
 	}
-	if i < 0 || i > len(m.Links) {
+	if i < 0 || i >= len(m.Links) {
 		logger.Warn().Msg("Invalid index")
 		return
 	}
@@ -250,6 +251,10 @@ func openMapMenu(p *Player) {
 }
 
 func openPauseMenu(p *Player) {
+	if p.world.zombloop != nil {
+		openZombloopMenu(p)
+		return
+	}
 	menu, ok := p.getMenu("pause")
 	if !ok {
 		return

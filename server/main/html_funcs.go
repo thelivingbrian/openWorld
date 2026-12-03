@@ -58,6 +58,7 @@ type PlayerHUD struct {
 	Username, Hearts string
 	Streak, Money    int64
 	Boosts, Power    int
+	Zombloop         bool
 }
 
 func (receipt *LoginReceipt) HUD() PlayerHUD {
@@ -67,7 +68,7 @@ func (receipt *LoginReceipt) HUD() PlayerHUD {
 
 func divPlayerInformation(player *Player) string {
 	var out bytes.Buffer
-	hud := PlayerHUD{Username: player.username, Hearts: getHeartsFromHealth(player.health.Load()), Streak: player.killstreak.Load(), Money: player.money.Load(), Boosts: player.getBoostCountSync(), Power: player.actions.spaceStack.count()}
+	hud := PlayerHUD{Username: player.username, Hearts: getHeartsFromHealth(player.health.Load()), Streak: player.killstreak.Load(), Money: player.money.Load(), Boosts: player.getBoostCountSync(), Power: player.actions.spaceStack.count(), Zombloop: player.world != nil && player.world.zombloop != nil}
 	if err := tmpl.ExecuteTemplate(&out, "player-hud", hud); err != nil {
 		return ""
 	}

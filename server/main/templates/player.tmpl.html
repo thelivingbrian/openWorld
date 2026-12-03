@@ -126,7 +126,7 @@
 {{define "player-hud"}}
 <header id="info" class="play-hud">
             <div class="hud-identity"><span class="world-wordmark">BLOOP<span>WORLD</span></span><span class="player-name">{{.Username}}</span></div>
-            <div class="hud-vitals"><span id="hearts" aria-label="Health">{{.Hearts}}</span><span id="power">{{if .Power}}🗡️×{{.Power}}{{end}}</span></div>
+            <div class="hud-vitals"><span id="hearts" aria-label="Health">{{.Hearts}}</span><span id="power">{{if .Zombloop}}Power blast{{else if .Power}}🗡️×{{.Power}}{{end}}</span></div>
             <div class="hud-stats"><span id="streak" title="Streak">Streak {{.Streak}}</span><span id="boosts" title="Boosts">⚡ {{.Boosts}}</span><span id="money" title="Money">$ {{.Money}}</span></div>
             <nav class="hud-actions" aria-label="Game"><button type="button" id="fullscreen-toggle" onclick="toggleGameFullscreen()" aria-label="Enter fullscreen" title="Fullscreen">⛶</button><button type="button" id="hud-menu" onclick="openGameMenu()" aria-label="Open menu">Menu</button></nav>
         </header>

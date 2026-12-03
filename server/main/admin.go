@@ -517,6 +517,16 @@ func (world *World) getPlayerByUsername(username string) *Player {
 }
 
 func (world *World) applyAdminLiveUpdate(player *Player, money, health int64, team, stageName string, y, x int, accomplishments map[string]Accomplishment) {
+	if world.zombloop != nil {
+		player.zombloopMu.Lock()
+		defer player.zombloopMu.Unlock()
+		if player.logoutInitiated.Load() {
+			return
+		}
+		if tile := player.getTileSync(); tile != nil && stageName != tile.stage.name {
+			stageName = ""
+		}
+	}
 	previousTeam := player.getTeamNameSync()
 	if previousTeam != team {
 		player.viewLock.Lock()

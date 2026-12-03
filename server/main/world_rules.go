@@ -55,6 +55,9 @@ type WorldAchievement struct {
 }
 
 func validateWorldRules(manifest WorldManifest, areas map[string]Area) error {
+	if err := validateZombloop(manifest, areas); err != nil {
+		return err
+	}
 	if len(manifest.NPCs) > 64 || len(manifest.Spawns) > 256 || len(manifest.Achievements) > 128 {
 		return fmt.Errorf("world may contain at most 64 NPC types, 256 spawn rules and 128 achievements")
 	}

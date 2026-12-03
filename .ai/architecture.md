@@ -71,3 +71,10 @@ High-level architecture reference for agents and contributors.
 ## World high scores
 - Each release configures ordered `leaderboards` by stable ID, label and supported metric. `hideLeaderboards` hides its links and endpoint. The controller serves `/w/{id-or-slug}/highscore` using the running release or the selected release when the world is stopped. Queries use the stable world ID, including when players arrive through a slug.
 - The reserved legacy world defaults to Richest, Deadliest and MVP and retains records without a world ID.
+
+## Zombloop
+- The `zombloop` manifest section supplies the graveyard stage, its spawn and the first locked wave. The manifest entry points to a shared safe lobby. Each party uses an ephemeral copy of the arena with a separate stage name, tiles, cameras and enemies. The oldest eligible party gets the next player, with four active seats and one distinct appearance color per seat.
+- The world owns one matchmaker. It guards membership and published wave numbers, while each occupied run has a single combat clock and a combat mutex for zombie movement and player blasts. A separate per-player lock serializes input, player damage and transitions. The clock releases the matchmaker lock before updating players. Empty runs unregister their stages and stop the clock.
+- Death returns the player to the lobby and bars their identity from that run. Leaving or disconnecting forfeits the seat. The survivor's color is independent of combat allegiance. Only zombies apply player damage, and player blasts have a fixed cooldown.
+- Eliminated players can open a read-only view of the run using the admin stage camera machinery through a separate session-authorized endpoint. The admin console keeps its existing authentication. The view ends when the party empties.
+- Reaching a wave and setting combat or wealth peaks saves the per-world personal best. Zombloop snapshot updates use MongoDB `$max` for the three best-value fields so delayed writes cannot lower a score. Arena state and current money reset between attempts.

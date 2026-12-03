@@ -17,6 +17,7 @@ type Player struct {
 	userID                   string
 	username                 string
 	team                     string
+	bloopColor               string
 	icon                     string
 	hat                      string
 	viewLock                 sync.Mutex
@@ -46,6 +47,12 @@ type Player struct {
 	PlayerStats
 	SyncMenuList
 	camera *Camera
+
+	// Serializes Zombloop input, enemy damage and match transitions.
+	zombloopMu        sync.Mutex
+	zombloopRun       *zombloopRun
+	zombloopPreferred string
+	zombloopNextPulse time.Time
 }
 
 type PlayerStats struct {
@@ -55,6 +62,7 @@ type PlayerStats struct {
 	goalsScored    atomic.Int64
 	peakKillStreak atomic.Int64
 	peakWealth     atomic.Int64
+	maxWave        atomic.Int64
 }
 
 ////////////////////////////////////////////////////////////
@@ -93,6 +101,10 @@ func (player *Player) applyTeleport(teleport *Teleport) {
 // Death
 
 func handleDeath(player *Player) {
+	if player.world.zombloop != nil {
+		player.returnToZombloopLobby(true)
+		return
+	}
 	popAndDropMoney(player)
 	removeFromTileAndStage(player) // After this should be impossible for any transfer to succeed
 	player.incrementDeathCount()
@@ -357,16 +369,28 @@ func updateOne(update string, player *Player) {
 // Database update
 
 func (player *Player) updateRecord() {
+	if player.world.previewScores != nil {
+		player.world.previewScores.save(player)
+	}
+	if player.world.db == nil {
+		return
+	}
 	currentTile := player.getTileSync()
 	go player.world.db.updateRecordForPlayer(player, currentTile)
 }
 
 func (player *Player) updateRecordOnDeath(respawnTile *Tile) {
+	if player.world.db == nil {
+		return
+	}
 	// vs just incrementing death count?
 	go player.world.db.updateRecordForPlayer(player, respawnTile)
 }
 
 func (player *Player) updateRecordOnLogin() {
+	if player.world.db == nil {
+		return
+	}
 	go player.world.db.updateLoginForPlayer(player)
 }
 func (player *Player) updateRecordOnLogout() {
@@ -436,7 +460,9 @@ func (player *Player) addAccomplishmentByName(accomplishmentName string) {
 	if acc == nil {
 		return
 	}
-	player.world.db.addAccomplishmentToPlayer(player.world.config.worldID, player.username, acc.Name, *acc)
+	if player.world.db != nil {
+		player.world.db.addAccomplishmentToPlayer(player.world.config.worldID, player.username, acc.Name, *acc)
+	}
 }
 
 /////////////////////////////////////////////////////////////
@@ -450,11 +476,15 @@ func (player *Player) resetHealth() {
 func (player *Player) setIcon() string {
 	player.viewLock.Lock()
 	defer player.viewLock.Unlock()
-	if player.health.Load() <= 50 {
-		player.icon = "dim-" + player.team + " " + player.hat + " r0"
+	color := player.team
+	if player.bloopColor != "" {
+		color = player.bloopColor
+	}
+	if player.health.Load() <= 50 && player.bloopColor == "" {
+		player.icon = "dim-" + color + " " + player.hat + " r0"
 		return player.icon
 	} else {
-		player.icon = player.team + " " + player.hat + " r0"
+		player.icon = color + " " + player.hat + " r0"
 		return player.icon
 	}
 }

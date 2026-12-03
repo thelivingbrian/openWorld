@@ -111,6 +111,7 @@ type WorldManifest struct {
 	DefaultTeam      string                  `json:"defaultTeam"`
 	MaxPlayers       int                     `json:"maxPlayers"`
 	Lifecycle        WorldLifecycle          `json:"lifecycle"`
+	Zombloop         *ZombloopConfig         `json:"zombloop,omitempty"`
 	HideLeaderboards bool                    `json:"hideLeaderboards,omitempty"`
 	Leaderboards     []LeaderboardDefinition `json:"leaderboards,omitempty"`
 	OnboardingStages []string                `json:"onboardingStages,omitempty"`

@@ -91,30 +91,40 @@ func handleNewPlayer(player *Player) {
 			continue
 		}
 
-		if event.Name == "viewport" {
-			if time.Since(lastViewport) >= 100*time.Millisecond {
-				player.resizeViewport(event.Rows, event.Columns)
-				lastViewport = currentRead
-			}
-			continue
-		}
-
-		if player.handlePressActive(event) {
-			lastRead = currentRead
+		if player.processSocketInput(event, currentRead, &lastRead, &lastViewport, &previous) {
 			time.Sleep(20 * time.Millisecond)
-			continue
 		}
-
-		elapsedTime := time.Since(lastRead)
-		if elapsedTime <= 40*time.Millisecond {
-			continue
-		}
-		lastRead = currentRead
-
-		player.handlePress(event, previous)
-		player.tryTrack()
-		previous = event.Name
 	}
+}
+
+func (player *Player) processSocketInput(event *PlayerSocketEvent, now time.Time, lastRead, lastViewport *time.Time, previous *string) bool {
+	if player.world.zombloop != nil {
+		player.zombloopMu.Lock()
+		defer player.zombloopMu.Unlock()
+	}
+	if event.Name == "viewport" {
+		if now.Sub(*lastViewport) >= 100*time.Millisecond {
+			player.resizeViewport(event.Rows, event.Columns)
+			*lastViewport = now
+		}
+		return false
+	}
+	if player.handlePressActive(event) {
+		*lastRead = now
+		return true
+	}
+	if now.Sub(*lastRead) <= 40*time.Millisecond {
+		return false
+	}
+	*lastRead = now
+	wealth := player.peakWealth.Load()
+	player.handlePress(event, *previous)
+	player.tryTrack()
+	if player.world.zombloop != nil && player.peakWealth.Load() != wealth {
+		player.updateRecord()
+	}
+	*previous = event.Name
+	return false
 }
 
 func getTokenFromFirstMessage(conn *websocket.Conn) (token string, success bool) {
@@ -148,7 +158,9 @@ func getKeyPress(input []byte) (event *PlayerSocketEvent, success bool) {
 
 func (player *Player) handlePressActive(event *PlayerSocketEvent) bool {
 	if event.Name == "Space-On" {
-		if player.actions.spaceStack.hasPower() {
+		if player.world.zombloop != nil {
+			player.zombloopPulse()
+		} else if player.actions.spaceStack.hasPower() {
 			player.activatePower()
 		}
 		return true
