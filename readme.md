@@ -74,3 +74,12 @@ Suggested flow:
 1. Read `.ai/AGENTS.md`, then `.ai/architecture.md`
 2. Complete the active task
 3. Update `.ai/architecture.md` when a lasting project property changes
+
+
+## Zombloop preview
+
+Run `go run . --preview-zombloop` from `server/main` and open http://127.0.0.1:4445. Use separate browser profiles or private sessions to play as different survivors. The preview compiles the `zombloop` seed and keeps scores in memory. Set `OPENWORLD_PREVIEW_PORT` to choose another loopback port.
+
+In the lobby, select **Join a run** or choose a bloop color. Parties hold up to four survivors and accept new players through wave nine. Use Power (Space on desktop) to blast nearby zombies and walk over the money they drop. When you die, the lobby lets you watch your previous run or join another. The pause menu links to Max Wave, Kill Streak, and Peak money.
+
+On a controller, create a world from the `zombloop` seed, publish it, and launch it. Its high scores use its own saved player records.

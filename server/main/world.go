@@ -33,6 +33,8 @@ type World struct {
 	areas               []Area
 	wStageMutex         sync.Mutex
 	programmedNPCCount  atomic.Int64
+	zombloop            *zombloopMatchmaker
+	previewScores       *zombloopPreviewScores
 	leaderBoard         *LeaderBoard
 	sessionStats        *WorldSessionData
 }
@@ -86,6 +88,7 @@ func createGameWorld(db *DB, config *Configuration) *World {
 			sessionStartTime: time.Now(),
 		},
 	}
+	out.zombloop = createZombloop(out)
 	if config.loadPreviousState {
 		loadPreviousState(out)
 	}
@@ -254,6 +257,13 @@ func (world *World) addLockedPlayer(p *Player) int {
 func (world *World) admitPlayer(player *Player) (int, bool) {
 	world.wPlayerMutex.Lock()
 	defer world.wPlayerMutex.Unlock()
+	if world.zombloop != nil {
+		for _, existing := range world.worldPlayers {
+			if existing.zombloopIdentity() == player.zombloopIdentity() {
+				return 0, false
+			}
+		}
+	}
 	if world.teamQuantities[player.team] >= CAPACITY_PER_TEAM {
 		return 0, false
 	}
@@ -339,8 +349,15 @@ func (world *World) join(incoming *LoginRequest, conn WebsocketConnection) *Play
 
 	newPlayer := world.newPlayerFromRecord(incoming.Record, incoming.Token)
 	newPlayer.userID = incoming.UserID
-	stage := newPlayer.fetchStageSync(incoming.Record.StageName)
-	y, x := incoming.Record.Y, incoming.Record.X
+	location := WorldLocation{Stage: incoming.Record.StageName, Y: incoming.Record.Y, X: incoming.Record.X}
+	if world.zombloop != nil {
+		location = world.config.manifest.Entry
+		newPlayer.resetHealth()
+		newPlayer.money.Store(0)
+		newPlayer.setZombloopColor(zombloopColors[0].token)
+	}
+	stage := newPlayer.fetchStageSync(location.Stage)
+	y, x := location.Y, location.X
 	if !validCoordinate(y, x, stage) {
 		if spawn, ok := newPlayer.worldSpawn(); ok {
 			stage, y, x = newPlayer.fetchStageSync(spawn.Stage), spawn.Y, spawn.X
@@ -378,6 +395,10 @@ func (world *World) join(incoming *LoginRequest, conn WebsocketConnection) *Play
 	trySetPeakPlayerCount(world, count)
 
 	placePlayerOnStageAt(newPlayer, stage, y, x)
+	if world.zombloop != nil {
+		newPlayer.updatePlayerHud()
+		openZombloopMenu(newPlayer)
+	}
 	return newPlayer
 }
 
@@ -490,6 +511,7 @@ func storePlayerStats(stats *PlayerStats, record PlayerRecord) {
 	stats.goalsScored.Store(record.Stats.GoalsScored)
 	stats.peakKillStreak.Store(record.Stats.PeakKillStreak)
 	stats.peakWealth.Store(record.Stats.PeakWealth)
+	stats.maxWave.Store(record.Stats.MaxWave)
 }
 
 func (world *World) isLoggedInAlready(username string) bool {
@@ -522,6 +544,11 @@ func initiateLogout(player *Player) {
 		return
 	}
 
+	if matchmaker := player.world.zombloop; matchmaker != nil {
+		player.zombloopMu.Lock()
+		defer player.zombloopMu.Unlock()
+		matchmaker.leave(player, false)
+	}
 	player.tangibilityLock.Lock()
 	defer player.tangibilityLock.Unlock()
 	player.tangible = false

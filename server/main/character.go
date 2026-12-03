@@ -303,6 +303,9 @@ func (p *Player) push(tile *Tile, incoming *Interactable, yOff, xOff int) bool {
 }
 
 func (target *Player) takeDamageFrom(initiator Character, dmg int) bool {
+	if target.world != nil && target.world.zombloop != nil {
+		return false // Arena zombies apply their attacks through the run loop.
+	}
 	location := target.getTileSync()
 	if safe(location, target, initiator) {
 		return false

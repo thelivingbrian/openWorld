@@ -21,6 +21,8 @@ body:has(.play-page) { overflow: hidden; background: #203c35; overscroll-behavio
 .play-page button:focus-visible { outline: 3px solid #ffe4a1; outline-offset: 3px; }
 .play-page #bottom_text { position: absolute; left: 50%; bottom: max(25px,env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: min(540px,70%); padding: 10px 17px; background: #183b35ed; border: 1px solid #d8ecd637; border-radius: 12px; color: #f1e8cb; font: 14px/1.5 system-ui,sans-serif; text-align: center; box-shadow: 0 4px 16px #183b3520; }
 .play-page #bottom_text:empty { display: none; }
+.play-page #frontier-event { position: absolute; top: max(88px, calc(env(safe-area-inset-top) + 76px)); left: 50%; transform: translateX(-50%); z-index: 30; padding: 8px 16px; border-radius: 12px; background: #183b35ed; color: #f1f4df; font: 600 14px system-ui,sans-serif; pointer-events: none; white-space: nowrap; }
+.play-page #frontier-event:empty { display: none; }
 .play-page #connection-state { position: absolute; top: 76px; left: 50%; transform: translateX(-50%); z-index: 40; background: #783e36; padding: 8px 16px; border-radius: 8px; }
 .play-page #connection-state:empty { display: none; }
 .play-page .container { position: absolute; inset: auto 0 max(16px,env(safe-area-inset-bottom)); height: 148px; width: 100%; padding: 0 max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left)); display: none; grid-template-columns: 148px 1fr 138px; align-items: end; gap: 8px; pointer-events: none; z-index: 35; }

@@ -3,14 +3,15 @@
 <html>
     {{template "page-header"}}
     <body>
+        {{if .PaletteURL}}<link rel="stylesheet" href="{{.PaletteURL}}" onload="applyCanvasPalette(this.sheet)">{{end}}
         <div id="page" class="watch-page">
             <main class="watch-console">
                 <header class="watch-heading">
                     <div>
-                        <p class="admin-eyebrow">Live {{.Mode}} preview</p>
+                        {{if not .Spectator}}<p class="admin-eyebrow">Live {{.Mode}} preview</p>{{end}}
                         <h1>{{.Target}}</h1>
                     </div>
-                    <a href="/admin">Back to console</a>
+                    {{if not .Spectator}}<a href="/admin">Back to console</a>{{end}}
                 </header>
 
                 <div id="watch-stream" class="watch-layout" hx-ext="ws" ws-connect="{{.SocketPath}}">
