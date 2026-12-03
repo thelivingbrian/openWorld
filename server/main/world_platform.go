@@ -111,6 +111,7 @@ type WorldManifest struct {
 	DefaultTeam      string                  `json:"defaultTeam"`
 	MaxPlayers       int                     `json:"maxPlayers"`
 	Lifecycle        WorldLifecycle          `json:"lifecycle"`
+	HideLeaderboards bool                    `json:"hideLeaderboards,omitempty"`
 	Leaderboards     []LeaderboardDefinition `json:"leaderboards,omitempty"`
 	OnboardingStages []string                `json:"onboardingStages,omitempty"`
 	OnboardingExit   *WorldLocation          `json:"onboardingExit,omitempty"`
@@ -185,9 +186,19 @@ func validateManifest(manifest WorldManifest, admin bool) error {
 	if len(manifest.Teams) > 0 && !teamIDs[manifest.DefaultTeam] {
 		return errors.New("defaultTeam must reference a declared team")
 	}
-	allowedMetrics := map[string]bool{"peakWealth": true, "peakKillStreak": true, "goalsScored": true, "killCount": true, "deathCount": true}
+	if len(manifest.Leaderboards) > 12 {
+		return errors.New("at most 12 leaderboards are allowed")
+	}
+	boardIDs := map[string]bool{}
 	for _, board := range manifest.Leaderboards {
-		if !allowedMetrics[board.Metric] {
+		if err := validateResourcePart(board.ID); err != nil || boardIDs[board.ID] {
+			return fmt.Errorf("invalid or duplicate leaderboard ID %q", board.ID)
+		}
+		boardIDs[board.ID] = true
+		if strings.TrimSpace(board.Label) == "" || len(board.Label) > 80 {
+			return fmt.Errorf("leaderboard %q needs a label of at most 80 characters", board.ID)
+		}
+		if _, allowed := scoreMetrics[board.Metric]; !allowed {
 			return fmt.Errorf("leaderboard metric %q is not allowed", board.Metric)
 		}
 	}

@@ -15,11 +15,12 @@ type SyncMenuList struct {
 }
 
 type Menu struct {
-	Name       string
-	CssClass   string
-	InfoHtml   template.HTML
-	Links      []MenuLink
-	ScriptHtml string
+	Name          string
+	CssClass      string
+	InfoHtml      template.HTML
+	HighscoresURL string
+	Links         []MenuLink
+	ScriptHtml    string
 }
 
 type MenuLink struct {
@@ -249,7 +250,15 @@ func openMapMenu(p *Player) {
 }
 
 func openPauseMenu(p *Player) {
-	turnMenuOnByName(p, "pause")
+	menu, ok := p.getMenu("pause")
+	if !ok {
+		return
+	}
+	config := p.world.config
+	if len(visibleLeaderboards(config.worldID, config.manifest)) > 0 {
+		menu.HighscoresURL = config.basePath + "/highscore"
+	}
+	sendMenu(p, menu)
 }
 
 func openStatsMenu(p *Player) {

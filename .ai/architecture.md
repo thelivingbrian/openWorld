@@ -66,3 +66,7 @@ High-level architecture reference for agents and contributors.
 	- Tokens: `cycle(colorA,colorB)`, `cycle-b(colorA,colorB)`, `rainbow`, `rainbow-b`, `water`, `sparkle`.
 	- Runtime scans visible tiles for dynamic tokens and redraws only affected visible layers each frame.
 	- WebSocket immediate draws now pass world coordinates to tile draw calls so animated phase offsets remain stable on quick-swaps.
+
+## World high scores
+- Each release configures ordered `leaderboards` by stable ID, label and supported metric. `hideLeaderboards` hides its links and endpoint. The controller serves `/w/{id-or-slug}/highscore` using the running release or the selected release when the world is stopped. Queries use the stable world ID, including when players arrive through a slug.
+- The reserved legacy world defaults to Richest, Deadliest and MVP and retains records without a world ID.

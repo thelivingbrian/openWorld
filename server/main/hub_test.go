@@ -1,92 +1,56 @@
 package main
 
 import (
+	"net/http"
+	"net/http/httptest"
+	"strings"
 	"testing"
-	"time"
 )
 
-type MockRankProvider struct {
-	topNCalls map[string]int
-	players   map[string][]PlayerRecord
+type mockRankProvider struct {
+	calls []string
 }
 
-func (m *MockRankProvider) getTopNPlayersByField(field string, n int) ([]PlayerRecord, error) {
-	m.topNCalls[field]++
-	return m.players[field], nil
+func (m *mockRankProvider) getTopNPlayersByFieldForWorld(worldID, field string, n int) ([]PlayerRecord, error) {
+	m.calls = append(m.calls, worldID+"/"+field)
+	return []PlayerRecord{{Username: "Ada", Stats: PlayerStatsRecord{MaxWave: 12, KillCount: 10, DeathCount: 2, PeakKillStreak: 4}}}, nil
 }
 
-func TestGenerateRichestList(t *testing.T) {
-	mock := &MockRankProvider{
-		topNCalls: make(map[string]int),
-		players: map[string][]PlayerRecord{
-			"stats.peakWealth": {
-				{Username: "Alice", Money: 1000},
-				{Username: "Bob", Money: 800},
-			},
-		},
+func TestHighscoresUsePublishedWorldBoardsAndKeepLegacyDefaults(t *testing.T) {
+	mock := &mockRankProvider{}
+	h := &Highscores{db: mock}
+	manifest := WorldManifest{Leaderboards: []LeaderboardDefinition{
+		{ID: "max-wave", Label: "Max Wave", Metric: "maxWave"},
+		{ID: "streak", Label: "Kill Streak", Metric: "peakKillStreak"},
+	}}
+	render := func(world, path, query string, m WorldManifest) *httptest.ResponseRecorder {
+		w := httptest.NewRecorder()
+		h.serve(w, httptest.NewRequest(http.MethodGet, path+query, nil), world, m, path)
+		return w
 	}
-	hub := createDefaultHub(mock)
-
-	// First call should trigger DB access
-	list := generateRichestList(hub)
-	if len(list.Entries) != 2 || list.Entries[0].Username != "Alice" {
-		t.Errorf("unexpected high score list: %+v", list.Entries)
+	page := render("zombloop", "/w/zombloop/highscore", "", manifest)
+	for _, want := range []string{"Max Wave High Scores", "<td>12</td>", `href="/w/zombloop/highscore?category=streak"`} {
+		if !strings.Contains(page.Body.String(), want) {
+			t.Errorf("page omitted %q", want)
+		}
 	}
-	if mock.topNCalls["stats.peakWealth"] != 1 {
-		t.Errorf("expected DB call, got: %d", mock.topNCalls["money"])
+	if page.Code != 200 || len(mock.calls) != 1 || mock.calls[0] != "zombloop/stats.maxWave" {
+		t.Fatalf("unexpected response or ranking query: %d %v", page.Code, mock.calls)
 	}
-
-	// Second call within cache interval should not trigger DB access
-	list = generateRichestList(hub)
-	if mock.topNCalls["stats.peakWealth"] != 1 {
-		t.Errorf("expected cache hit, but DB was called again")
+	if bad := render("zombloop", "/w/zombloop/highscore", "?category=deadliest", manifest); bad.Code != 404 {
+		t.Fatalf("unknown leaderboard returned %d", bad.Code)
 	}
-
-	// Force cache expiration
-	hub.richest.lastChecked = time.Now().Add(-20 * time.Second)
-	list = generateRichestList(hub)
-	if mock.topNCalls["stats.peakWealth"] != 2 {
-		t.Errorf("expected second DB call after expiry")
+	manifest.HideLeaderboards = true
+	if hidden := render("zombloop", "/w/zombloop/highscore", "", manifest); hidden.Code != 404 || len(mock.calls) != 1 {
+		t.Fatalf("hidden leaderboard returned %d with %d queries", hidden.Code, len(mock.calls))
 	}
-}
-
-func TestGenerateDeadliestList(t *testing.T) {
-	mock := &MockRankProvider{
-		topNCalls: make(map[string]int),
-		players: map[string][]PlayerRecord{
-			"stats.peakKillStreak": {
-				{Username: "Charlie", Stats: PlayerStatsRecord{KillCount: 10, DeathCount: 2}},
-				{Username: "Dana", Stats: PlayerStatsRecord{KillCount: 5, DeathCount: 1}},
-			},
-		},
+	for range 2 {
+		old := render(legacyWorldID, "/highscore", "?category=deadliest", WorldManifest{})
+		if old.Code != 200 || !strings.Contains(old.Body.String(), "5.00") || !strings.Contains(old.Body.String(), "Deadliest High Scores") {
+			t.Fatalf("legacy board changed: %d %s", old.Code, old.Body)
+		}
 	}
-	hub := createDefaultHub(mock)
-
-	list := generateDeadliestList(hub)
-	if len(list.Entries) != 2 || list.Entries[0].Username != "Charlie" {
-		t.Errorf("unexpected list: %+v", list.Entries)
-	}
-	expectedKD := "5.00"
-	if list.Entries[0].StatValues[1] != expectedKD {
-		t.Errorf("expected K/D %s, got %s", expectedKD, list.Entries[0].StatValues[1])
-	}
-}
-
-func TestGenerateMVPList(t *testing.T) {
-	mock := &MockRankProvider{
-		topNCalls: make(map[string]int),
-		players: map[string][]PlayerRecord{
-			"stats.goalsScored": {
-				{Username: "Emma", Stats: PlayerStatsRecord{GoalsScored: 11}},
-				{Username: "Fred", Stats: PlayerStatsRecord{GoalsScored: 7}},
-				{Username: "Gabby", Stats: PlayerStatsRecord{GoalsScored: 2}},
-			},
-		},
-	}
-	hub := createDefaultHub(mock)
-
-	list := generateMVPList(hub)
-	if len(list.Entries) != 3 || list.Entries[0].Username != "Emma" {
-		t.Errorf("unexpected list: %+v", list.Entries)
+	if len(mock.calls) != 2 || mock.calls[1] != "legacy/stats.peakKillStreak" {
+		t.Fatalf("unexpected legacy calls: %v", mock.calls)
 	}
 }

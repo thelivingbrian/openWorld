@@ -9,6 +9,24 @@ import { NPCDefinition, NPCStep, WorldManifest } from '../../core/models/world.m
   styleUrl: './world-settings.component.css',
 })
 export class WorldSettingsComponent {
+  readonly scoreMetrics = [
+    { id: 'peakWealth', label: 'Peak money' },
+    { id: 'peakKillStreak', label: 'Kill Streak' },
+    { id: 'goalsScored', label: 'Goals' },
+    { id: 'killCount', label: 'Player kills' },
+    { id: 'killCountNpc', label: 'NPC kills' },
+    { id: 'deathCount', label: 'Deaths' },
+    { id: 'maxWave', label: 'Max Wave' },
+  ];
+
+  addLeaderboard(): void {
+    const boards = this.manifest.leaderboards ??= [];
+    let index = boards.length + 1;
+    while (boards.some(board => board.id === `board-${index}`)) index++;
+    boards.push({ id: `board-${index}`, label: 'Peak money', metric: 'peakWealth' });
+    this.changed.emit();
+  }
+
   @Input({ required: true }) manifest!: WorldManifest;
   @Input() mode = 'settings';
   @Input() stages: string[] = [];
