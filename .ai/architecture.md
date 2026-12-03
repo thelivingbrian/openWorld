@@ -30,6 +30,7 @@ High-level architecture reference for agents and contributors.
 
 ## Operational Notes
 - Keep design changes in tools and runtime behavior changes in server aligned.
+- Hosted Bloop releases with the original tutorial entry and matching team spawn defaults use their safe infirmary pads for death. First entry continues to use the tutorial.
 - Server is used by multiple players concurrently, changes must prioritize stability then performance.
 - Gameplay synchronization objects are stable for a player's lifetime: death clears `Actions` in place, interactable state is read under its tile lock, and asynchronous damage skips HUD writes once logout makes the player intangible.
 - Prefer focused tests near changed packages before broad test runs.
@@ -57,7 +58,7 @@ High-level architecture reference for agents and contributors.
 - The editor brand bubble is green when the running release matches the selected `publishedReleaseId`, yellow when another release is running, and gray otherwise.
 - Editor palette rules target `.box` with enough specificity to override Angular-scoped tile border defaults; built-in colors remain available when draft palettes are incomplete.
 - Bloop and Escape airlocks use explicit door (`closed`/`open`) and close-switch (`disarmed`/`armed`) states with connected-airlock reaction rules. Keep these seed definitions aligned; legacy stateless airlock reactions cannot drive the state transitions. Existing stateless airlocks are not migrated; the proof-of-concept world will use the corrected seeds.
-- Canvas rendering lives in `server/main/assets/canvas.js` with per-layer stage buffers and immediate per-tile updates from websocket quick-swap messages.
+- Canvas rendering lives in `server/main/assets/canvas.js` with per-layer stage buffers and immediate per-tile updates from websocket quick-swap messages. The play surface inherits the homepage background through transparent tiles and viewport margins.
 - Weather tint and dynamic weather effects share the `Lw1` layer:
 	- Static weather remains class-driven (`blue trsp20`, etc.) via existing color/transparency token parsing.
 	- Dynamic weather modes are token-driven extensions in the same weather string (example: `raining`) and rendered client-side by mode-specific frame functions.
