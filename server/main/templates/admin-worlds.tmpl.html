@@ -14,7 +14,7 @@
       <h2>Create a world</h2>
       <form id="create-world-form">
         <label>Name <input name="name" required maxlength="80" placeholder="My world"></label>
-        <label>Starting collection <select name="seed"><option value="bloop">Bloop</option><option value="escape">Escape</option></select></label>
+        <label>Starting collection <select name="seed">{{range .Seeds}}<option value="{{.}}">{{.}}</option>{{end}}</select></label>
         <button type="submit">Create and open editor</button>
       </form>
     </section>
@@ -22,7 +22,7 @@
       <table class="admin-table">
         <thead><tr><th>World</th><th>Status</th><th>Deployment</th><th>Players</th><th>Actions</th></tr></thead>
         <tbody>
-        {{range .}}
+        {{range .Worlds}}
           <tr>
             <td><strong>{{.Name}}</strong><br><small>{{if .Slug}}{{.Slug}}{{else}}{{.ID}}{{end}}</small></td>
             <td>{{if .Runtime}}{{.Runtime.State}}{{else}}Stopped{{end}} · {{.ModerationState}}</td>

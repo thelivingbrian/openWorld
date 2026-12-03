@@ -148,9 +148,10 @@ export class EditorComponent {
       for (const [key, value] of Object.entries(col.PrototypeSets)) resources.push({ key: `${name}/prototype/${key}`, value, save: data => this.api.savePrototypeSet(name, key, data) });
       for (const [key, value] of Object.entries(col.Fragments)) resources.push({ key: `${name}/fragment/${key}`, value, save: data => this.api.saveFragmentSet(name, key, data) });
       for (const [key, value] of Object.entries(col.InteractableSets)) resources.push({ key: `${name}/interactable/${key}`, value, save: data => this.api.saveInteractableSet(name, key, data) });
+      if (col.Palette) resources.push({ key: `${name}/colors`, value: col.Palette, save: data => this.api.saveColors(data, name) });
       if (col.Manifest) resources.push({ key: `${name}/manifest`, value: col.Manifest, save: data => this.api.saveManifest(name, data) });
     }
-    resources.push({ key: 'colors', value: this.colors(), save: data => this.api.saveColors(data) });
+    resources.push({ key: 'colors', value: this.bootstrap()?.colors ?? [], save: data => this.api.saveColors(data) });
     return resources;
   }
 
@@ -466,7 +467,7 @@ export class EditorComponent {
     return interactable.states?.[stateName];
   });
 
-  protected readonly colors = computed<Color[]>(() => this.bootstrap()?.colors ?? []);
+  protected readonly colors = computed<Color[]>(() => this.bootstrap()?.collections[this.collectionName()]?.Palette ?? this.bootstrap()?.colors ?? []);
 
   protected readonly editedColor = computed<Color | undefined>(() => {
     const idx = this.colorEditIndex();
@@ -1698,7 +1699,8 @@ export class EditorComponent {
   }
 
   protected async saveColors(): Promise<void> {
-    await this.saveDraftResource('colors', 'Colors');
+    const name = this.collectionName();
+    await this.saveDraftResource(this.bootstrap()?.collections[name]?.Palette ? `${name}/colors` : 'colors', 'Colors');
   }
 
   protected async saveSpace(): Promise<void> {
@@ -2541,6 +2543,7 @@ export class EditorComponent {
       }
 
       outCollections[collectionName] = {
+        Palette: collection.Palette,
         Manifest: { ...defaultManifest(collection.Name ?? collectionName, Object.values(spaces)[0]?.Areas[0]?.Name ?? ''),
           ...(collection.Manifest ?? {}), npcs: collection.Manifest?.npcs ?? [], spawns: collection.Manifest?.spawns ?? [], achievements: collection.Manifest?.achievements ?? [] },
         Name: collection.Name ?? collection.name ?? collectionName,

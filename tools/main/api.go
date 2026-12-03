@@ -429,6 +429,20 @@ func (c *Context) apiColorsHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	if name := r.URL.Query().Get("collection"); name != "" {
+		col := c.Collections[name]
+		if col == nil || col.Palette == nil {
+			writeJSONError(w, http.StatusNotFound, "collection palette not found")
+			return
+		}
+		if err := writeJsonFile(filepath.Join(COLLECTION_PATH, col.Name, "colors.json"), req, true); err != nil {
+			writeJSONError(w, http.StatusInternalServerError, "failed to save colors")
+			return
+		}
+		col.Palette = req
+		encodeJSON(w, http.StatusOK, map[string]string{"status": "saved"})
+		return
+	}
 	c.colors = req
 	if err := c.writeColorsToLocalFile(); err != nil {
 		writeJSONError(w, http.StatusInternalServerError, "failed to save colors")

@@ -8,6 +8,7 @@ import (
 )
 
 type Collection struct {
+	Palette          []Color         `json:"Palette,omitempty"`
 	Manifest         json.RawMessage `json:"Manifest,omitempty"`
 	Name             string
 	Spaces           map[string]*Space

@@ -139,6 +139,10 @@ func (c Context) getAllCollections(collectionPath string) map[string]*Collection
 				InteractableSets: make(map[string][]InteractableDescription),
 			}
 
+			palettePath := filepath.Join(collectionPath, entry.Name(), "colors.json")
+			if _, err := os.Stat(palettePath); err == nil {
+				collection.Palette = parseJsonFile[[]Color](palettePath)
+			}
 			pathToSpaces := filepath.Join(collectionPath, entry.Name(), "spaces")
 			if data, err := os.ReadFile(filepath.Join(collectionPath, entry.Name(), "manifest.json")); err == nil && json.Valid(data) {
 				collection.Manifest = data
@@ -184,7 +188,15 @@ func populateMaps[T any](m map[string]T, pathToJsonDirectory string) {
 
 // DEPLOYMENT
 
+func (c Context) withCollectionPalette(collectionName string) Context {
+	if col := c.Collections[collectionName]; col != nil && col.Palette != nil {
+		c.colors = col.Palette
+	}
+	return c
+}
+
 func (c Context) deploy(collectionName string) {
+	c = c.withCollectionPalette(collectionName)
 	c.createCSSFile(DEPLOY_cssPath)
 	c.compileCollectionByName(collectionName)
 	os.RemoveAll(DEPLOY_basePath)
@@ -201,7 +213,7 @@ func (c Context) compileCollectionByName(collectionName string) {
 	if c.Collections[collectionName] == nil {
 		panic("invalid collection")
 	}
-	c.compileCollection(c.Collections[collectionName])
+	c.withCollectionPalette(collectionName).compileCollection(c.Collections[collectionName])
 }
 
 func (c Context) compileCollection(collection *Collection) {

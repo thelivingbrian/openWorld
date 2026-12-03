@@ -295,7 +295,10 @@ func (p *WorldPlatform) adminWorldsHandler(app *App) http.HandlerFunc {
 			rows = append(rows, row{world, p.runtimeInfo(world.ID)})
 		}
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		if err := tmpl.ExecuteTemplate(w, "admin-worlds", rows); err != nil {
+		if err := tmpl.ExecuteTemplate(w, "admin-worlds", struct {
+			Worlds []row
+			Seeds  []string
+		}{rows, availableWorldSeeds(seedRootFromEnvironment())}); err != nil {
 			logger.Error().Err(err).Msg("render world administration")
 		}
 	}
