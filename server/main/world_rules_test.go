@@ -112,16 +112,12 @@ func TestWorldSpawnUsesTeamAndEntryLocations(t *testing.T) {
 	manifest, _ := rulesFixture()
 	manifest.Teams = []WorldTeam{{ID: "blue", Spawn: WorldLocation{Stage: "base", Y: 4, X: 5}}}
 	player := &Player{team: "blue", world: &World{App: App{config: &Configuration{manifest: manifest}}}}
-	if infirmaryStagenameForPlayer(player) != "base" {
-		t.Fatal("team spawn ignored")
-	}
-	y, x := infirmaryCoordsForPlayer(player)
-	if y != 4 || x != 5 {
-		t.Fatal("team spawn coordinates ignored")
+	if got := player.respawnLocation(); got != manifest.Teams[0].Spawn {
+		t.Fatalf("respawn = %+v, want team spawn %+v", got, manifest.Teams[0].Spawn)
 	}
 	player.team = "unknown"
-	if infirmaryStagenameForPlayer(player) != "room" {
-		t.Fatal("entry fallback ignored")
+	if got := player.respawnLocation(); got != manifest.Entry {
+		t.Fatalf("respawn = %+v, want entry %+v", got, manifest.Entry)
 	}
 }
 

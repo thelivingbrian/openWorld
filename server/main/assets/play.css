@@ -1,6 +1,6 @@
 /* The play surface owns the viewport; HUD and touch controls float above it. */
-body:has(.play-page) { overflow: hidden; background: #203c35; overscroll-behavior: none; }
-#page.play-page { position: fixed; inset: 0; width: 100%; height: var(--play-height,100dvh); min-height: 0; overflow: hidden; color: #f1f4df; font-family: system-ui, sans-serif; font-size: 14px; background: #729b75; }
+body:has(.play-page) { overflow: hidden; overscroll-behavior: none; }
+#page.play-page { position: fixed; inset: 0; width: 100%; height: var(--play-height,100dvh); min-height: 0; overflow: hidden; color: #f1f4df; font-family: system-ui, sans-serif; font-size: 14px; }
 .play-page #main_view { position: absolute; inset: 0; display: block; }
 .play-page #screen { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; touch-action: none; }
 .play-page #game { flex: none; }

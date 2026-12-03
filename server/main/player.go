@@ -114,10 +114,10 @@ func handleDeath(player *Player) {
 	player.setIcon()
 	player.actions.reset()
 
-	stage := player.fetchStageSync(infirmaryStagenameForPlayer(player))
-	y, x := infirmaryCoordsForPlayer(player)
-	player.updateRecordOnDeath(stage.tiles[y][x])
-	respawnOnStage(player, stage, y, x)
+	spawn := player.respawnLocation()
+	stage := player.fetchStageSync(spawn.Stage)
+	player.updateRecordOnDeath(stage.tiles[spawn.Y][spawn.X])
+	respawnOnStage(player, stage, spawn.Y, spawn.X)
 }
 
 func popAndDropMoney(player *Player) {
@@ -162,33 +162,44 @@ func removeFromTileAndStage(player *Player) {
 	player.camera.drop()
 }
 
-func infirmaryStagenameForPlayer(player *Player) string {
-	if spawn, ok := player.worldSpawn(); ok {
-		return spawn.Stage
-	}
+func (player *Player) respawnLocation() WorldLocation {
+	spawn, configured := player.worldSpawn()
 	team := player.getTeamNameSync()
 	if team != "sky-blue" && team != "fuchsia" {
-		return "clinic"
+		if configured {
+			return spawn
+		}
+		return WorldLocation{Stage: "clinic", Y: 2, X: 2}
 	}
 
-	return "infirmary-flattened:0-0"
-}
-
-func infirmaryCoordsForPlayer(player *Player) (int, int) {
-	if spawn, ok := player.worldSpawn(); ok {
-		return spawn.Y, spawn.X
-	}
-	team := player.getTeamNameSync()
-	if team != "sky-blue" && team != "fuchsia" {
-		return 2, 2
-	}
-	y := 2 // team is "fuchsia" if not "sky-blue"
+	const infirmary = "infirmary-flattened:0-0"
+	y := 2
 	if team == "sky-blue" {
-		y = 50 // ( 3 * 16 ) + 2
+		y = 50
 	}
-	longitude := rand.IntN(4)
-	x := (longitude * 16) + 2
-	return y, x
+	columns := []int{2, 18, 34, 50}
+	if configured {
+		// The hosted Bloop seed originally copied the tutorial entry into both team spawns.
+		tutorial := WorldLocation{Stage: "tutorial1:0-0", Y: 3, X: 3}
+		if spawn != tutorial || player.world.config.manifest.Entry != tutorial {
+			return spawn
+		}
+		area, ok := player.world.areaFromName(infirmary)
+		if !ok || !area.Safe || y >= len(area.Tiles) {
+			return spawn
+		}
+		walkable := columns[:0]
+		for _, x := range columns {
+			if x < len(area.Tiles[y]) && area.Tiles[y][x].Walkable {
+				walkable = append(walkable, x)
+			}
+		}
+		if len(walkable) == 0 {
+			return spawn
+		}
+		columns = walkable
+	}
+	return WorldLocation{Stage: infirmary, Y: y, X: columns[rand.IntN(len(columns))]}
 }
 
 func (player *Player) worldSpawn() (WorldLocation, bool) {

@@ -22,6 +22,31 @@ test('world palettes drive static and animated canvas colors and reset between w
     assert.equal(vm.runInContext('COLOR_MAP.green', context), 'rgb(32, 255, 60)');
 });
 
+test('stage redraw paints authored ground without tinting the screen backdrop', () => {
+    const fills = [];
+    const canvas = { width: 60, height: 30 };
+    const ground = {
+        canvas, clearRect() {}, save() {}, restore() {}, beginPath() {}, roundRect() {},
+        fill() { fills.push(this.fillStyle); },
+    };
+    canvas.getContext = () => ground;
+    const screen = { style: {} };
+    const context = vm.createContext({
+        window: { addEventListener() {} },
+        document: { getElementById: id => ({ screen, Lg1: canvas })[id] ?? null },
+        requestAnimationFrame() {},
+        performance: { now: () => 0 },
+        topLeftY: 0, topLeftX: 0, height: 1, width: 2,
+    });
+    vm.runInContext(fs.readFileSync(`${__dirname}/assets/canvas.js`, 'utf8'), context);
+    vm.runInContext("stage.Lg1[0][0] = 'dark-grass'; redrawStage()", context);
+    assert.deepEqual(fills, ['rgb(160, 200, 130)']);
+    assert.equal(screen.style.backgroundColor, undefined);
+    vm.runInContext('resetStageBuffers(); redrawStage()', context);
+    assert.equal(fills.length, 1);
+    assert.equal(screen.style.backgroundColor, undefined);
+});
+
 test('scenery uses anchored depth ordering and keeps offscreen canopy anchors', () => {
     const context = vm.createContext({window:{addEventListener(){}},document:{getElementById(){return null;}},
         topLeftY:10,topLeftX:10,height:12,width:24,stageHeight:48,stageWidth:48});
