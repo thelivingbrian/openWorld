@@ -14,8 +14,10 @@ import math
 from pathlib import Path
 import random
 
+from worldkit import add_colors
+
 ROOT = Path(__file__).resolve().parents[2]
-COLLECTION = ROOT / 'tools/main/data/collections/bloop'
+COLLECTION = ROOT / 'tools/main/data/collections/bloop-story'
 SET = 'willow-reach'
 N = 48
 SPAWN = (23, 17)
@@ -72,7 +74,7 @@ def transport(y, x, stage, dest_y, dest_x, confirmation=False):
 
 
 def space(name, areas, size, topology='plane'):
-    return {'CollectionName': 'bloop', 'Name': name, 'Topology': topology,
+    return {'CollectionName': 'bloop-story', 'Name': name, 'Topology': topology,
             'Latitude': 1, 'Longitude': len(areas),
             'AreaHeight': size, 'AreaWidth': size, 'Areas': areas}
 
@@ -442,13 +444,6 @@ puzzles=[
      'goal':{'y':9,'x':11},'gates':[{'y':6,'x':x} for x in [7,8,9]],'minPlayers':2,'playersOnly':True},
 ]
 
-# Keep this slice independent of legacy content; restore the old review tile.
-legacy_space=json.loads((COLLECTION/'spaces/infirmary.json').read_text())
-legacy=next(a for a in legacy_space['Areas'] if a['name']=='infirmary:0-0')
-legacy['blueprint']['tiles'][9][10]={'prototypeId':'7','transformation':{}}
-legacy['transports']=[t for t in legacy['transports'] if not t['destStage'].startswith('willow-')]
-write('spaces/infirmary.json',legacy_space)
-
 # Validate authored connectivity, transport round trips, terrain, and spawn sites.
 by_id={p['id']:p for p in prototypes}
 all_areas=[*region['Areas'],*interiors,*refuges,foyer_area,solo_area,duo_area]
@@ -521,11 +516,6 @@ write('interactables/willow-reach.json',[
      'cssClass':'annex-edge annex-cyan-b thin r0','pushable':True,
      'walkable':False,'fragile':False,'reactions':''},
 ])
-palette_path=ROOT/'tools/main/data/colors/colors.json'
-palette=json.loads(palette_path.read_text())
-for name,color in COLORS.items():
-    if not any(c['cssClassName']==name for c in palette):
-        palette.append({'cssClassName':name,'R':int(color[1:3],16),'G':int(color[3:5],16),'B':int(color[5:7],16),'A':''})
-palette_path.write_text(json.dumps(palette,indent=2)+'\n')
+add_colors(COLORS)
 print(f'Willow Frontier: {N}×{N}, {len(trees)} trees, {len(seen)} reachable outdoor tiles, {len(prototypes)} prototypes.')
 print(f'Template only: two river crossings; three cottages; solo + duo annex; {len(spawns)} spawn rules for the manifest.')

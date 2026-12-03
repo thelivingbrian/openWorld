@@ -22,11 +22,11 @@ import (
 // default bloopdb-preview) so reconnects, restarts and migrations exercise
 // the real store without touching development data.
 func runLocalPreview(useMongo bool) error {
-	collection, err := loadSeedCollection("../../tools/main/data/collections", "bloop")
+	collection, err := loadSeedCollection("../../tools/main/data/collections", "bloop-story")
 	if err != nil {
 		return err
 	}
-	data, err := os.ReadFile("../../tools/main/data/colors/colors.json")
+	data, err := os.ReadFile("../../tools/main/data/collections/bloop-story/colors.json")
 	if err != nil {
 		return err
 	}
@@ -41,7 +41,7 @@ func runLocalPreview(useMongo bool) error {
 	if err := json.Unmarshal(files["areas.json"], &areas); err != nil {
 		return err
 	}
-	data, err = os.ReadFile("../../tools/main/data/collections/bloop/manifest.json")
+	data, err = os.ReadFile("../../tools/main/data/collections/bloop-story/manifest.json")
 	if err != nil {
 		return err
 	}

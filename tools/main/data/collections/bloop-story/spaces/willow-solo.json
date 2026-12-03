@@ -1,6 +1,6 @@
 {
-  "CollectionName": "bloop",
-  "Name": "willow-duo",
+  "CollectionName": "bloop-story",
+  "Name": "willow-solo",
   "Topology": "plane",
   "Latitude": 1,
   "Longitude": 1,
@@ -8,7 +8,7 @@
   "AreaWidth": 16,
   "Areas": [
     {
-      "name": "willow-duo:0-0",
+      "name": "willow-solo:0-0",
       "safe": true,
       "blueprint": {
         "tiles": [
@@ -238,7 +238,7 @@
               "prototypeId": "willow-annex-floor"
             },
             {
-              "prototypeId": "willow-annex-floor"
+              "prototypeId": "willow-annex-goal"
             },
             {
               "prototypeId": "willow-annex-floor"
@@ -497,56 +497,6 @@
               "prototypeId": "willow-annex-floor"
             },
             {
-              "prototypeId": "willow-annex-relay"
-            },
-            {
-              "prototypeId": "willow-annex-floor"
-            },
-            {
-              "prototypeId": "willow-annex-wall"
-            },
-            {
-              "prototypeId": "willow-annex-void"
-            },
-            {
-              "prototypeId": "willow-annex-void"
-            }
-          ],
-          [
-            {
-              "prototypeId": "willow-annex-void"
-            },
-            {
-              "prototypeId": "willow-annex-void"
-            },
-            {
-              "prototypeId": "willow-annex-wall"
-            },
-            {
-              "prototypeId": "willow-annex-floor"
-            },
-            {
-              "prototypeId": "willow-annex-floor"
-            },
-            {
-              "prototypeId": "willow-annex-floor"
-            },
-            {
-              "prototypeId": "willow-annex-floor"
-            },
-            {
-              "prototypeId": "willow-annex-floor"
-            },
-            {
-              "prototypeId": "willow-annex-floor"
-            },
-            {
-              "prototypeId": "willow-annex-floor"
-            },
-            {
-              "prototypeId": "willow-annex-floor"
-            },
-            {
               "prototypeId": "willow-annex-floor"
             },
             {
@@ -629,6 +579,16 @@
               "prototypeId": "willow-annex-floor"
             },
             {
+              "prototypeId": "willow-annex-floor",
+              "interactableId": "willow-puzzle-block"
+            },
+            {
+              "prototypeId": "willow-annex-floor"
+            },
+            {
+              "prototypeId": "willow-annex-floor"
+            },
+            {
               "prototypeId": "willow-annex-floor"
             },
             {
@@ -638,7 +598,48 @@
               "prototypeId": "willow-annex-floor"
             },
             {
-              "prototypeId": "willow-duo-hint"
+              "prototypeId": "willow-annex-floor"
+            },
+            {
+              "prototypeId": "willow-annex-floor"
+            },
+            {
+              "prototypeId": "willow-annex-wall"
+            },
+            {
+              "prototypeId": "willow-annex-void"
+            },
+            {
+              "prototypeId": "willow-annex-void"
+            }
+          ],
+          [
+            {
+              "prototypeId": "willow-annex-void"
+            },
+            {
+              "prototypeId": "willow-annex-void"
+            },
+            {
+              "prototypeId": "willow-annex-wall"
+            },
+            {
+              "prototypeId": "willow-annex-floor"
+            },
+            {
+              "prototypeId": "willow-annex-floor"
+            },
+            {
+              "prototypeId": "willow-annex-floor"
+            },
+            {
+              "prototypeId": "willow-annex-floor"
+            },
+            {
+              "prototypeId": "willow-annex-floor"
+            },
+            {
+              "prototypeId": "willow-solo-hint"
             },
             {
               "prototypeId": "willow-annex-floor"
@@ -823,7 +824,7 @@
           "sourceX": 8,
           "destStage": "willow-annex:0-0",
           "destY": 6,
-          "destX": 11,
+          "destX": 4,
           "confirmation": false,
           "rejectInteractable": true
         }

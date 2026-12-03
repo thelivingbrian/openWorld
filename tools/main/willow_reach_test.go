@@ -7,7 +7,7 @@ import (
 
 func TestWillowReachCompiledRoutesAndCottageReturns(t *testing.T) {
 	c := populateFromJson()
-	col := c.Collections["bloop"]
+	col := c.Collections["bloop-story"]
 	region := col.Spaces["willow-reach"]
 	if region == nil || len(region.Areas) != 1 {
 		t.Fatal("missing editable review region")
@@ -107,9 +107,9 @@ func willowReachable(tiles [][]Material, start [2]int) map[[2]int]bool {
 
 func TestWillowNativeFragmentsAndPaletteCompile(t *testing.T) {
 	c := populateFromJson()
-	col := c.Collections["bloop"]
+	col := c.Collections["bloop-story"]
 	palette := map[string]bool{}
-	for _, color := range c.colors {
+	for _, color := range col.Palette {
 		palette[color.CssClassName] = true
 	}
 	for _, p := range col.PrototypeSets["willow-reach"] {

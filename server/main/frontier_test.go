@@ -23,12 +23,12 @@ var compiledSeed struct {
 func frontierFixture(t *testing.T) (*World, map[string]Area) {
 	t.Helper()
 	compiledSeed.once.Do(func() {
-		col, err := loadSeedCollection("../../tools/main/data/collections", "bloop")
+		col, err := loadSeedCollection("../../tools/main/data/collections", "bloop-story")
 		if err != nil {
 			compiledSeed.err = err
 			return
 		}
-		data, _ := os.ReadFile("../../tools/main/data/colors/colors.json")
+		data, _ := os.ReadFile("../../tools/main/data/collections/bloop-story/colors.json")
 		palette, err := decodeWorldPalette(data)
 		if err != nil {
 			compiledSeed.err = err
@@ -47,7 +47,7 @@ func frontierFixture(t *testing.T) (*World, map[string]Area) {
 		for _, a := range compiled {
 			compiledSeed.areas[a.Name] = a
 		}
-		compiledSeed.manifest, compiledSeed.err = os.ReadFile("../../tools/main/data/collections/bloop/manifest.json")
+		compiledSeed.manifest, compiledSeed.err = os.ReadFile("../../tools/main/data/collections/bloop-story/manifest.json")
 	})
 	if compiledSeed.err != nil {
 		t.Fatal(compiledSeed.err)
@@ -329,11 +329,11 @@ func TestRecurringClockStopsOnCancellationAndSkipsEmptyStages(t *testing.T) {
 
 func TestPublishedFrontierPreservesRecurringRulesAndPuzzleContract(t *testing.T) {
 	world, _ := frontierFixture(t)
-	collection, err := loadSeedCollection("../../tools/main/data/collections", "bloop")
+	collection, err := loadSeedCollection("../../tools/main/data/collections", "bloop-story")
 	if err != nil {
 		t.Fatal(err)
 	}
-	palette, err := os.ReadFile("../../tools/main/data/colors/colors.json")
+	palette, err := os.ReadFile("../../tools/main/data/collections/bloop-story/colors.json")
 	if err != nil {
 		t.Fatal(err)
 	}

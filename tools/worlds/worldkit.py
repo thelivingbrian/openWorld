@@ -8,8 +8,9 @@ import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-COLLECTION = ROOT / 'tools/main/data/collections/bloop'
-PALETTE = ROOT / 'tools/main/data/colors/colors.json'
+COLLECTION = ROOT / 'tools/main/data/collections/bloop-story'
+PALETTE = COLLECTION / 'colors.json'
+BASE_PALETTE = ROOT / 'tools/main/data/colors/colors.json'
 CORNERS = [('TopLeft', -1, -1), ('TopRight', -1, 1), ('BottomLeft', 1, -1), ('BottomRight', 1, 1)]
 
 
@@ -97,7 +98,7 @@ def transport(source, stage, dest, *, confirmation=False, allowed_teams=None, de
 
 
 def space(name, areas, height, width=None, topology='disconnected'):
-    return {'CollectionName': 'bloop', 'Name': name, 'Topology': topology,
+    return {'CollectionName': 'bloop-story', 'Name': name, 'Topology': topology,
             'Latitude': 1, 'Longitude': len(areas),
             'AreaHeight': height, 'AreaWidth': width or height, 'Areas': areas}
 
@@ -109,7 +110,7 @@ def write(relative, content):
 
 
 def add_colors(colors):
-    palette = json.loads(PALETTE.read_text())
+    palette = json.loads((PALETTE if PALETTE.exists() else BASE_PALETTE).read_text())
     for name, color in colors.items():
         entry = {'cssClassName': name, 'R': int(color[1:3], 16), 'G': int(color[3:5], 16), 'B': int(color[5:7], 16), 'A': ''}
         existing = next((c for c in palette if c['cssClassName'] == name), None)
