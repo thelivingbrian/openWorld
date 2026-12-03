@@ -449,7 +449,9 @@ func (player *Player) addAccomplishmentByName(accomplishmentName string) {
 	if acc == nil {
 		return
 	}
-	player.world.db.addAccomplishmentToPlayer(player.world.config.worldID, player.username, acc.Name, *acc)
+	if player.world.db != nil {
+		player.world.db.addAccomplishmentToPlayer(player.world.config.worldID, player.username, acc.Name, *acc)
+	}
 }
 
 /////////////////////////////////////////////////////////////
