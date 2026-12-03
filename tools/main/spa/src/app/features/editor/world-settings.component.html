@@ -20,6 +20,16 @@
         <button class="remove" (click)="remove(manifest.teams, i)">Remove team</button>
       </section>
     } @empty { <p class="empty">No custom teams. Add teams to give each group its own spawn point.</p> }
+    <div class="section-heading"><h3>High scores</h3><button (click)="addLeaderboard()" [disabled]="(manifest.leaderboards?.length ?? 0) >= 12">+ Add leaderboard</button></div>
+    <label class="check"><input type="checkbox" [(ngModel)]="manifest.hideLeaderboards">Hide high scores</label>
+    @for (board of manifest.leaderboards ?? []; track $index; let i = $index) {
+      <section class="card fields">
+        <label>ID<input [(ngModel)]="board.id" required></label>
+        <label>Label<input [(ngModel)]="board.label" maxlength="80" required></label>
+        <label>Metric<select [(ngModel)]="board.metric">@for (metric of scoreMetrics; track metric.id) { <option [value]="metric.id">{{metric.label}}</option> }</select></label>
+        <button class="remove" (click)="remove(manifest.leaderboards ?? [], i)">Remove leaderboard</button>
+      </section>
+    }
   }
   @if (mode === 'npcs') {
     <header><div><p class="eyebrow">BEHAVIOR LIBRARY</p><h2>NPC programs</h2><p>Steps run in order and loop. One tick lasts the interval below. Add a spawn rule to place an NPC in the world.</p></div><button (click)="addNPC()">+ New NPC</button></header>

@@ -38,7 +38,7 @@
             <tr>
                 <th><strong>Player</strong></th>
                 {{/* Use the first entry to list the stat headers. */}}
-                {{ range $i, $statName := (index .Entries 0).StatNames }}
+                {{ range $statName := .Columns }}
                     <th><strong>{{ $statName }}</strong></th>
                 {{ end }}
             </tr>
@@ -59,9 +59,9 @@
         <p>No high scores available.</p>
     {{ end }}
     <br />
-    <a href="/highscore?category={{.PrevCategory}}">Prev</a> | 
-    <a href="/">Home</a> |
-    <a href="/highscore?category={{.NextCategory}}">Next</a> 
+    {{if .PrevCategory}}<a href="{{.Scores}}?category={{.PrevCategory}}">Prev</a> | {{end}}
+    <a href="{{.Home}}">Home</a>
+    {{if .NextCategory}} | <a href="{{.Scores}}?category={{.NextCategory}}">Next</a>{{end}}
     <br />
     <br />
 </div>

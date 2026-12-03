@@ -51,6 +51,7 @@ func main() {
 	mux := http.NewServeMux()
 	var activeWorld *World
 	app := App{db: db, config: config, guestLimiter: &GuestLimiter{}}
+	scores := &Highscores{db: db}
 	if config.platformEnabled || config.mode == "controller" {
 		platform, err := newWorldPlatform(context.Background(), db, config)
 		if err != nil {
@@ -62,7 +63,6 @@ func main() {
 
 	if config.isHub || config.mode == "controller" {
 		logger.Info().Msg("Setting up hub...")
-		hub := createDefaultHub(db) // rename ?
 
 		// Static Assets
 		mux.Handle("/assets/", http.StripPrefix("/assets/", http.FileServer(http.Dir("./assets"))))
@@ -70,7 +70,17 @@ func main() {
 		// Pages
 		mux.HandleFunc("/", app.homeHandler) // "/{$}" end‑of‑path anchor go 1.22
 		mux.HandleFunc("/about", aboutHandler)
-		mux.HandleFunc("/highscore", hub.highscoreHandler)
+		mux.HandleFunc("/highscore", func(w http.ResponseWriter, r *http.Request) {
+			if id := r.URL.Query().Get("world"); id != "" && id != legacyWorldID {
+				if app.platform == nil || validateResourcePart(id) != nil {
+					http.NotFound(w, r)
+					return
+				}
+				app.platform.worldHighscores(scores, w, r, id)
+				return
+			}
+			scores.serve(w, r, legacyWorldID, config.manifest, "/highscore")
+		})
 
 		// Oauth
 		mux.HandleFunc("/auth", auth)
@@ -104,6 +114,16 @@ func main() {
 			go periodicRuntimeHeartbeat(world)
 		}
 		mux.HandleFunc("/healthz", func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(http.StatusOK) })
+
+		if !config.isHub && config.mode != "controller" {
+			mux.HandleFunc("/highscore", func(w http.ResponseWriter, r *http.Request) {
+				worldID := config.worldID
+				if worldID == "" {
+					worldID = legacyWorldID
+				}
+				scores.serve(w, r, worldID, config.manifest, config.basePath+"/highscore")
+			})
+		}
 
 		// Game Fucntionality
 		mux.HandleFunc("/status", world.statusHandler)
