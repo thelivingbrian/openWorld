@@ -89,3 +89,8 @@ jobs:
         path: ./dist/release/*
         if-no-files-found: error
         retention-days: 14
+
+    - name: Show build run ID for deployment
+      run: |
+        printf '### Deploy Server\n\nPaste this ID into `build_run_id`.\n\n```text\n%s\n```\n' \
+          "$GITHUB_RUN_ID" | tee -a "$GITHUB_STEP_SUMMARY"
