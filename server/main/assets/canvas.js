@@ -163,9 +163,6 @@ window.addEventListener("resize", resizeCanvas);
 //  Drawing 
 
 function redrawStage() {
-    const screen = document.getElementById("screen");
-    const ground = stage.Lg2?.[topLeftY]?.[topLeftX] || stage.Lg1?.[topLeftY]?.[topLeftX] || "";
-    if (screen) screen.style.backgroundColor = getDrawingStyle(ground,0,topLeftY,topLeftX).fillColor || "#203c35";
     for (const id of layerIds) {
         const ctx    = getCanvasContextByLayerId(id);
         if (!ctx) continue;
