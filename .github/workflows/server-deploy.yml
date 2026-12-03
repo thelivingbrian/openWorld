@@ -1,14 +1,10 @@
 name: Deploy Server
 
 on:
-  workflow_run:
-    workflows: ["Go"]
-    types: [completed]
-    branches: ["main"]
   workflow_dispatch:
     inputs:
-      go_run_id:
-        description: "GitHub Actions run ID from successful Go workflow (artifact source)"
+      build_run_id:
+        description: "GitHub Actions run ID from a successful Server - Build and Test workflow"
         required: true
         type: string
 
@@ -18,7 +14,6 @@ concurrency:
 
 jobs:
   deploy:
-    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main') }}
     runs-on: [self-hosted, linux, x64]
     environment: production
     permissions:
@@ -31,11 +26,7 @@ jobs:
     - name: Resolve artifact run id
       id: artifact-run
       run: |
-        if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-          echo "run_id=${{ inputs.go_run_id }}" >> "$GITHUB_OUTPUT"
-        else
-          echo "run_id=${{ github.event.workflow_run.id }}" >> "$GITHUB_OUTPUT"
-        fi
+        echo "run_id=${{ inputs.build_run_id }}" >> "$GITHUB_OUTPUT"
 
     - name: Download build artifact
       uses: actions/download-artifact@v4
@@ -62,6 +53,16 @@ jobs:
         DEPLOY_SCRIPT="${APP_DIR}/bin/deploy-openworld.sh"
 
         [[ -f "$DEPLOY_SCRIPT" ]] || { echo "Missing deploy script at $DEPLOY_SCRIPT"; exit 1; }
+        UNIT="${SERVICE_NAME}.service"
+        UNIT_CONFIG="$(systemctl cat "$UNIT")"
+        grep -Fq 'Environment=OPENWORLD_MODE=controller' <<<"$UNIT_CONFIG" || {
+          echo "$UNIT is not bootstrapped for controller mode; run deploy/droplet/install-openworld.sh once before deploying."
+          exit 1
+        }
+        grep -Fq 'Environment=WORLD_PLATFORM_ENABLED=TRUE' <<<"$UNIT_CONFIG" || {
+          echo "$UNIT does not enable the hosted world platform; refresh the systemd unit before deploying."
+          exit 1
+        }
 
         rm -rf "$RELEASE_DIR"
         mkdir -p "$RELEASE_DIR"

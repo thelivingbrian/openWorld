@@ -6,6 +6,22 @@ import (
 	"time"
 )
 
+func TestDamageAfterLogoutDoesNotSendOnClosedChannel(t *testing.T) {
+	stage := createStageFromArea(Area{Name: "damage-after-logout", Tiles: [][]Material{{{Walkable: true}}}})
+	player := &Player{
+		actions: createDefaultActions(),
+		tile:    stage.tiles[0][0],
+		updates: make(chan []byte),
+	}
+	player.health.Store(100)
+	close(player.updates)
+
+	damagePlayerAndHandleDeath(player, 1)
+	if player.health.Load() != 99 {
+		t.Fatalf("damage was not applied: got %d", player.health.Load())
+	}
+}
+
 func TestDamageABunchOfPlayers(t *testing.T) {
 	// Settings
 	movementDelay := 200

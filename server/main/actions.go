@@ -30,6 +30,20 @@ func createDefaultActions() *Actions {
 	}
 }
 
+// reset clears the action state without replacing its mutexes while other
+// gameplay goroutines may still be reading them.
+func (actions *Actions) reset() {
+	actions.spaceStack.powerMutex.Lock()
+	actions.spaceStack.powers = nil
+	actions.spaceStack.powerMutex.Unlock()
+	actions.boostMutex.Lock()
+	actions.boostCounter = 0
+	actions.boostMutex.Unlock()
+	actions.spaceHighlightMutex.Lock()
+	actions.spaceHighlights = map[*Tile]bool{}
+	actions.spaceHighlightMutex.Unlock()
+}
+
 /////////////////////////////////////////////////////////
 // Space Highlights
 

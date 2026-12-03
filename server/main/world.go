@@ -11,6 +11,8 @@ import (
 	"time"
 
 	"github.com/gorilla/websocket"
+	"go.mongodb.org/mongo-driver/bson"
+	"go.mongodb.org/mongo-driver/mongo/options"
 )
 
 const SESSION_SNAPSHOT_INTERVAL_IN_MIN = 30
@@ -28,7 +30,9 @@ type World struct {
 	incomingPlayerMutex sync.Mutex
 	playersToLogout     chan *Player
 	worldStages         map[string]*Stage
+	areas               []Area
 	wStageMutex         sync.Mutex
+	programmedNPCCount  atomic.Int64
 	leaderBoard         *LeaderBoard
 	sessionStats        *WorldSessionData
 }
@@ -43,6 +47,7 @@ type TeamPlayerStatus struct {
 type LoginRequest struct {
 	Token     string
 	Record    PlayerRecord
+	UserID    string
 	timestamp time.Time
 }
 
@@ -59,6 +64,9 @@ type WorldSessionData struct {
 // Create World
 
 func createGameWorld(db *DB, config *Configuration) *World {
+	if config.worldID == "" {
+		config.worldID = legacyWorldID
+	}
 	out := &World{
 		App: App{
 			db:     db,
@@ -71,6 +79,7 @@ func createGameWorld(db *DB, config *Configuration) *World {
 		incomingPlayerMutex: sync.Mutex{},
 		playersToLogout:     make(chan *Player),
 		worldStages:         make(map[string]*Stage),
+		areas:               append([]Area(nil), areas...),
 		wStageMutex:         sync.Mutex{},
 		leaderBoard:         createLeaderBoard(),
 		sessionStats: &WorldSessionData{
@@ -112,8 +121,58 @@ func periodicSnapshot(world *World) {
 	}
 }
 
+func periodicRuntimeHeartbeat(world *World) {
+	writeRuntimeHeartbeat(world)
+	ticker := time.NewTicker(5 * time.Second)
+	defer ticker.Stop()
+	for range ticker.C {
+		writeRuntimeHeartbeat(world)
+	}
+}
+
+func writeRuntimeHeartbeat(world *World) {
+	world.wPlayerMutex.Lock()
+	count := len(world.worldPlayers)
+	ownerPresent := false
+	for _, player := range world.worldPlayers {
+		if player.userID != "" && player.userID == world.config.worldOwnerID {
+			ownerPresent = true
+			break
+		}
+	}
+	world.wPlayerMutex.Unlock()
+	_, err := world.db.runtimeInstances.UpdateByID(context.Background(), world.config.worldID, bson.M{"$set": bson.M{"worldId": world.config.worldID, "playerCount": count, "ownerPresent": ownerPresent, "updatedAt": time.Now().UTC(), "expiresAt": time.Now().UTC().Add(20 * time.Second)}}, options.Update().SetUpsert(true))
+	if err != nil {
+		logger.Warn().Err(err).Msg("Failed runtime heartbeat")
+	}
+}
+
+func gracefulWorldShutdown(world *World) {
+	world.wPlayerMutex.Lock()
+	players := make([]*Player, 0, len(world.worldPlayers))
+	for _, player := range world.worldPlayers {
+		players = append(players, player)
+	}
+	world.wPlayerMutex.Unlock()
+	for _, player := range players {
+		sendUpdate(player, divLogOutResume("World is shutting down", "/worlds"))
+		player.closeConnectionSync()
+	}
+	deadline := time.Now().Add(3 * time.Second)
+	for time.Now().Before(deadline) {
+		world.wPlayerMutex.Lock()
+		remaining := len(world.worldPlayers)
+		world.wPlayerMutex.Unlock()
+		if remaining == 0 {
+			return
+		}
+		time.Sleep(25 * time.Millisecond)
+	}
+}
+
 func saveCurrentStatus(world *World) {
 	status := SessionDataRecord{
+		WorldID:                world.config.worldID,
 		ServerName:             world.config.serverName,
 		Timestamp:              time.Now(),
 		SessionStartTime:       world.sessionStats.sessionStartTime,
@@ -180,12 +239,28 @@ func CopyTeamQuantities(world *World) map[string]int {
 func (world *World) addPlayer(p *Player) int {
 	world.wPlayerMutex.Lock()
 	defer world.wPlayerMutex.Unlock()
+	return world.addLockedPlayer(p)
+}
+
+func (world *World) addLockedPlayer(p *Player) int {
 	// Update team count
 	previousCount := world.teamQuantities[p.team]
 	world.teamQuantities[p.team] = previousCount + 1
 	// Update world players
 	world.worldPlayers[p.id] = p
 	return len(world.worldPlayers)
+}
+
+func (world *World) admitPlayer(player *Player) (int, bool) {
+	world.wPlayerMutex.Lock()
+	defer world.wPlayerMutex.Unlock()
+	if world.teamQuantities[player.team] >= CAPACITY_PER_TEAM {
+		return 0, false
+	}
+	if limit := world.config.manifest.MaxPlayers; limit > 0 && len(world.worldPlayers) >= limit {
+		return 0, false
+	}
+	return world.addLockedPlayer(player), true
 }
 
 func (world *World) removePlayer(p *Player) {
@@ -212,6 +287,7 @@ func createLoginRequest(record PlayerRecord) *LoginRequest {
 	return &LoginRequest{
 		Token:     createRandomToken(),
 		Record:    record,
+		UserID:    record.UserID,
 		timestamp: time.Now(),
 	}
 }
@@ -262,8 +338,21 @@ func (world *World) join(incoming *LoginRequest, conn WebsocketConnection) *Play
 	}
 
 	newPlayer := world.newPlayerFromRecord(incoming.Record, incoming.Token)
+	newPlayer.userID = incoming.UserID
+	stage := newPlayer.fetchStageSync(incoming.Record.StageName)
+	y, x := incoming.Record.Y, incoming.Record.X
+	if !validCoordinate(y, x, stage) {
+		if spawn, ok := newPlayer.worldSpawn(); ok {
+			stage, y, x = newPlayer.fetchStageSync(spawn.Stage), spawn.Y, spawn.X
+		} else {
+			stage = getStageByNameOrGetDefault(newPlayer, incoming.Record.StageName)
+		}
+	}
+	if !validCoordinate(y, x, stage) {
+		sendUnableToJoinMessage(conn, "Your spawn point is unavailable.")
+		return nil
+	}
 
-	// TOCCTOA - capacity can be exceeded
 	if world.teamAtCapacity(newPlayer.getTeamNameSync()) {
 		sendUnableToJoinMessage(conn, "Your team is at capacity.")
 		return nil
@@ -276,21 +365,18 @@ func (world *World) join(incoming *LoginRequest, conn WebsocketConnection) *Play
 	}
 	newPlayer.camera = camera
 
-	newPlayer.updateRecordOnLogin()
 	newPlayer.conn = conn
-	go newPlayer.sendUpdates()
-
-	count := world.addPlayer(newPlayer)
-	trySetPeakPlayerCount(world, count)
-
-	stage := getStageByNameOrGetDefault(newPlayer, incoming.Record.StageName)
-	if !validCoordinate(incoming.Record.Y, incoming.Record.X, stage) {
-		// Could be an invalid coordianate too - not just unloadable stage
-		logger.Error().Msg("WARN: Player " + newPlayer.username + " on unloadable stage: " + incoming.Record.StageName)
+	count, admitted := world.admitPlayer(newPlayer)
+	if !admitted {
+		sendUnableToJoinMessage(conn, "This world is at capacity.")
 		return nil
 	}
+	newPlayer.updateRecordOnLogin()
+	go newPlayer.sendUpdates()
 
-	placePlayerOnStageAt(newPlayer, stage, incoming.Record.Y, incoming.Record.X)
+	trySetPeakPlayerCount(world, count)
+
+	placePlayerOnStageAt(newPlayer, stage, y, x)
 	return newPlayer
 }
 
@@ -337,7 +423,22 @@ func (world *World) teamAtCapacity(teamName string) bool {
 	world.wPlayerMutex.Lock()
 	defer world.wPlayerMutex.Unlock()
 	count := world.teamQuantities[teamName]
+	if world.config != nil && world.config.manifest.MaxPlayers > 0 && len(world.worldPlayers) >= world.config.manifest.MaxPlayers {
+		return true
+	}
 	return count >= CAPACITY_PER_TEAM
+}
+
+func (world *World) validTeam(team string) bool {
+	if len(world.config.manifest.Teams) == 0 {
+		return validTeam(team)
+	}
+	for _, candidate := range world.config.manifest.Teams {
+		if candidate.ID == team {
+			return true
+		}
+	}
+	return false
 }
 
 func (world *World) newPlayerFromRecord(record PlayerRecord, id string) *Player {

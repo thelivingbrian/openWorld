@@ -503,14 +503,23 @@ func transmitPushMatching(p *Player, t *Tile, yOff, xOff int, include func(*Inte
 		interactable *Interactable
 	}
 
+	current := func(tile *Tile) (*Interactable, bool) {
+		if !tile.interactableMutex.TryLock() {
+			return nil, false
+		}
+		defer tile.interactableMutex.Unlock()
+		return tile.interactable, true
+	}
 	tilesToPush := make([]tilePushSnapshot, 0)
 	for row := range t.stage.tiles {
 		for col := range t.stage.tiles[row] {
 			tile := t.stage.tiles[row][col]
-			if tile == t || tile.interactable == nil || !include(tile.interactable) {
+			if tile == t {
 				continue
 			}
-			tilesToPush = append(tilesToPush, tilePushSnapshot{tile: tile, interactable: tile.interactable})
+			if interactable, ok := current(tile); ok && interactable != nil && include(interactable) {
+				tilesToPush = append(tilesToPush, tilePushSnapshot{tile: tile, interactable: interactable})
+			}
 		}
 	}
 
@@ -538,10 +547,7 @@ func transmitPushMatching(p *Player, t *Tile, yOff, xOff int, include func(*Inte
 	})
 
 	for _, snapshot := range tilesToPush {
-		if snapshot.tile.interactable == nil {
-			continue
-		}
-		if snapshot.tile.interactable != snapshot.interactable {
+		if interactable, ok := current(snapshot.tile); !ok || interactable == nil || interactable != snapshot.interactable {
 			continue
 		}
 		p.push(snapshot.tile, nil, yOff, xOff)

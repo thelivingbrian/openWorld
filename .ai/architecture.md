@@ -13,9 +13,25 @@ High-level architecture reference for agents and contributors.
 2. Compiled/exported data is consumed by the server runtime.
 3. Clients connect via HTTP/WebSocket and render with assets in `server/main/assets`.
 
+## Operational World Platform
+- The deployed server starts in `controller` mode. It hosts authentication, `/design/`, world APIs, the public directory, and `/w/{id-or-slug}` reverse proxying.
+- Each running world is a child process of the controller and loads exactly one immutable release from a read-only, content-addressed local cache. A world remains the scheduling and failure-isolation unit.
+- Editable source is stored as revisioned `worldResources`. Publishing validates a consistent draft, creates one deterministic ZIP containing `areas.json`, `manifest.json`, `maps.json`, per-world CSS, and one base PNG per tiled space, and stores source/artifact bundles in GridFS.
+- `worldPlayerProfiles` are represented by player records keyed/indexed with `worldId` and stable `userId`; legacy records are assigned to the reserved `legacy` world during platform initialization.
+- Runtime paths are same-origin under `/w/...`; textual runtime responses are base-path rewritten by the controller so existing HTMX/WebSocket/static URLs remain isolated.
+- Runtime lifecycle values are `owner-present` (60-second grace), `until-empty`, and admin-only `persistent`. Runtime heartbeats publish player count and owner presence through TTL-indexed Mongo records.
+- Repository collections and palettes are packaged as seeds, preserving local/offline authoring while allowing hosted worlds to fork known-good content.
+- Hosted design pages, all draft APIs, creation and deployment require an administrator. `/admin/worlds` provides controller-level world navigation; `/w/{id}/admin` remains the live player/stage console. World API writes are audited through `adminActions`.
+- `deploymentEnabled` persists explicit launch/shutdown intent; `deployedReleaseId` is independent of the selected `publishedReleaseId`. Persistent restoration uses the deployed version. Runtime start/stop operations are serialized, re-read desired state, and stop restarting once controller shutdown begins.
+- Named releases may be saved without selection. Version selection leaves the live process alone until launch. Releases are retained rather than automatically pruned. Draft restoration writes a fresh resource namespace and atomically updates `draftResourceId`; revisions advance past the old generation to reject stale saves. HTTP operations are serialized per world within the single controller.
+- `manifest.json` defines player/team spawns, NPC programs, stage-entry spawn rules and world achievements. Publishing validates locations, references and limits. Programmed NPCs execute bounded action sequences with conditions, per-stage spawn capacity, a global cap of 500, and finite lifetimes. Achievement IDs remain stable across display-name changes and awards use the existing world-scoped player profile.
+- The editor saves changed resources before publication, keeps failed edits in memory, and separates metadata refresh from draft revision loading. Local authoring persists the same manifest in each collection and exports it with compiled content. The unauthenticated offline tool binds only to loopback.
+- Draft palettes drive editor previews and client-generated minimaps. Gameplay and spectator canvas rendering import each world's published CSS palette, including animation colors, and reset palette overrides when switching worlds.
+
 ## Operational Notes
 - Keep design changes in tools and runtime behavior changes in server aligned.
 - Server is used by multiple players concurrently, changes must prioritize stability then performance.
+- Gameplay synchronization objects are stable for a player's lifetime: death clears `Actions` in place, interactable state is read under its tile lock, and asynchronous damage skips HUD writes once logout makes the player intangible.
 - Prefer focused tests near changed packages before broad test runs.
 - Droplet releases are activated by `/opt/openworld/bin/deploy-openworld.sh`, which restarts the configured systemd unit after updating `/opt/openworld/current`; changes to the repository copy must also be installed into `/opt/openworld/bin`.
 
@@ -37,6 +53,10 @@ High-level architecture reference for agents and contributors.
 - Non-admin observer access is deferred; the route-level authorization boundary is the future extension point.
 
 ## Rendering Notes
+- Hosted compilation preserves a prototype’s explicit `cssColor` over blueprint ground paint, matching the editor and offline compiler. Ground status and corner styling apply only when the prototype has no explicit ground color.
+- The editor brand bubble is green when the running release matches the selected `publishedReleaseId`, yellow when another release is running, and gray otherwise.
+- Editor palette rules target `.box` with enough specificity to override Angular-scoped tile border defaults; built-in colors remain available when draft palettes are incomplete.
+- Bloop and Escape airlocks use explicit door (`closed`/`open`) and close-switch (`disarmed`/`armed`) states with connected-airlock reaction rules. Keep these seed definitions aligned; legacy stateless airlock reactions cannot drive the state transitions. Existing stateless airlocks are not migrated; the proof-of-concept world will use the corrected seeds.
 - Canvas rendering lives in `server/main/assets/canvas.js` with per-layer stage buffers and immediate per-tile updates from websocket quick-swap messages.
 - Weather tint and dynamic weather effects share the `Lw1` layer:
 	- Static weather remains class-driven (`blue trsp20`, etc.) via existing color/transparency token parsing.
