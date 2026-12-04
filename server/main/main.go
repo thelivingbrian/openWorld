@@ -19,7 +19,7 @@ import (
 	"github.com/rs/zerolog"
 )
 
-var tmpl = template.Must(template.ParseGlob("templates/*.tmpl.html"))
+var tmpl = template.Must(template.New("").Funcs(template.FuncMap{"asset": assetURL}).ParseGlob("templates/*.tmpl.html"))
 var logger = zerolog.New(os.Stdout).With().Timestamp().Logger()
 var store *sessions.CookieStore // Move in app?
 
@@ -65,7 +65,7 @@ func main() {
 		hub := createDefaultHub(db) // rename ?
 
 		// Static Assets
-		mux.Handle("/assets/", http.StripPrefix("/assets/", http.FileServer(http.Dir("./assets"))))
+		mux.Handle("/assets/", assetHandler(assetDirectory, assetHashes))
 
 		// Pages
 		mux.HandleFunc("/", app.homeHandler) // "/{$}" end‑of‑path anchor go 1.22
@@ -113,11 +113,12 @@ func main() {
 			imageDirectory = filepath.Join(config.contentDir, "images")
 		}
 		if !(config.isHub || config.mode == "controller") {
-			mux.Handle("/assets/", http.StripPrefix("/assets/", http.FileServer(http.Dir("./assets"))))
+			mux.Handle("/assets/", assetHandler(assetDirectory, assetHashes))
 		}
 		mux.HandleFunc("/images/", createImageHandler(imageDirectory)) // note: trailing '/'
 		if config.contentDir != "" {
 			mux.HandleFunc("/assets/colors.css", func(w http.ResponseWriter, r *http.Request) {
+				w.Header().Set("Cache-Control", "no-cache") // changes with each world release
 				http.ServeFile(w, r, filepath.Join(config.contentDir, "colors.css"))
 			})
 		}
