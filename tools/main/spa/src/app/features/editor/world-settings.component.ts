@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { NPCDefinition, NPCStep, PlayShell, WorldManifest } from '../../core/models/world.models';
+import { NPCDefinition, NPCStep, PlayShell, TouchInput, WorldManifest } from '../../core/models/world.models';
 
 @Component({
   selector: 'app-world-settings',
@@ -19,7 +19,17 @@ export class WorldSettingsComponent {
     { id: 'responsive', label: 'Responsive: full-screen board, overlay controls' },
   ];
   get shell(): PlayShell { return this.manifest.client?.shell ?? 'classic'; }
-  set shell(shell: PlayShell) { this.manifest.client = { ...this.manifest.client, shell }; }
+  set shell(shell: PlayShell) {
+    // Gestures exist only in the responsive shell; publishing rejects other combinations.
+    const touch = shell === 'responsive' ? this.manifest.client?.touch : undefined;
+    this.manifest.client = { shell, ...(touch ? { touch } : {}) };
+  }
+  readonly touchInputs: { id: TouchInput; label: string }[] = [
+    { id: 'buttons', label: 'On-screen buttons' },
+    { id: 'gestures', label: 'Gestures: swipe, hold, tap, two-finger boost' },
+  ];
+  get touch(): TouchInput { return this.manifest.client?.touch ?? 'buttons'; }
+  set touch(touch: TouchInput) { this.manifest.client = { ...this.manifest.client, touch }; }
 
   readonly actions = ['wait', 'north', 'south', 'east', 'west', 'wander', 'chase', 'attack'];
   readonly metrics = [
