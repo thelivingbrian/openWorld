@@ -71,15 +71,61 @@ test('responsive camera dimensions stay bounded and use short landscape screens'
 });
 
 test('fullscreen failures leave a usable fallback and an accurate button state', async () => {
-    const button={setAttribute(name,value){this[name]=value;}},notice={textContent:'',hidden:true};
-    const context=vm.createContext({window:{addEventListener(){}},document:{documentElement:{requestFullscreen:async()=>{throw Error('denied');}},fullscreenElement:null,addEventListener(){},querySelector(){return null;},getElementById(id){return id==='fullscreen-toggle'?button:notice;}}});
+    const button={setAttribute(name,value){this[name]=value;}},notice={textContent:'',hidden:true},timers=[];
+    const document={documentElement:{requestFullscreen:async()=>{throw Error('denied');}},fullscreenElement:null,fullscreenEnabled:true,addEventListener(){},querySelector(){return null;},getElementById(id){return id==='fullscreen-toggle'?button:notice;}};
+    const context=vm.createContext({window:{addEventListener(){}},document,setTimeout:fn=>timers.push(fn),clearTimeout(){}});
     vm.runInContext(fs.readFileSync(`${__dirname}/assets/game-shell.js`,'utf8'),context);
     await vm.runInContext('toggleGameFullscreen()',context);
     assert.match(notice.textContent,/could not open/);
     assert.equal(notice.hidden,false);
+    timers.forEach(fn=>fn());
+    assert.equal(notice.hidden,true,'notices dismiss themselves');
     vm.runInContext('updateFullscreenControl()',context);
     assert.equal(button['aria-pressed'],'false');
     assert.equal(button['aria-label'],'Enter fullscreen');
+    assert.equal(button.hidden,false);
+    document.fullscreenEnabled=false;
+    vm.runInContext('updateFullscreenControl()',context);
+    assert.equal(button.hidden,true,'iPhone Safari hides the control it cannot honor');
+});
+
+test('classic shell keeps the original square board at CSS resolution', () => {
+    const canvases={}, game={style:{}};
+    for (const id of ['Lg1','Lp1']) canvases[id]={style:{},getContext(){return {canvas:canvases[id],setTransform(...a){canvases[id].transform=a;}};}};
+    const page={dataset:{shell:'classic'}};
+    const context=vm.createContext({
+        window:{addEventListener(){},innerWidth:1000,innerHeight:600,devicePixelRatio:3,matchMedia:()=>({matches:false})},
+        document:{getElementById:id=>({page,game,screen:{getBoundingClientRect:()=>({width:1000,height:600})}})[id]??canvases[id]??null},
+        requestAnimationFrame(){},topLeftY:0,topLeftX:0,height:16,width:16,stageHeight:64,stageWidth:64,
+    });
+    vm.runInContext(fs.readFileSync(`${__dirname}/assets/canvas.js`,'utf8'),context);
+    vm.runInContext('resizeCanvas()',context);
+    assert.equal(game.style.width,'400px','40% of a landscape screen, 16 tiles of 25px');
+    assert.equal(canvases.Lg1.width,400);
+    page.dataset.shell='responsive';
+    vm.runInContext('resizeCanvas()',context);
+    assert.equal(canvases.Lg1.width,2*vm.runInContext('cellSize*16',context),'fine pointers render at up to 2x');
+    context.window.matchMedia=()=>({matches:true});
+    vm.runInContext('resizeCanvas()',context);
+    assert.equal(canvases.Lg1.width,vm.runInContext('cellSize*16',context),'touch devices render at 1x');
+});
+
+test('single tile swaps repaint one cell instead of the whole stage', () => {
+    const cleared=[], frames=[];
+    const ctx={canvas:{width:480,height:480},clearRect:(...a)=>cleared.push(a),save(){},restore(){},beginPath(){},fill(){},roundRect(){},stroke(){},setTransform(){}};
+    const canvas={getContext:()=>ctx,style:{}};
+    const context=vm.createContext({
+        window:{addEventListener(){}},performance:{now:()=>0},requestAnimationFrame:fn=>frames.push(fn),topLeftY:0,topLeftX:0,height:16,width:16,
+        document:{getElementById:id=>id.startsWith('L')?canvas:null},
+    });
+    vm.runInContext(fs.readFileSync(`${__dirname}/assets/canvas.js`,'utf8'),context);
+    vm.runInContext("stage.Lg1[2][3]='dark-grass'; drawStageCell('Lg1',2,3,'')",context);
+    assert.equal(cleared.length,1,'only the changed cell is cleared');
+    assert.equal(frames.length,0,'no full redraw is scheduled');
+    vm.runInContext("stage.Lp1[2][3]='sky-blue'; drawStageCell('Lp1',2,3,''); drawStageCell('Lp1',2,4,'')",context);
+    assert.equal(frames.length,1,'character changes share one object-layer frame');
+    vm.runInContext("scheduleStageDraw(); drawStageCell('Lg1',2,3,'')",context);
+    assert.equal(cleared.length,1,'cells wait for a pending full redraw');
 });
 
 test('only the viewer triggers fading, which reveals everyone beneath the same scenery', () => {

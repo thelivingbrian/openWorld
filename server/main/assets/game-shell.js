@@ -23,11 +23,17 @@ function syncGameViewport() {
     }, 120);
     updateFullscreenControl();
 }
+// iPhone Safari only supports fullscreen for <video>; iPadOS before 16.4 needs
+// the webkit-prefixed API. Show the control only where it can work.
+const fullscreenElement = () => document.fullscreenElement || document.webkitFullscreenElement;
+const fullscreenSupported = () => !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+const runningStandalone = () => !!(window.matchMedia?.('(display-mode: standalone)').matches || navigator.standalone);
 async function toggleGameFullscreen() {
     const target = document.documentElement;
     try {
-        if (document.fullscreenElement) await document.exitFullscreen();
+        if (fullscreenElement()) await (document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen());
         else if (target.requestFullscreen) await target.requestFullscreen();
+        else if (target.webkitRequestFullscreen) target.webkitRequestFullscreen();
         else { showGameNotice('Fullscreen is unavailable here. Add Bloopworld to your Home Screen for more room.'); return; }
     } catch (_) { showGameNotice('Fullscreen could not open. You can keep playing in this view.'); }
     syncGameViewport();
@@ -35,21 +41,39 @@ async function toggleGameFullscreen() {
 function updateFullscreenControl() {
     const button = document.getElementById('fullscreen-toggle');
     if (!button) return;
-    const active = !!document.fullscreenElement;
+    button.hidden = !fullscreenSupported();
+    const active = !!fullscreenElement();
     button.setAttribute('aria-label',active?'Exit fullscreen':'Enter fullscreen');
     button.setAttribute('aria-pressed',String(active));
     button.title=active?'Exit fullscreen':'Fullscreen';
 }
-function showGameNotice(text) {
+// Where fullscreen cannot work, suggest the Home Screen once per device.
+function offerHomeScreenOnce() {
+    if (fullscreenSupported() || runningStandalone() || !window.matchMedia?.('(pointer: coarse)').matches) return;
+    try {
+        if (localStorage.getItem('bloop-home-screen-tip')) return;
+        localStorage.setItem('bloop-home-screen-tip', '1');
+    } catch (_) { return; }
+    showGameNotice('Tip: add Bloopworld to your Home Screen to play without the browser bars.', 6000);
+}
+let gameNoticeTimer;
+function showGameNotice(text, ms = 4000) {
     const target=document.getElementById('bottom_text');
-    if (target) { target.textContent=text; target.hidden=false; }
+    if (!target) return;
+    target.textContent=text; target.hidden=false;
+    clearTimeout(gameNoticeTimer);
+    gameNoticeTimer = setTimeout(() => {
+        const current = document.getElementById('bottom_text');
+        if (current && current.textContent === text) { current.textContent=''; current.hidden=true; }
+    }, ms);
 }
 document.addEventListener('htmx:wsAfterMessage', e => {
     if (e.target.id !== 'controls') return;
     gameSocket=e.detail.socketWrapper;
+    if (document.getElementById('page')?.dataset.shell !== 'responsive') return;
     const notice=document.getElementById("bottom_text");
     if (notice) notice.hidden=!notice.textContent.trim();
-    if (!requestedViewport) syncGameViewport();
+    if (!requestedViewport) { syncGameViewport(); offerHomeScreenOnce(); }
 });
 document.addEventListener('htmx:wsOpen', e => {
     if (e.target.id !== 'controls') return;
@@ -68,6 +92,20 @@ document.addEventListener('htmx:oobAfterSwap', e => {
 window.addEventListener('resize',syncGameViewport);
 window.visualViewport?.addEventListener('resize',syncGameViewport);
 document.addEventListener('fullscreenchange',syncGameViewport);
+document.addEventListener('webkitfullscreenchange',syncGameViewport);
+
+// Long presses on the board must not start text selection or the iOS callout.
+const elementOf = target => target?.nodeType === 1 ? target : target?.parentElement;
+document.addEventListener('selectstart', e => {
+    const el = elementOf(e.target);
+    if (el?.closest('#page[data-shell]') && !el.closest('input,textarea')) e.preventDefault();
+});
+document.addEventListener('contextmenu', e => {
+    if (elementOf(e.target)?.closest('#page[data-shell] #screen, #page[data-shell] .container, #page[data-shell] .play-hud')) e.preventDefault();
+});
+document.addEventListener('touchstart', e => {
+    if (elementOf(e.target)?.closest('.play-page #screen')) e.preventDefault();
+}, { passive: false });
 document.addEventListener('keydown', e => {
     if (!document.querySelector('.play-page')) return;
     if (e.target.matches('input:not([type=hidden]),textarea,select,[contenteditable=true]')) { e.stopPropagation(); return; }

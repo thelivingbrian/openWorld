@@ -68,7 +68,7 @@ func (receipt *LoginReceipt) HUD() PlayerHUD {
 func divPlayerInformation(player *Player) string {
 	var out bytes.Buffer
 	hud := PlayerHUD{Username: player.username, Hearts: getHeartsFromHealth(player.health.Load()), Streak: player.killstreak.Load(), Money: player.money.Load(), Boosts: player.getBoostCountSync(), Power: player.actions.spaceStack.count()}
-	if err := tmpl.ExecuteTemplate(&out, "player-hud", hud); err != nil {
+	if err := tmpl.ExecuteTemplate(&out, player.world.playShell().hudTemplate(), hud); err != nil {
 		return ""
 	}
 	return out.String()

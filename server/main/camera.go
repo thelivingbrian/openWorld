@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -17,6 +18,7 @@ type Camera struct {
 	height, width, padding int
 	positionLock           sync.Mutex
 	topLeft                *Tile
+	zones                  []*CameraZone // Guarded by positionLock
 	outgoing               chan<- []byte // Send only: is == player.updates
 	dropUpdatesWhenBusy    bool
 	resyncRequired         *atomic.Bool
@@ -60,9 +62,8 @@ func (camera *Camera) setView(posY, posX int, stage *Stage) []*Tile {
 		snapshot.WriteString(focusBox(stage.tiles[posY][posX]))
 	}
 	camera.send([]byte(snapshot.String()))
-	newTopLeft := stage.tiles[y][x]
-	newTopLeft.primaryZone.addCamera(camera)
-	camera.topLeft = newTopLeft
+	camera.joinZones(stage, y, x)
+	camera.topLeft = stage.tiles[y][x]
 	return region
 }
 
@@ -102,15 +103,7 @@ func updateTiles(camera *Camera, newY, newX int) []*Tile {
 	oldTopLeft := camera.topLeft
 	newTopLeft := oldTopLeft.stage.tiles[newY][newX]
 
-	if oldTopLeft.primaryZone != newTopLeft.primaryZone {
-		if !oldTopLeft.primaryZone.tryRemoveCamera(camera) {
-			// Can this ever happen?
-			fmt.Println("ERROR: Camera not found section, cannot add to new section")
-			return nil
-		}
-		newTopLeft.primaryZone.addCamera(camera)
-	}
-
+	camera.joinZones(oldTopLeft.stage, newY, newX)
 	camera.topLeft = newTopLeft
 
 	stage := oldTopLeft.stage
@@ -148,11 +141,47 @@ func (camera *Camera) drop() {
 		return
 	}
 
-	camera.topLeft.primaryZone.camerasLock.Lock()
-	defer camera.topLeft.primaryZone.camerasLock.Unlock()
-	delete(camera.topLeft.primaryZone.activeCameras, camera)
-
+	camera.leaveZones()
 	camera.topLeft = nil
+}
+
+// joinZones moves the camera into exactly the zones its view, including the
+// scenery margin, overlaps. Callers hold positionLock.
+func (camera *Camera) joinZones(stage *Stage, top, left int) {
+	wanted := stage.zonesOverlapping(Rect{top - SCENERY_MARGIN, top + camera.height - 1 + SCENERY_MARGIN, left - SCENERY_MARGIN, left + camera.width - 1 + SCENERY_MARGIN})
+	for _, zone := range camera.zones {
+		if !slices.Contains(wanted, zone) {
+			zone.removeCamera(camera)
+		}
+	}
+	for _, zone := range wanted {
+		if !slices.Contains(camera.zones, zone) {
+			zone.addCamera(camera)
+		}
+	}
+	camera.zones = wanted
+}
+
+func (camera *Camera) leaveZones() {
+	for _, zone := range camera.zones {
+		zone.removeCamera(camera)
+	}
+	camera.zones = nil
+}
+
+func (stage *Stage) zonesOverlapping(area Rect) []*CameraZone {
+	if len(stage.cameraZones) == 0 || len(stage.tiles) == 0 {
+		return nil
+	}
+	clamp := func(v, hi int) int { return max(0, min(v, hi)) }
+	lastY, lastX := len(stage.tiles)-1, len(stage.tiles[0])-1
+	zones := make([]*CameraZone, 0, 9)
+	for zy := clamp(area.MinY, lastY) / CAMERA_ZONE_SIZE; zy <= clamp(area.MaxY, lastY)/CAMERA_ZONE_SIZE; zy++ {
+		for zx := clamp(area.MinX, lastX) / CAMERA_ZONE_SIZE; zx <= clamp(area.MaxX, lastX)/CAMERA_ZONE_SIZE; zx++ {
+			zones = append(zones, stage.cameraZones[zy][zx])
+		}
+	}
+	return zones
 }
 
 func topLeft(gridHeight, gridWidth, viewHeight, viewWidth, y, x int) (row, col int) {

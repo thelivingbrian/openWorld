@@ -62,10 +62,20 @@ function sleep(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));
 }
 
-async function flashBg(color){
-    document.body.className=color
-    await sleep(10)
-    document.body.className="night"
+// The flash is a CSS animation rather than a 10ms class toggle, so it lasts a
+// fixed time on screen even when frames are late or the main thread is busy.
+function flashBg(color) {
+    let flash = document.getElementById('hit-flash');
+    if (!flash) {
+        flash = document.createElement('div');
+        flash.id = 'hit-flash';
+        flash.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(flash);
+    }
+    flash.style.setProperty('--flash-color', (typeof COLOR_MAP !== 'undefined' && COLOR_MAP[color]) || color);
+    flash.classList.remove('flashing');
+    void flash.offsetWidth; // restart the animation for back-to-back hits
+    flash.classList.add('flashing');
 }
 
 
@@ -115,7 +125,8 @@ function addRepeater(btn) {
         if (pointer !== undefined) return;
         e.preventDefault(); stop(); pointer = e.pointerId;
         btn.setPointerCapture(e.pointerId); btn.classList.add('pressed'); fire();
-        timer = setTimeout(() => { interval = setInterval(fire, 90); }, 220);
+        // The server accepts one move per 40ms; repeat just above that.
+        timer = setTimeout(() => { interval = setInterval(fire, 55); }, 220);
     });
     ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => btn.addEventListener(t, stop));
     window.addEventListener('blur', stop, options);

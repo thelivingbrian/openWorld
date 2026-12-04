@@ -122,18 +122,36 @@ function getCanvasContextByLayerId(id) {
     return canvasLayers[id];
 }
 
+// Each play shell decides how much room the board gets and how sharp it renders.
+function canvasLayout() {
+    const shell = document.getElementById('page')?.dataset.shell;
+    const screen = document.getElementById('screen');
+    if (shell === 'responsive' && screen) {
+        const rect = screen.getBoundingClientRect();
+        // Phones render at CSS resolution: eleven stacked full-screen layers at
+        // 2x backing resolution cost too much per frame on mobile GPUs.
+        const coarse = window.matchMedia?.('(pointer: coarse)').matches;
+        return { width: rect.width, height: rect.height, maxDpr: coarse ? 1 : 2 };
+    }
+    if (shell === 'classic') {
+        // The original square board: 40% of a landscape screen, 87% of a portrait one.
+        const vw = window.innerWidth, vh = window.innerHeight;
+        const side = Math.min(vw >= vh ? vw * .40 : vw * .87, vh);
+        return { width: side, height: side, maxDpr: 1 };
+    }
+    return { width: Math.min(window.innerWidth * .7, 740), height: window.innerHeight * .7, maxDpr: 2 };
+}
+
 function resizeCanvas() {
     const game = document.getElementById('game');
     if (!game) return;
-    // Measure the actual play surface, not the browser's layout viewport.
-    const screen = document.getElementById('screen');
-    const playing = !!document.querySelector('.play-page');
-    const bounds = playing ? screen.getBoundingClientRect() : { width: Math.min(window.innerWidth * .7, 740), height: window.innerHeight * .7 };
-    cellSize = Math.max(1, Math.floor(Math.min(bounds.width / Math.min(width, stageWidth), bounds.height / Math.min(height, stageHeight))));
-    const cssWidth = cellSize * Math.min(width, stageWidth);
-    const cssHeight = cellSize * Math.min(height, stageHeight);
+    const bounds = canvasLayout();
+    const columns = Math.min(width, stageWidth), rows = Math.min(height, stageHeight);
+    cellSize = Math.max(1, Math.floor(Math.min(bounds.width / columns, bounds.height / rows)));
+    const cssWidth = cellSize * columns;
+    const cssHeight = cellSize * rows;
     game.style.width = `${cssWidth}px`; game.style.height = `${cssHeight}px`;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, bounds.maxDpr);
     for (const id of layerIds) {
         const canvas = document.getElementById(id);
         if (!canvas) continue;
@@ -151,6 +169,30 @@ function scheduleStageDraw() {
     stageDrawPending = true;
     requestAnimationFrame(() => { stageDrawPending = false; if (document.getElementById('game')) redrawStage(); });
 }
+
+let worldObjectsDrawPending = false;
+function scheduleWorldObjectsDraw() {
+    if (worldObjectsDrawPending || stageDrawPending) return;
+    worldObjectsDrawPending = true;
+    requestAnimationFrame(() => { worldObjectsDrawPending = false; drawWorldObjects(); });
+}
+
+// A single tile swap repaints only that cell, as the original client did.
+// Characters and scenery are depth-sorted across tiles, so changes to them
+// repaint the object layer once per frame instead of the whole stage.
+function drawStageCell(id, y, x, previous) {
+    if (stageDrawPending) return;
+    const classes = stage[id][y][x];
+    const scenery = id === 'Lf2' && typeof BloopScenery !== 'undefined' && (BloopScenery.kind(classes) || BloopScenery.kind(previous));
+    if (id === 'Lp1' || scenery) scheduleWorldObjectsDraw();
+    if (id === 'Lp1') return;
+    const vy = y - topLeftY, vx = x - topLeftX;
+    if (vy < 0 || vy >= height || vx < 0 || vx >= width) return;
+    if (id === 'Ls1') drawSpriteCell(id, vy, vx, classes);
+    else drawGridCell(id, vy, vx, scenery && BloopScenery.kind(classes) ? '' : classes, undefined, y, x);
+    if (classes && hasDynamicTileToken(classes)) ensureVisualEffectsAnimationLoop();
+}
+
 function resetStageBuffers() {
     localPlayerPosition = null;
     for (const id of layerIds) stage[id] = Array.from({ length: maxStageHeight }, () => Array(maxStageWidth).fill(''));
@@ -749,8 +791,8 @@ function getDrawingStyle(classes, timeMs, worldY, worldX) {
 }
 
 function hasDynamicTileToken(classes) {
-    if (classes.includes("willow-water")) return true;
     if (!classes) return false;
+    if (classes.includes("willow-water")) return true;
 
     return (
         classes.includes("sparkle") ||

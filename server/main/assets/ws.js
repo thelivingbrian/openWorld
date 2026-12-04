@@ -213,9 +213,9 @@ This extension adds support for WebSockets to htmx.  See /www/extensions/ws.md f
 				if (!stage[id]) {
 					return;
 				}
+				const previous = stage[id][y][x];
 				stage[id][y][x] = classes;
-
-				scheduleStageDraw();
+				drawStageCell(id, y, x, previous);
 			}
 		}
 

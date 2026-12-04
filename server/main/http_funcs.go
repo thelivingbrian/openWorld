@@ -233,6 +233,7 @@ func (world *World) postPlay(w http.ResponseWriter, r *http.Request) {
 type LoginReceipt struct {
 	LoginRequest *LoginRequest
 	DomainName   string
+	Shell        PlayShell
 }
 
 func (w *World) initiateLogin(record PlayerRecord, userID ...string) *LoginReceipt {
@@ -245,6 +246,7 @@ func (w *World) initiateLogin(record PlayerRecord, userID ...string) *LoginRecei
 	return &LoginReceipt{
 		LoginRequest: loginReq,
 		DomainName:   w.config.domainName,
+		Shell:        w.playShell(),
 	}
 }
 

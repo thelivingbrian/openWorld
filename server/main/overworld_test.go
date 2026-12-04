@@ -54,13 +54,27 @@ func TestShortViewportCameraDoesNotOscillate(t *testing.T) {
 	}
 }
 
-func TestHUDRefreshKeepsCompactControlsAndEscapesName(t *testing.T) {
-	p := &Player{username: "<b>unsafe</b>", actions: createDefaultActions()}
-	p.health.Store(150)
-	hud := divPlayerInformation(p)
-	for _, part := range []string{`class="play-hud"`, `id="fullscreen-toggle"`, `id="hud-menu"`, `id="hearts"`, `&lt;b&gt;unsafe&lt;/b&gt;`} {
-		if !strings.Contains(hud, part) {
-			t.Fatalf("HUD refresh omitted %s", part)
+func TestHUDRefreshMatchesWorldShellAndEscapesName(t *testing.T) {
+	responsive := &World{App: App{config: &Configuration{manifest: WorldManifest{Client: WorldClientSettings{Shell: "responsive"}}}}}
+	cases := []struct {
+		world    *World
+		want     []string
+		unwanted string
+	}{
+		{responsive, []string{`class="play-hud"`, `id="fullscreen-toggle"`, `id="hud-menu"`}, ""},
+		{&World{App: App{config: &Configuration{}}}, []string{`<div id="info">`, `id="streak" class="red"`}, `play-hud`},
+	}
+	for _, c := range cases {
+		p := &Player{username: "<b>unsafe</b>", actions: createDefaultActions(), world: c.world}
+		p.health.Store(150)
+		hud := divPlayerInformation(p)
+		for _, part := range append(c.want, `id="hearts"`, `&lt;b&gt;unsafe&lt;/b&gt;`) {
+			if !strings.Contains(hud, part) {
+				t.Fatalf("%s HUD refresh omitted %s", c.world.playShell(), part)
+			}
+		}
+		if c.unwanted != "" && strings.Contains(hud, c.unwanted) {
+			t.Fatalf("%s HUD refresh included %s", c.world.playShell(), c.unwanted)
 		}
 	}
 }

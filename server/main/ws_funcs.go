@@ -92,7 +92,7 @@ func handleNewPlayer(player *Player) {
 		}
 
 		if event.Name == "viewport" {
-			if time.Since(lastViewport) >= 100*time.Millisecond {
+			if player.world.playShell().negotiatesViewport() && time.Since(lastViewport) >= 100*time.Millisecond {
 				player.resizeViewport(event.Rows, event.Columns)
 				lastViewport = currentRead
 			}
