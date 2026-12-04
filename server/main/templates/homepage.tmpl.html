@@ -6,7 +6,7 @@
         <div id="page" class="center-vertically">
             <div id="container">
                 <div id="logo">
-                    <img class="logo-img" src="/assets/bloopworld.png" width="80%" alt="Welcome to bloopworld"><br />
+                    <img class="logo-img" src="{{asset "bloopworld.png"}}" width="80%" alt="Welcome to bloopworld"><br />
                 </div>
                 <div id="landing">
                     <a class="large-font" href="/auth?provider=google">Sign in with Google</a><br />
@@ -32,7 +32,7 @@
         <div id="page" class="center-vertically">
             <div id="container">
                 <div id="logo">
-                    <img class="logo-img" src="/assets/bloopworld.png" width="80%" alt="Welcome to bloopworld"><br />
+                    <img class="logo-img" src="{{asset "bloopworld.png"}}" width="80%" alt="Welcome to bloopworld"><br />
                 </div>
                 <div id="landing">
                     <a class="large-font" href="#" hx-get="/worlds" hx-target="#landing">Select World</a><br />
@@ -54,7 +54,7 @@
 {{define "logo-small"}}
 <div id="logo">
     <a href="/">
-        <img src="/assets/bloopworld.png" width="33%" alt="Welcome to bloopworld">
+        <img src="{{asset "bloopworld.png"}}" width="33%" alt="Welcome to bloopworld">
     </a><br />
 </div>
 {{end}}
@@ -62,32 +62,39 @@
 {{define "social"}}
 <div id="social">
     <a href="https://discord.gg/JYYE9HFDuG" target="_blank" aria-label="Discord">
-        <img src="/assets/logo-discord.svg" alt="Discord" width="32" height="32">
+        <img src="{{asset "logo-discord.svg"}}" alt="Discord" width="32" height="32">
     </a>
     <a href="https://bloopworldgame.blogspot.com/" target="_blank" aria-label="Blogger">
-        <img src="/assets/logo-blogger.svg" alt="Blogger" width="32" height="32">
+        <img src="{{asset "logo-blogger.svg"}}" alt="Blogger" width="32" height="32">
     </a>
     <a href="https://github.com/thelivingbrian/openWorld" target="_blank" aria-label="Discord">
-        <img src="/assets/logo-github-white.svg" alt="Github" width="32" height="32">
+        <img src="{{asset "logo-github-white.svg"}}" alt="Github" width="32" height="32">
     </a>
     <a href="https://www.instagram.com/bloopworldgame/" target="_blank" aria-label="Instagram">
-        <img src="/assets/logo-insta.svg" alt="Instagram" width="32" height="32">
+        <img src="{{asset "logo-insta.svg"}}" alt="Instagram" width="32" height="32">
     </a>
     <a href="https://x.com/BloopWorld" target="_blank" aria-label="XTwitter">
-        <img src="/assets/logo-x-twitter.svg" alt="XTwitter" width="32" height="32">
+        <img src="{{asset "logo-x-twitter.svg"}}" alt="XTwitter" width="32" height="32">
     </a>
 </div>
 {{end}}
 
 {{define "page-header"}}
 <head>
-    <meta name="viewport" content="width=device-width, user-scalable=no, interactive-widget=resizes-content">
-    <script src="/assets/htmx.min.js"></script>
-    <script src="/assets/ws.js"></script>
-    <script src="/assets/fx.js"></script>
-    <script src="/assets/canvas.js"></script>
-    <script src="/assets/response-targets.min.js"></script>
-    <link rel="stylesheet" href="/assets/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+    <meta name="theme-color" content="#120500">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <script src="{{asset "htmx.min.js"}}"></script>
+    <script src="{{asset "ws.js"}}"></script>
+    <script src="{{asset "fx.js"}}"></script>
+    <script src="{{asset "scenery.js"}}"></script>
+    <script src="{{asset "canvas.js"}}"></script>
+    <script src="{{asset "game-shell.js"}}"></script>
+    <script src="{{asset "response-targets.min.js"}}"></script>
+    <link rel="stylesheet" href="{{asset "style.css"}}">
+    <link rel="stylesheet" href="{{asset "play.css"}}">
     <link rel="stylesheet" href="/assets/colors.css" onload="applyCanvasPalette(this.sheet)">
 </head>
 {{end}}

@@ -359,6 +359,7 @@ func (world *World) join(incoming *LoginRequest, conn WebsocketConnection) *Play
 	}
 
 	camera := newCamera(newPlayer.updates)
+	camera.followsPlayer = true
 	emptyScreen := emptyScreenBySize(camera.height, camera.width)
 	if !sendInitialScreen(conn, emptyScreen) {
 		return nil
