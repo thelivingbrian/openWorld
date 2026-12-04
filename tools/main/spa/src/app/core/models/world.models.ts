@@ -26,10 +26,12 @@ export interface WorldManifest {
   leaderboards?: { id: string; label: string; metric: string }[];
   onboardingStages?: string[]; onboardingExit?: WorldLocation;
   npcs: NPCDefinition[]; spawns: SpawnRule[]; achievements: WorldAchievement[];
-  client?: { shell?: PlayShell };
+  client?: { shell?: PlayShell; touch?: TouchInput };
 }
 /** Presentation shells for the play page. Unknown values fall back to classic at runtime. */
 export type PlayShell = 'classic' | 'responsive';
+/** Touch input for the responsive shell; other shells always use buttons. */
+export type TouchInput = 'buttons' | 'gestures';
 export interface WorldDocument {
   id: string; name: string; slug?: string; visibility: 'public' | 'unlisted';
   moderationState: string; lifecycle: Lifecycle; deploymentEnabled: boolean;

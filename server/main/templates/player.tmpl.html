@@ -1,7 +1,7 @@
 {{ define "player-page" }}
 {{/* Shells share this frame, the canvas layers and every input binding.
      Only the HUD, touch controls and the stylesheet scope differ. */}}
-<div id="page" class="{{if eq .Shell "responsive"}}play-page{{else}}classic-page{{end}}" data-shell="{{.Shell}}" hx-swap-oob="true">
+<div id="page" class="{{if eq .Shell "responsive"}}play-page{{else}}classic-page{{end}}" data-shell="{{.Shell}}" data-touch="{{.Touch}}" hx-swap-oob="true">
     <link rel="stylesheet" href="{{.DomainName}}/assets/colors.css" onload="applyCanvasPalette(this.sheet)">
     <div id="main_view">
         {{if eq .Shell "responsive"}}

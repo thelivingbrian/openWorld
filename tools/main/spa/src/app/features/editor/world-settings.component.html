@@ -10,6 +10,7 @@
       <label>Entry Y<input type="number" min="0" [(ngModel)]="manifest.entry.y"></label>
       <label>Player limit<input type="number" min="1" max="500" [(ngModel)]="manifest.maxPlayers"></label>
       <label>Play shell<select [(ngModel)]="shell">@for (option of shells; track option.id) { <option [value]="option.id">{{option.label}}</option> }</select></label>
+      <label>Touch input<select [(ngModel)]="touch" [disabled]="shell !== 'responsive'">@for (option of touchInputs; track option.id) { <option [value]="option.id">{{option.label}}</option> }</select></label>
       <label>Default team<select [(ngModel)]="manifest.defaultTeam"><option value="">None</option>@for (team of manifest.teams; track $index) { <option [value]="team.id">{{team.label}}</option> }</select></label>
     </section>
     <div class="section-heading"><h3>Teams</h3><button (click)="addTeam()">+ Add team</button></div>
