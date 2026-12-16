@@ -26,7 +26,10 @@ export interface WorldManifest {
   leaderboards?: { id: string; label: string; metric: string }[];
   onboardingStages?: string[]; onboardingExit?: WorldLocation;
   npcs: NPCDefinition[]; spawns: SpawnRule[]; achievements: WorldAchievement[];
+  client?: { shell?: PlayShell };
 }
+/** Presentation shells for the play page. Unknown values fall back to classic at runtime. */
+export type PlayShell = 'classic' | 'responsive';
 export interface WorldDocument {
   id: string; name: string; slug?: string; visibility: 'public' | 'unlisted';
   moderationState: string; lifecycle: Lifecycle; deploymentEnabled: boolean;

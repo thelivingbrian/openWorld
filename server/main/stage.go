@@ -20,7 +20,13 @@ type Stage struct {
 	ruleState          map[string]*spawnRuleState
 	broadcastGroupName string
 	weather            string
+	cameraZones        [][]*CameraZone
 }
+
+// Tiles broadcast to their own zone; each camera joins every zone its view
+// (including the scenery margin) overlaps. Fan-out therefore tracks the actual
+// view size instead of the largest view any client could negotiate.
+const CAMERA_ZONE_SIZE = 16
 
 type CameraZone struct {
 	activeCameras map[*Camera]struct{}
@@ -36,15 +42,10 @@ func (zone *CameraZone) updateAll(update string) {
 	}
 }
 
-func (zone *CameraZone) tryRemoveCamera(camera *Camera) bool {
+func (zone *CameraZone) removeCamera(camera *Camera) {
 	zone.camerasLock.Lock()
 	defer zone.camerasLock.Unlock()
-	_, ok := zone.activeCameras[camera]
-	if !ok {
-		return false
-	}
-	delete(camera.topLeft.primaryZone.activeCameras, camera)
-	return true
+	delete(zone.activeCameras, camera)
 }
 
 func (zone *CameraZone) addCamera(camera *Camera) {
@@ -73,10 +74,10 @@ func createStageFromArea(area Area) *Stage {
 		weather:            area.Weather,
 	}
 
-	// Initialize camera zones
-	zones := make([][]*CameraZone, (len(area.Tiles)+VIEW_HEIGHT-1)/VIEW_HEIGHT)
+	const zoneSize = CAMERA_ZONE_SIZE
+	zones := make([][]*CameraZone, (len(area.Tiles)+zoneSize-1)/zoneSize)
 	for i := range zones {
-		zones[i] = make([]*CameraZone, (len(area.Tiles[0])+VIEW_WIDTH-1)/VIEW_WIDTH)
+		zones[i] = make([]*CameraZone, (len(area.Tiles[0])+zoneSize-1)/zoneSize)
 		for j := range zones[i] {
 			zones[i][j] = &CameraZone{
 				activeCameras: make(map[*Camera]struct{}),
@@ -84,6 +85,7 @@ func createStageFromArea(area Area) *Stage {
 			}
 		}
 	}
+	outputStage.cameraZones = zones
 
 	for y := range outputStage.tiles {
 		outputStage.tiles[y] = make([]*Tile, len(area.Tiles[y]))
@@ -91,18 +93,7 @@ func createStageFromArea(area Area) *Stage {
 			outputStage.tiles[y][x] = newTile(area.Tiles[y][x], y, x)
 			outputStage.tiles[y][x].stage = &outputStage
 
-			// Add zones to tile (Missing micro-optimization, certain tiles can only be seen by one or two zones)
-			zoneY, zoneX := y/VIEW_HEIGHT, x/VIEW_WIDTH
-			outputStage.tiles[y][x].primaryZone = zones[zoneY][zoneX]
-			if zoneX > 0 {
-				outputStage.tiles[y][x].adjacentZones = append(outputStage.tiles[y][x].adjacentZones, zones[zoneY][zoneX-1])
-			}
-			if zoneY > 0 {
-				outputStage.tiles[y][x].adjacentZones = append(outputStage.tiles[y][x].adjacentZones, zones[zoneY-1][zoneX])
-			}
-			if zoneX > 0 && zoneY > 0 {
-				outputStage.tiles[y][x].adjacentZones = append(outputStage.tiles[y][x].adjacentZones, zones[zoneY-1][zoneX-1])
-			}
+			outputStage.tiles[y][x].primaryZone = zones[y/zoneSize][x/zoneSize]
 
 			// setup interactables
 			if area.Interactables != nil && y < len(area.Interactables) && x < len(area.Interactables[y]) {
@@ -178,10 +169,11 @@ func createStageFromArea(area Area) *Stage {
 	for _, transport := range area.Transports {
 		outputStage.tiles[transport.SourceY][transport.SourceX].teleport = &Teleport{transport.DestStage, transport.DestY, transport.DestX, area.Name, transport.Confirmation, transport.RejectInteractable}
 
-		// Change this
+		// Preserve authored entrances and scenery; use the legacy marker only for unstyled transports.
 		mat := outputStage.tiles[transport.SourceY][transport.SourceX].material
-		mat.Floor1Css = "pink"
-		mat.Floor2Css = ""
+		if mat.Floor1Css == "" && mat.Floor2Css == "" {
+			mat.Floor1Css = "pink"
+		}
 		outputStage.tiles[transport.SourceY][transport.SourceX].quickSwapTemplate = makeQuickSwapTemplate(mat, transport.SourceY, transport.SourceX)
 
 	}

@@ -25,8 +25,7 @@ type Tile struct {
 	boosts            int
 	quickSwapTemplate string
 	bottomText        string
-	primaryZone       *CameraZone   // Zone tile belongs to (Can see tile by defalt)
-	adjacentZones     []*CameraZone // Cameras in these zones only can also see this tile
+	primaryZone       *CameraZone // Every camera whose view overlaps this zone receives the tile's updates
 }
 
 type Teleport struct {
@@ -230,11 +229,7 @@ func (tile *Tile) getACharacter() Character {
 // Updates
 
 func (tile *Tile) updateAll(update string) {
-	// Send to zone containing this tile and neighboring zones (Only cameras in these zones can see this tile)
 	tile.primaryZone.updateAll(update)
-	for _, section := range tile.adjacentZones {
-		section.updateAll(update)
-	}
 }
 
 func (tile *Tile) updateAllWithSound(soundName string) {

@@ -2,7 +2,7 @@
 <div id="page" class="center-vertically" hx-swap-oob="true">
     <div id="container" hx-ext="response-targets">
         <div id="logo">
-            <img class="logo-img" src="/assets/bloopworld.png" width="80%" alt="Welcome to bloopworld"><br />
+            <img class="logo-img" src="{{asset "bloopworld.png"}}" width="80%" alt="Welcome to bloopworld"><br />
         </div>
         {{ if . }}
             {{ template "guests-landing" }}

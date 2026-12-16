@@ -210,7 +210,7 @@ func mod(i, n int) int {
 func turnMenuOff(p *Player) {
 	var buffer bytes.Buffer
 	buffer.Write([]byte(divModalDisabled()))
-	tmpl.ExecuteTemplate(&buffer, "input", nil)
+	tmpl.ExecuteTemplate(&buffer, "input", p.world.playShell())
 	sendUpdate(p, buffer.Bytes())
 }
 func turnMenuOffAnd(f func(*Player)) func(*Player) {

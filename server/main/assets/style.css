@@ -849,3 +849,13 @@ p {
 
 .world-map { position: relative; }
 .world-map-current { position: absolute; box-sizing: border-box; border: 2px solid red; pointer-events: none; }
+
+/* Damage flash, shared by every play shell. Classic shows it behind the board
+   like the original body flash; shells may restyle it. */
+#hit-flash { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0; background: var(--flash-color); }
+#hit-flash.flashing { animation: hit-flash 180ms ease-out; }
+@keyframes hit-flash { 0%, 45% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Game pages never select text or open the long-press callout. */
+#page[data-shell] { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+#page[data-shell] input, #page[data-shell] textarea { -webkit-user-select: text; user-select: text; }

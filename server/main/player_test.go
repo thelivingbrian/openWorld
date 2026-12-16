@@ -1,6 +1,9 @@
 package main
 
 import (
+	"encoding/json"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 )
@@ -42,7 +45,7 @@ func TestMoveNorthBoostWithValidNorthernNeighbor(t *testing.T) {
 	}
 }
 
-func TestInfirmaryStagenameForPlayerTeamRouting(t *testing.T) {
+func TestClassicRespawnStageForEachTeam(t *testing.T) {
 	cases := []struct {
 		team string
 		want string
@@ -55,9 +58,66 @@ func TestInfirmaryStagenameForPlayerTeamRouting(t *testing.T) {
 
 	for _, tc := range cases {
 		player := &Player{team: tc.team}
-		if got := infirmaryStagenameForPlayer(player); got != tc.want {
+		if got := player.respawnLocation().Stage; got != tc.want {
 			t.Fatalf("team %q routed to %q, want %q", tc.team, got, tc.want)
 		}
+	}
+}
+
+func TestHostedBloopRespawnPreservesTutorialEntry(t *testing.T) {
+	root := seedRootFromEnvironment()
+	collection, err := loadSeedCollection(root, "bloop")
+	if err != nil {
+		t.Fatal(err)
+	}
+	entry, err := firstSeedLocation(collection)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if entry != (WorldLocation{Stage: "tutorial1:0-0", Y: 3, X: 3}) {
+		t.Fatalf("Bloop entry = %+v, want the tutorial", entry)
+	}
+	data, err := os.ReadFile(filepath.Join(filepath.Dir(root), "colors", "colors.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	palette, err := decodeWorldPalette(data)
+	if err != nil {
+		t.Fatal(err)
+	}
+	files, err := compileCollectionFiles(collection, palette)
+	if err != nil {
+		t.Fatal(err)
+	}
+	world := &World{App: App{config: &Configuration{worldID: "hosted-bloop", manifest: WorldManifest{
+		Entry: entry,
+		Teams: []WorldTeam{{ID: "sky-blue", Spawn: entry}, {ID: "fuchsia", Spawn: entry}},
+	}}}}
+	if err := json.Unmarshal(files["areas.json"], &world.areas); err != nil {
+		t.Fatal(err)
+	}
+
+	for i, team := range world.config.manifest.Teams {
+		player := &Player{world: world, team: team.ID}
+		if start, ok := player.worldSpawn(); !ok || start != entry {
+			t.Fatalf("%s entry = %+v, want %+v", team.ID, start, entry)
+		}
+		respawn := player.respawnLocation()
+		wantY := []int{50, 2}[i]
+		if respawn.Stage != "infirmary-flattened:0-0" || respawn.Y != wantY || respawn.X < 2 || respawn.X > 50 || respawn.X%16 != 2 {
+			t.Fatalf("%s respawn = %+v, want an infirmary pad on row %d", team.ID, respawn, wantY)
+		}
+	}
+	player := &Player{world: world, team: "sky-blue"}
+	custom := WorldLocation{Stage: entry.Stage, Y: 3, X: 4}
+	world.config.manifest.Teams[0].Spawn = custom
+	if respawn := player.respawnLocation(); respawn != custom {
+		t.Fatalf("respawn = %+v, want explicitly configured location %+v", respawn, custom)
+	}
+	world.config.manifest.Teams[0].Spawn = entry
+	world.areas = nil
+	if respawn := player.respawnLocation(); respawn != entry {
+		t.Fatalf("respawn = %+v without an infirmary, want %+v", respawn, entry)
 	}
 }
 

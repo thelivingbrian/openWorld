@@ -117,6 +117,7 @@ type WorldManifest struct {
 	NPCs             []NPCDefinition         `json:"npcs,omitempty"`
 	Spawns           []WorldSpawnRule        `json:"spawns,omitempty"`
 	Achievements     []WorldAchievement      `json:"achievements,omitempty"`
+	Client           WorldClientSettings     `json:"client,omitempty"`
 }
 
 type WorldColor struct {
@@ -156,6 +157,9 @@ func validateResourcePart(value string) error {
 func validateManifest(manifest WorldManifest, admin bool) error {
 	if strings.TrimSpace(manifest.Name) == "" || len(manifest.Name) > 80 {
 		return errors.New("manifest name is required and must be at most 80 characters")
+	}
+	if err := validatePlayShell(manifest.Client.Shell); err != nil {
+		return err
 	}
 	if manifest.Entry.Stage == "" {
 		return errors.New("manifest entry stage is required")

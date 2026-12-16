@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { NPCDefinition, NPCStep, WorldManifest } from '../../core/models/world.models';
+import { NPCDefinition, NPCStep, PlayShell, WorldManifest } from '../../core/models/world.models';
 
 @Component({
   selector: 'app-world-settings',
@@ -13,6 +13,13 @@ export class WorldSettingsComponent {
   @Input() mode = 'settings';
   @Input() stages: string[] = [];
   @Output() changed = new EventEmitter<void>();
+
+  readonly shells: { id: PlayShell; label: string }[] = [
+    { id: 'classic', label: 'Classic: square board, side controls' },
+    { id: 'responsive', label: 'Responsive: full-screen board, overlay controls' },
+  ];
+  get shell(): PlayShell { return this.manifest.client?.shell ?? 'classic'; }
+  set shell(shell: PlayShell) { this.manifest.client = { ...this.manifest.client, shell }; }
 
   readonly actions = ['wait', 'north', 'south', 'east', 'west', 'wander', 'chase', 'attack'];
   readonly metrics = [
