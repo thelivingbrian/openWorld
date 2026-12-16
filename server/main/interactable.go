@@ -1033,6 +1033,7 @@ func createRing() *Interactable {
 			name:     "ring-big",
 			cssClass: "gold-b thick r1",
 			pushable: true,
+			walkable: true,
 			fragile:  true,
 		}
 		return &bigring
@@ -1041,6 +1042,7 @@ func createRing() *Interactable {
 		name:     "ring-small",
 		cssClass: "gold-b med r1",
 		pushable: true,
+		walkable: true,
 		fragile:  true,
 	}
 	return &ring

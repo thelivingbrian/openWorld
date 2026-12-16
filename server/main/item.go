@@ -216,6 +216,7 @@ func tutorial1Ring(player *Player) {
 		name:     "ring-big",
 		cssClass: "gold-b thick r1",
 		pushable: true,
+		walkable: true,
 		fragile:  true,
 	}
 	copy := ring
