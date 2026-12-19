@@ -158,7 +158,7 @@ func validateManifest(manifest WorldManifest, admin bool) error {
 	if strings.TrimSpace(manifest.Name) == "" || len(manifest.Name) > 80 {
 		return errors.New("manifest name is required and must be at most 80 characters")
 	}
-	if err := validatePlayShell(manifest.Client.Shell); err != nil {
+	if err := validateClientSettings(manifest.Client); err != nil {
 		return err
 	}
 	if manifest.Entry.Stage == "" {

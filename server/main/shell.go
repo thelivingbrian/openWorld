@@ -23,6 +23,39 @@ var playShells = []PlayShell{ShellClassic, ShellResponsive}
 
 type WorldClientSettings struct {
 	Shell string `json:"shell,omitempty"`
+	Touch string `json:"touch,omitempty"`
+}
+
+// Touch input is a shell option: only the responsive shell offers gestures,
+// and every other combination resolves to on-screen buttons.
+type TouchInput string
+
+const (
+	TouchButtons  TouchInput = "buttons"
+	TouchGestures TouchInput = "gestures"
+)
+
+func resolveTouchInput(shell PlayShell, name string) TouchInput {
+	if shell == ShellResponsive && TouchInput(name) == TouchGestures {
+		return TouchGestures
+	}
+	return TouchButtons
+}
+
+func validateClientSettings(client WorldClientSettings) error {
+	if err := validatePlayShell(client.Shell); err != nil {
+		return err
+	}
+	switch TouchInput(client.Touch) {
+	case "", TouchButtons:
+		return nil
+	case TouchGestures:
+		if resolvePlayShell(client.Shell) != ShellResponsive {
+			return fmt.Errorf("gesture touch input requires the %q shell", ShellResponsive)
+		}
+		return nil
+	}
+	return fmt.Errorf("unknown touch input %q (expected %q or %q)", client.Touch, TouchButtons, TouchGestures)
 }
 
 func resolvePlayShell(name string) PlayShell {
@@ -50,6 +83,13 @@ func (shell PlayShell) hudTemplate() string {
 		return "player-hud"
 	}
 	return "player-hud-classic"
+}
+
+func (world *World) touchInput() TouchInput {
+	if world == nil || world.config == nil {
+		return TouchButtons
+	}
+	return resolveTouchInput(world.playShell(), world.config.manifest.Client.Touch)
 }
 
 func (world *World) playShell() PlayShell {

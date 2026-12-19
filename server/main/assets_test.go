@@ -53,7 +53,7 @@ func TestPageHeaderReferencesVersionedAssets(t *testing.T) {
 		t.Fatal(err)
 	}
 	page := out.String()
-	for _, name := range []string{"htmx.min.js", "ws.js", "fx.js", "canvas.js", "game-shell.js", "style.css", "play.css"} {
+	for _, name := range []string{"htmx.min.js", "ws.js", "fx.js", "canvas.js", "game-shell.js", "gestures.js", "style.css", "play.css"} {
 		if !strings.Contains(page, `"/assets/`+name+`?v=`+assetHashes()[name]+`"`) {
 			t.Fatalf("page header should version %s", name)
 		}

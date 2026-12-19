@@ -234,6 +234,7 @@ type LoginReceipt struct {
 	LoginRequest *LoginRequest
 	DomainName   string
 	Shell        PlayShell
+	Touch        TouchInput
 }
 
 func (w *World) initiateLogin(record PlayerRecord, userID ...string) *LoginReceipt {
@@ -247,6 +248,7 @@ func (w *World) initiateLogin(record PlayerRecord, userID ...string) *LoginRecei
 		LoginRequest: loginReq,
 		DomainName:   w.config.domainName,
 		Shell:        w.playShell(),
+		Touch:        w.touchInput(),
 	}
 }
 

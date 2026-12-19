@@ -92,3 +92,32 @@ func TestCameraZonesCoverViewAndSceneryMargin(t *testing.T) {
 		}
 	}
 }
+
+func TestTouchInputIsAResponsiveShellOption(t *testing.T) {
+	valid := []WorldClientSettings{{}, {Touch: "buttons"}, {Shell: "responsive", Touch: "gestures"}}
+	for _, client := range valid {
+		if err := validateClientSettings(client); err != nil {
+			t.Fatalf("%+v should be valid: %v", client, err)
+		}
+	}
+	invalid := []WorldClientSettings{{Touch: "gestures"}, {Shell: "classic", Touch: "gestures"}, {Shell: "responsive", Touch: "telepathy"}}
+	for _, client := range invalid {
+		if err := validateClientSettings(client); err == nil {
+			t.Fatalf("%+v should be rejected at publish", client)
+		}
+	}
+	if resolveTouchInput(ShellClassic, "gestures") != TouchButtons || resolveTouchInput(ShellResponsive, "retired") != TouchButtons {
+		t.Fatal("runtime falls back to buttons")
+	}
+	world := &World{App: App{config: &Configuration{manifest: WorldManifest{Client: WorldClientSettings{Shell: "responsive", Touch: "gestures"}}}}}
+	if world.touchInput() != TouchGestures {
+		t.Fatal("responsive worlds may opt into gestures")
+	}
+	var out bytes.Buffer
+	if err := tmpl.ExecuteTemplate(&out, "player-page", &LoginReceipt{LoginRequest: &LoginRequest{}, Shell: ShellResponsive, Touch: TouchGestures}); err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(out.String(), `data-touch="gestures"`) || !strings.Contains(out.String(), `id="but-space"`) {
+		t.Fatal("gesture pages keep the hidden buttons whose bindings gestures fire")
+	}
+}
