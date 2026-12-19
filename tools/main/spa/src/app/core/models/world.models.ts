@@ -23,6 +23,7 @@ export interface WorldAchievement {
 export interface WorldManifest {
   name: string; description?: string; entry: WorldLocation; teams: WorldTeam[];
   defaultTeam: string; maxPlayers: number; lifecycle: Lifecycle;
+  hideLeaderboards?: boolean;
   leaderboards?: { id: string; label: string; metric: string }[];
   onboardingStages?: string[]; onboardingExit?: WorldLocation;
   npcs: NPCDefinition[]; spawns: SpawnRule[]; achievements: WorldAchievement[];

@@ -104,7 +104,15 @@ func (p *WorldPlatform) register(mux *http.ServeMux, app *App) {
 	mux.HandleFunc("/api/worlds/", p.auditWorldWrite(app, p.worldActionHandler(app)))
 	mux.HandleFunc("/api/design/worlds", p.auditWorldWrite(app, p.designWorldsHandler(app)))
 	mux.HandleFunc("/api/design/worlds/", p.auditWorldWrite(app, p.designWorldHandler(app)))
-	mux.HandleFunc("/w/", p.worldProxyHandler)
+	scores := &Highscores{db: app.db}
+	mux.HandleFunc("/w/", func(w http.ResponseWriter, r *http.Request) {
+		parts := splitPlatformPath(strings.TrimPrefix(r.URL.Path, "/w/"))
+		if len(parts) == 2 && parts[1] == "highscore" {
+			p.worldHighscores(scores, w, r, parts[0])
+			return
+		}
+		p.worldProxyHandler(w, r)
+	})
 	mux.HandleFunc("/design", func(w http.ResponseWriter, r *http.Request) {
 		http.Redirect(w, r, "/design/", http.StatusPermanentRedirect)
 	})
@@ -700,6 +708,37 @@ func (p *WorldPlatform) worldActionHandler(app *App) http.HandlerFunc {
 			http.NotFound(w, r)
 		}
 	}
+}
+
+func (p *WorldPlatform) worldHighscores(scores *Highscores, w http.ResponseWriter, r *http.Request, id string) {
+	world, err := p.store.getWorld(r.Context(), id)
+	if err != nil {
+		platformError(w, err)
+		return
+	}
+	if world.ModerationState != "active" {
+		http.NotFound(w, r)
+		return
+	}
+	releaseID := world.PublishedReleaseID
+	if running, ok := p.manager.Info(world.ID); ok {
+		releaseID = running.ReleaseID
+	}
+	if releaseID == "" {
+		http.NotFound(w, r)
+		return
+	}
+	release, err := p.store.release(r.Context(), world.ID, releaseID)
+	if err != nil {
+		platformError(w, err)
+		return
+	}
+	directory, err := p.manager.materialize(r.Context(), release)
+	if err != nil {
+		platformError(w, err)
+		return
+	}
+	scores.serve(w, r, world.ID, loadWorldManifest(directory), "/w/"+world.ID+"/highscore")
 }
 
 func (p *WorldPlatform) worldProxyHandler(w http.ResponseWriter, r *http.Request) {

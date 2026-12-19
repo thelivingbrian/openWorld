@@ -56,6 +56,7 @@ type PlayerStatsRecord struct {
 	PeakKillStreak int64 `bson:"peakKillStreak,omitempty"`
 	DeathCount     int64 `bson:"deathCount,omitempty"`
 	GoalsScored    int64 `bson:"goalsScored,omitempty"`
+	MaxWave        int64 `bson:"maxWave,omitempty"`
 	PeakWealth     int64 `bson:"peakWealth,omitempty"`
 }
 
@@ -373,14 +374,10 @@ func (db *DB) saveScoreEvent(tile *Tile, initiator *Player, message string) erro
 //////////////////////////////////////////////////////////////////////
 // Highscores
 
-func (db *DB) getTopNPlayersByField(field string, n int) ([]PlayerRecord, error) {
-	return db.getTopNPlayersByFieldForWorld(legacyWorldID, field, n)
-}
-
 func (db *DB) getTopNPlayersByFieldForWorld(worldID, field string, n int) ([]PlayerRecord, error) {
 	// Should add indexes where needed
 	findOptions := options.Find().
-		SetSort(bson.D{{Key: field, Value: -1}}).
+		SetSort(bson.D{{Key: field, Value: -1}, {Key: "username", Value: 1}}).
 		SetLimit(int64(n))
 
 	// Impact of adding a team filter ?
@@ -388,18 +385,27 @@ func (db *DB) getTopNPlayersByFieldForWorld(worldID, field string, n int) ([]Pla
 	if worldID == legacyWorldID {
 		filter = bson.M{"$or": bson.A{bson.M{"worldId": legacyWorldID}, bson.M{"worldId": bson.M{"$exists": false}}}}
 	}
-	cursor, err := db.playerRecords.Find(context.TODO(), filter, findOptions)
+	projection := bson.M{"username": 1, field: 1}
+	if worldID == legacyWorldID && field == "stats.peakKillStreak" {
+		projection["stats.killCount"], projection["stats.killCountNpc"], projection["stats.deathCount"] = 1, 1, 1
+	}
+	if worldID != legacyWorldID {
+		filter[field] = bson.M{"$type": "number"}
+	}
+	cursor, err := db.playerRecords.Find(context.TODO(), filter, findOptions.SetProjection(projection))
 	if err != nil {
 		return nil, err
 	}
 	defer cursor.Close(context.TODO())
 
 	var results []PlayerRecord
-	if err := cursor.All(context.TODO(), &results); err != nil {
-		return nil, err
+	for cursor.Next(context.TODO()) {
+		var record PlayerRecord
+		if cursor.Decode(&record) == nil {
+			results = append(results, record)
+		}
 	}
-
-	return results, nil
+	return results, cursor.Err()
 }
 
 ///////////////////////////////////////////////////////////////////////
